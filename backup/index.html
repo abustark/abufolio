@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en" class="dark-mode" data-palette="emerald">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Basith AbuSyed | Data &amp; Analytics Engineer</title>
+
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ffffff'/%3E%3Ctext x='50' y='73' font-family='system-ui, -apple-system, BlinkMacSystemFont, %22Inter%22, %22Segoe UI%22, Roboto, sans-serif' font-size='68' font-weight='900' text-anchor='middle' fill='%23000000'%3EA%3C/text%3E%3C/svg%3E">
+
+    <meta name="description"
+        content="Basith AbuSyed — Data &amp; Analytics Engineer with 3+ years at Amazon. SQL, Python data pipelines, predictive ML and deployed AI applications.">
+    <meta name="author" content="Basith AbuSyed">
+    <link rel="canonical" href="https://abufolio.vercel.app/">
+    <meta name="theme-color" content="#090e14">
+    <meta property="og:title" content="Basith AbuSyed | Data &amp; Analytics Engineer">
+    <meta property="og:description" content="Basith AbuSyed — Data &amp; Analytics Engineer with 3+ years at Amazon. SQL, Python data pipelines, predictive ML and deployed AI applications.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://abufolio.vercel.app/">
+    <meta property="og:site_name" content="Basith AbuSyed">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://abufolio.vercel.app/pics/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="Basith AbuSyed — Data &amp; Analytics Engineer Portfolio">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Basith AbuSyed | Data &amp; Analytics Engineer">
+    <meta name="twitter:description" content="Enterprise data quality, SQL data pipelines, predictive machine learning, and deployed AI applications.">
+    <meta name="twitter:image" content="https://abufolio.vercel.app/pics/og.png">
+    <meta name="twitter:image:alt" content="Basith AbuSyed — Data &amp; AI Portfolio">
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "@id": "https://abufolio.vercel.app/#person",
+            "name": "Basith AbuSyed",
+            "url": "https://abufolio.vercel.app/",
+            "image": "https://abufolio.vercel.app/pics/abu.webp",
+            "jobTitle": "Data & AI Specialist",
+            "worksFor": {
+                "@type": "Organization",
+                "name": "Amazon"
+            },
+            "description": "Data & AI Specialist with enterprise experience at Amazon validating multi-modal datasets, training predictive ML models, and building intelligent data applications.",
+            "email": "bas.abu0802@gmail.com",
+            "sameAs": [
+                "https://github.com/abustark",
+                "https://www.linkedin.com/in/bas-abu/"
+            ]
+        }
+    </script>
+
+    <link rel="preconnect" href="https://formspree.io" crossorigin>
+    <link rel="dns-prefetch" href="https://formspree.io">
+    <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="pics/abu.webp" as="image" type="image/webp" fetchpriority="high" imagesrcset="pics/abu-400.webp 400w, pics/abu.webp 800w" imagesizes="(max-width: 640px) 320px, 400px">
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var theme = 'dark';
+
+            try {
+                var savedTheme = localStorage.getItem('portfolio-theme');
+                if (savedTheme === 'light' || savedTheme === 'dark') {
+                    theme = savedTheme;
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+                    theme = 'light';
+                }
+            } catch (e) {}
+
+            root.classList.add('js');
+            root.classList.toggle('light-mode', theme === 'light');
+            root.classList.toggle('dark-mode', theme === 'dark');
+
+            try {
+                var savedPalette = localStorage.getItem('portfolio-palette');
+                if (savedPalette) {
+                    root.setAttribute('data-palette', savedPalette);
+                }
+            } catch (e) {}
+
+            var themeColor = document.querySelector('meta[name="theme-color"]');
+            if (themeColor) {
+                themeColor.setAttribute('content', theme === 'light' ? '#f8fafc' : '#090e14');
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="ambient-glow" id="ambient-glow" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="mobile-nav-scrim" id="mobile-scrim" aria-hidden="true"></div>
+
+    <header class="site-header" id="site-header">
+        <nav class="nav-shell" aria-label="Primary navigation">
+            <a class="brand" href="#home" aria-label="Basith AbuSyed home">
+                <span class="brand-mark">BAS</span>
+                <span>
+                    <strong>Basith AbuSyed</strong>
+                    <small>Data &amp; AI Portfolio</small>
+                </span>
+            </a>
+
+            <div class="nav-links" id="nav-links">
+                <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+                <a class="nav-link" href="#about">About</a>
+                <a class="nav-link" href="#work">Work</a>
+                <a class="nav-link" href="#skills">Skills</a>
+                <a class="nav-link" href="#experience">Experience</a>
+                <a class="nav-link" href="#contact">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="ghost-button command-trigger" type="button" data-open-command
+                    aria-label="Open command palette (Ctrl+K or Cmd+K)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <span class="keycap" id="cmd-keycap">Ctrl K</span>
+                </button>
+
+                <!-- Interactive Color Palette Switcher (Instant Cycle) -->
+                <button class="palette-trigger" type="button" id="palette-trigger" title="Cyber Emerald palette — click for Electric Violet" aria-label="Color palette: Cyber Emerald. Switch to Electric Violet">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+                        <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+                        <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+                        <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+                        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+                    </svg>
+                    <span class="active-palette-badge" aria-hidden="true">
+                        <span class="active-dot-a"></span>
+                        <span class="active-dot-b"></span>
+                    </span>
+                </button>
+
+                <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to light theme" title="Switch to light theme">
+                    <span class="theme-toggle-track" aria-hidden="true">
+                        <span class="theme-toggle-dot">
+                            <svg class="theme-dot-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                            <svg class="theme-dot-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                        </span>
+                    </span>
+                    <span class="theme-icon-moon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    </span>
+                    <span class="theme-icon-sun" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    </span>
+                </button>
+                <button class="menu-toggle" type="button" id="menu-toggle" aria-label="Open mobile navigation menu"
+                    aria-controls="nav-links" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+        <div class="scroll-progress" aria-hidden="true"></div>
+    </header>
+
+    <main id="main" tabindex="-1">
+        <section class="hero section" id="home">
+            <div class="hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow">Data &amp; Analytics Engineer</p>
+                    <h1>
+                        <span class="sr-only">Turning raw data into AI applications, analyst insights, SQL databases, predictive models, clean datasets, and AI workflows</span>
+                        <span aria-hidden="true">Turning raw data into <span class="role-rotator-slot"><span id="dynamic-role"
+                            data-roles="AI applications,analyst insights,SQL databases,predictive models,clean datasets,AI workflows">AI applications</span><script>(function(){try{var s=sessionStorage.getItem('abufolio_hero_role_index');if(s!==null){var e=document.getElementById('dynamic-role');var r=(e&&e.dataset.roles)?e.dataset.roles.split(','):[];var i=parseInt(s,10);if(e&&!isNaN(i)&&r[i]){e.textContent=r[i].trim();}}}catch(x){}})();</script></span></span>
+                    </h1>
+                    <p class="hero-lede">
+                        Data &amp; Analytics Engineer with <strong>3+ years of enterprise experience at Amazon</strong> validating large-scale ML datasets with 98%+ accuracy, authoring SQL &amp; Python validation scripts, and engineering predictive models and deployed AI applications.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a class="primary-button" href="#work">
+                            <span class="btn-icon-lead" aria-hidden="true">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+                            </span>
+                            <span>View projects</span>
+                        </a>
+                        <a class="secondary-button" href="assets/Basith_AbuSyed_Resume.pdf" target="_blank"
+                            rel="noopener noreferrer" data-open-resume aria-label="Preview resume">
+                            <span class="btn-icon-lead" aria-hidden="true">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                            </span>
+                            <span>Resume</span>
+                        </a>
+                        <button class="secondary-button" type="button" data-copy-email>
+                            <span class="btn-icon-lead" aria-hidden="true">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            </span>
+                            <span>Copy email</span>
+                        </button>
+                    </div>
+
+                    <dl class="signal-grid" aria-label="Professional highlights">
+                        <div>
+                            <dt>3+</dt>
+                            <dd>Years enterprise</dd>
+                        </div>
+                        <div>
+                            <dt>98%+</dt>
+                            <dd>Data accuracy</dd>
+                        </div>
+                        <div>
+                            <dt>6</dt>
+                            <dd>Live deployments</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <aside class="hero-panel reveal" aria-label="Profile summary">
+                    <div class="profile-card">
+                        <div class="profile-visual">
+                            <picture>
+                                <source srcset="pics/abu-400.webp 400w, pics/abu.webp 800w" sizes="(max-width: 640px) 320px, 400px" type="image/webp">
+                                <img src="pics/abu.png" alt="Basith AbuSyed" width="800" height="840"
+                                    fetchpriority="high" decoding="async">
+                            </picture>
+                            <div class="bento-live-badge">
+                                <span class="status-dot"></span>
+                                <span>Open to Remote &amp; Hybrid Roles</span>
+                                <span class="bento-dot-sep">·</span>
+                                <span class="live-clock-text" id="live-clock">--:--:-- IST</span>
+                            </div>
+                        </div>
+                    </div>
+                        
+                    <!-- Interactive SQL & Data Signal Console -->
+                    <div class="terminal-card" id="hero-sql-console" aria-label="Interactive SQL &amp; Data Console">
+                        <div class="terminal-bar">
+                            <div class="terminal-tabs" role="tablist" aria-label="Terminal views">
+                                <button class="terminal-tab active" type="button" role="tab" id="tab-btn-sql" aria-selected="true" aria-controls="pane-sql">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+                                    <span>query.sql</span>
+                                </button>
+                                <button class="terminal-tab" type="button" role="tab" id="tab-btn-profile" aria-selected="false" aria-controls="pane-profile">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                                    <span>profile.json</span>
+                                </button>
+                            </div>
+                            <span class="terminal-lang-badge">SQL v2.4</span>
+                        </div>
+
+                            <!-- SQL Query Pane -->
+                            <div class="terminal-pane active" id="pane-sql" role="tabpanel" aria-labelledby="tab-btn-sql">
+                                <div class="sql-presets" role="group" aria-label="Preset SQL queries">
+                                    <button class="sql-preset-chip active" type="button" data-sql-preset="role" aria-pressed="true">01 · Role</button>
+                                    <button class="sql-preset-chip" type="button" data-sql-preset="stack" aria-pressed="false">02 · Stack</button>
+                                    <button class="sql-preset-chip" type="button" data-sql-preset="apps" aria-pressed="false">03 · Deployments</button>
+                                </div>
+                                <div class="sql-code-editor">
+                                    <div class="sql-line-numbers" aria-hidden="true">
+                                        <span>1</span><span>2</span><span>3</span><span>4</span>
+                                    </div>
+                                    <pre class="sql-syntax"><code id="sql-query-display"><span class="sql-keyword">SELECT</span> role, accuracy, impact
+<span class="sql-keyword">FROM</span> amazon_enterprise_data
+<span class="sql-keyword">WHERE</span> candidate = <span class="sql-string">'Basith AbuSyed'</span>
+  <span class="sql-keyword">AND</span> status = <span class="sql-string">'READY_TO_HIRE'</span>;</code></pre>
+                                </div>
+
+                                <div class="sql-actions-bar">
+                                    <button class="sql-run-button" type="button" id="sql-run-trigger" aria-label="Execute SQL query">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                        <span>Run Query</span>
+                                    </button>
+                                    <span class="sql-execution-status" id="sql-status" aria-live="polite">Ready to execute</span>
+                                </div>
+
+                                <!-- Query Output Window -->
+                                <div class="sql-results-window" id="sql-results" aria-live="polite">
+                                    <div class="sql-result-header">
+                                        <span>RESULT SET (1 row · 14ms)</span>
+                                        <span class="sql-db-pill">PostgreSQL</span>
+                                    </div>
+                                    <div class="sql-table-wrapper">
+                                        <table class="sql-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>ROLE</th>
+                                                    <th>ACCURACY</th>
+                                                    <th>IMPACT</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><span class="sql-badge-role">ML Data Assoc II</span></td>
+                                                    <td><span class="sql-badge-accuracy">98.4%</span></td>
+                                                    <td><span class="sql-badge-impact">+16% team speed</span></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Profile JSON Tab Pane -->
+                            <div class="terminal-pane" id="pane-profile" role="tabpanel" aria-labelledby="tab-btn-profile" hidden>
+                                <div class="sql-code-editor">
+                                    <div class="sql-line-numbers" aria-hidden="true">
+                                        <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                                    </div>
+                                    <pre class="sql-syntax"><code>{
+  <span class="sql-keyword">"name"</span>: <span class="sql-string">"Basith AbuSyed"</span>,
+  <span class="sql-keyword">"role"</span>: <span class="sql-string">"Data &amp; Analytics"</span>,
+  <span class="sql-keyword">"exp"</span>: <span class="sql-string">"3+ yrs @ Amazon"</span>,
+  <span class="sql-keyword">"status"</span>: <span class="sql-string">"READY_TO_HIRE"</span>
+}</code></pre>
+                                </div>
+                                <div class="sql-actions-bar">
+                                    <span class="sql-db-pill">JSON VALIDATED</span>
+                                    <span class="sql-execution-status">schema v1.0 · UTF-8</span>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+
+            <div class="tech-strip" aria-label="Core technologies">
+                <div class="tech-strip-track">
+                    <span>SQL</span>
+                    <span>Python</span>
+                    <span>Pandas</span>
+                    <span>Scikit-learn</span>
+                    <span>Power BI</span>
+                    <span>PostgreSQL</span>
+                    <span>MySQL</span>
+                    <span>MongoDB Atlas</span>
+                    <span>Streamlit</span>
+                    <span>Node.js</span>
+                    <span>Data Pipelines</span>
+                </div>
+                <div class="tech-strip-track" aria-hidden="true">
+                    <span>SQL</span>
+                    <span>Python</span>
+                    <span>Pandas</span>
+                    <span>Scikit-learn</span>
+                    <span>Power BI</span>
+                    <span>PostgreSQL</span>
+                    <span>MySQL</span>
+                    <span>MongoDB Atlas</span>
+                    <span>Streamlit</span>
+                    <span>Node.js</span>
+                    <span>Data Pipelines</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 01: Role Fit & Focus -->
+        <section class="section about-section" id="about" aria-labelledby="about-title">
+            <div class="section-sticky">
+                <p class="section-index">01 / role fit</p>
+            </div>
+            <h2 id="about-title">Role Fit &amp; Focus</h2>
+            <div class="section-head">
+                <p class="section-lead">
+                    Targeting <strong>Data &amp; Analytics Engineering</strong>, <strong>Data Analysis</strong>, and <strong>Database / SQL Development</strong> roles. Combining rigorous enterprise data validation and SQL/Python scripting at Amazon with predictive modeling and full-stack AI application development.
+                </p>
+            </div>
+
+            <div class="about-grid">
+                <article class="about-card spotlight-card reveal">
+                    <p class="mono-label">Target roles</p>
+                    <div class="role-chips">
+                        <span class="role-chip">Data &amp; Analytics Engineer</span>
+                        <span class="role-chip">Data Analyst</span>
+                        <span class="role-chip">Database / SQL Developer</span>
+                        <span class="role-chip">Applied AI Developer</span>
+                    </div>
+                    <ul class="strength-list">
+                        <li>
+                            <span>01</span>
+                            <div>
+                                <strong>Enterprise ML Data Quality &amp; Pipeline Rigor:</strong> Validated large-scale multimodal datasets (text, image, audio, video) at Amazon with 98%+ accuracy, exceeding productivity targets up to 240%. Authored SQL queries and Python operational scripts to detect anomalies and guarantee high-integrity inputs for model training.
+                            </div>
+                        </li>
+                        <li>
+                            <span>02</span>
+                            <div>
+                                <strong>Predictive Modeling &amp; Analytics:</strong> Conducted exploratory data analysis, correlation diagnostics, and careful feature engineering. Trained Random Forest regression models benchmarked against baseline algorithms and deployed interactive Streamlit inference applications.
+                            </div>
+                        </li>
+                        <li>
+                            <span>03</span>
+                            <div>
+                                <strong>Database Systems &amp; Backend Engineering:</strong> Engineered normalized relational schemas (PostgreSQL, MySQL) and optimized NoSQL data layers (MongoDB Atlas, Firebase Firestore) with cached serverless connection utilities and secure REST APIs.
+                            </div>
+                        </li>
+                    </ul>
+                </article>
+
+                <article class="about-card about-resume spotlight-card reveal">
+                    <p class="mono-label">Summary &amp; Target Locations</p>
+                    <h3>Basith AbuSyed</h3>
+                    <p>Based in Madurai, Tamil Nadu, India · Prioritizing <strong>Remote</strong> &amp; <strong>Hybrid</strong> opportunities (Madurai, Coimbatore, Chennai).</p>
+                    <ul class="about-facts">
+                        <li><span>Current</span>ML Data Associate II · Amazon</li>
+                        <li><span>Open to</span>Remote &amp; Hybrid Data Roles</li>
+                        <li><span>Inbox</span><a class="about-email" href="mailto:bas.abu0802@gmail.com">bas.abu0802@gmail.com</a></li>
+                    </ul>
+                    <a class="primary-button" href="assets/Basith_AbuSyed_Resume.pdf" target="_blank"
+                        rel="noopener noreferrer">
+                        <span>Open resume (PDF)</span>
+                        <span class="btn-icon-pill" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        </span>
+                    </a>
+                </article>
+            </div>
+            <div class="section-end" aria-hidden="true"><span></span></div>
+        </section>
+
+        <!-- Section 02: Featured Projects -->
+        <section class="section work-section" id="work" aria-labelledby="work-title">
+            <div class="section-sticky">
+                <p class="section-index">02 / projects</p>
+            </div>
+            <h2 id="work-title">Featured Projects</h2>
+            <div class="section-head">
+                <p class="section-lead">
+                    Live production builds and machine learning applications covering predictive analytics, full-stack AI integrations, and serverless backend services.
+                </p>
+            </div>
+
+            <div class="work-toolbar">
+                <div class="filter-bar" role="group" aria-label="Project filters">
+                    <button class="filter-chip active" type="button" data-filter="all" aria-pressed="true">All</button>
+                    <button class="filter-chip" type="button" data-filter="ai" aria-pressed="false">AI Applications</button>
+                    <button class="filter-chip" type="button" data-filter="db" aria-pressed="false">Cloud &amp; Databases</button>
+                    <button class="filter-chip" type="button" data-filter="data" aria-pressed="false">Data &amp; ML</button>
+                </div>
+
+                <!-- Grid vs List View Mode Switcher -->
+                <div class="view-mode-switcher" role="radiogroup" aria-label="Project view mode">
+                    <button class="view-mode-btn active" type="button" data-view-mode="grid" aria-checked="true" title="Grid View (Cards)">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+                        <span>Grid</span>
+                    </button>
+                    <button class="view-mode-btn" type="button" data-view-mode="list" aria-checked="false" title="List View (Key: V)">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                        <span>List</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="project-grid" id="project-grid" data-project-group>
+                <!-- 1. ABot (Multi-Model AI Chat Hub) -->
+                <article class="project-card spotlight-card reveal" data-category="ai web" data-project="abot">
+                    <div class="preview-browser-frame">
+                        <div class="preview-browser-bar">
+                            <div class="browser-dots" aria-hidden="true">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <div class="browser-url-pill">
+                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                <span>abot-ai.vercel.app</span>
+                            </div>
+                            <span class="live-badge">Live · Vercel</span>
+                        </div>
+                        <div class="shot">
+                            <a href="https://abot-ai.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open ABot live site">
+                                <picture>
+                                    <source srcset="pics/projects/abot.webp" type="image/webp">
+                                    <img src="pics/projects/abot.png" alt="ABot multi-model AI chat hub screenshot" width="900" height="560" loading="lazy">
+                                </picture>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header-row">
+                            <p class="project-label">
+                                <span class="project-category">Full-Stack AI Application</span>
+                                <span class="project-period">Jul 2025 – Present</span>
+                            </p>
+                        </div>
+                        <h3>ABot — Multi-Model AI Chat Hub</h3>
+                        <p>Architected a zero-framework vanilla ES modules AI chat hub routing 31 models across Google Gemini, Groq, NVIDIA NIM, and OpenRouter with real-time SSE streaming. Built a dual Express dev / Vercel serverless proxy with rate limiting, email-verified Firebase Auth, and Cloud Firestore chat storage with guest migration.</p>
+                        <div class="tag-row">
+                            <span>Vanilla JavaScript</span>
+                            <span>Node.js / Express</span>
+                            <span>Vercel Serverless</span>
+                            <span>SSE Streaming</span>
+                            <span>Firebase Auth &amp; Firestore</span>
+                            <span>PWA</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://abot-ai.vercel.app/" target="_blank" rel="noopener noreferrer">
+                                <span>Live site</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                            <button type="button" data-open-project="abot" aria-label="Open case notes: ABot">Case notes</button>
+                        </div>
+                    </div>
+                </article>
+                <!-- 2. Linkly (Link Management & Analytics) -->
+                <article class="project-card spotlight-card reveal" data-category="db web" data-project="linkly">
+                    <div class="preview-browser-frame">
+                        <div class="preview-browser-bar">
+                            <div class="browser-dots" aria-hidden="true">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <div class="browser-url-pill">
+                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                <span>linkly-link.vercel.app</span>
+                            </div>
+                            <span class="live-badge">Live · Serverless</span>
+                        </div>
+                        <div class="shot">
+                            <a href="https://linkly-link.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open Linkly live site">
+                                <picture>
+                                    <source srcset="pics/projects/linkly.webp" type="image/webp">
+                                    <img src="pics/projects/linkly.png" alt="Linkly link management platform screenshot" width="900" height="560" loading="lazy">
+                                </picture>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header-row">
+                            <p class="project-label">
+                                <span class="project-category">Database &amp; Serverless Service</span>
+                                <span class="project-period">Aug 2025 – Present</span>
+                            </p>
+                        </div>
+                        <h3>Linkly — Link Management &amp; Analytics Platform</h3>
+                        <p>Engineered a link management platform and public REST API with dual Express dev and Vercel serverless production runtimes on MongoDB Atlas. Features atomic 302 click tracking with a single-query $facet aggregation pipeline for 30-day analytics, privacy-preserving rotating HMAC visitor tracking, SHA-256 hashed API keys, and GIS Google sign-in.</p>
+                        <div class="tag-row">
+                            <span>Node.js / Express</span>
+                            <span>MongoDB Atlas</span>
+                            <span>Mongoose ODM</span>
+                            <span>Vercel Serverless</span>
+                            <span>REST API (OpenAPI)</span>
+                            <span>Firebase Auth</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://linkly-link.vercel.app/" target="_blank" rel="noopener noreferrer">
+                                <span>Live site</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                            <a href="https://github.com/abustark/linkly" target="_blank" rel="noopener noreferrer">
+                                <span>GitHub repo</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                            <button type="button" data-open-project="linkly" aria-label="Open case notes: Linkly">Case notes</button>
+                        </div>
+                    </div>
+                </article>
+                <!-- 3. PriceTracked (Ecommerce Price Tracker) -->
+                <article class="project-card spotlight-card reveal" data-category="ai db web" data-project="price-trail">
+                    <div class="preview-browser-frame">
+                        <div class="preview-browser-bar">
+                            <div class="browser-dots" aria-hidden="true">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <div class="browser-url-pill">
+                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                <span>pricetracked.vercel.app</span>
+                            </div>
+                            <span class="live-badge">Live · Next.js</span>
+                        </div>
+                        <div class="shot">
+                            <a href="https://pricetracked.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open PriceTracked live site">
+                                <picture>
+                                    <source srcset="pics/projects/price-trail.webp" type="image/webp">
+                                    <img src="pics/projects/price-trail.png" alt="PriceTracked ecommerce price tracker application screenshot" width="900" height="560" loading="lazy">
+                                </picture>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header-row">
+                            <p class="project-label">
+                                <span class="project-category">Full-Stack Next.js 15 App</span>
+                                <span class="project-period">May 2026 – Present</span>
+                            </p>
+                        </div>
+                        <h3>PriceTracked — Ecommerce Price Tracker</h3>
+                        <p>Engineered an automated ecommerce price tracker using Next.js 15 App Router, React 19, and MongoDB Atlas. Features dedicated scraping adapters for Amazon India, Flipkart, Myntra, and AJIO with SSRF protection, interactive SVG price-history charts, BUY/WAIT deal scoring, in-app target alerts, and Google sign-in with guest-watchlist migration.</p>
+                        <div class="tag-row">
+                            <span>Next.js 15</span>
+                            <span>React 19</span>
+                            <span>TypeScript</span>
+                            <span>MongoDB Atlas</span>
+                            <span>Auth.js</span>
+                            <span>Vercel Cron</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://pricetracked.vercel.app/" target="_blank" rel="noopener noreferrer">
+                                <span>Live site</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                            <a href="https://github.com/abustark/price-trail" target="_blank" rel="noopener noreferrer">
+                                <span>GitHub repo</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                            <button type="button" data-open-project="price-trail" aria-label="Open case notes: PriceTracked">Case notes</button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <details class="project-more" data-project-group open>
+                <summary class="project-more-title">
+                    <span>More projects</span>
+                    <span class="project-more-count">3</span>
+                    <svg class="project-more-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </summary>
+                <div class="project-rows">
+
+                    <!-- 4. House Price Prediction (Machine Learning & Data Analysis) -->
+                    <article class="project-card project-row reveal" data-category="data" data-project="house-price">
+                        <a class="project-row-thumb" href="https://house-price-prediction-using-machine-learning-algorithms-9qccn.streamlit.app/" target="_blank" rel="noopener noreferrer" aria-label="Open House Price Prediction live site">
+                            <picture>
+                                <source srcset="pics/projects/house-price.webp" type="image/webp">
+                                <img src="pics/projects/house-price.webp" alt="House Price Prediction ML dashboard screenshot" width="900" height="560" loading="lazy">
+                            </picture>
+                        </a>
+                        <div class="project-row-body">
+                            <div class="project-header-row">
+                                <p class="project-label">
+                                    <span class="project-category">Machine Learning &amp; Data Analysis</span>
+                                    <span class="project-period">MCA Thesis · 2024</span>
+                                </p>
+                                <span class="live-badge">Live · Streamlit</span>
+                            </div>
+                            <h3>House Price Prediction — ML &amp; Analytics (Bengaluru)</h3>
+                            <p class="project-row-desc">Final-year MCA thesis at The American College. Analyzed 13,320 Bengaluru housing records, engineered an 8-feature preprocessing pipeline with unit normalization and frequency encoding in src/encoding.py, and benchmarked Linear and Ridge baselines (R² = 0.644) against a tuned Random Forest Regressor (R² = 0.787). Deployed via a 4-page interactive Streamlit app and containerized FastAPI REST service.</p>
+                            <div class="tag-row">
+                                <span>Python 3.11</span>
+                                <span>Scikit-learn</span>
+                                <span>Pandas</span>
+                                <span>FastAPI</span>
+                                <span>Streamlit</span>
+                                <span>Docker</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="https://house-price-prediction-using-machine-learning-algorithms-9qccn.streamlit.app/"
+                                    target="_blank" rel="noopener noreferrer">
+                                    <span>Live site</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                </a>
+                                <a href="https://github.com/abustark/HOUSE-PRICE-PREDICTION-USING-MACHINE-LEARNING-ALGORITHMS"
+                                    target="_blank" rel="noopener noreferrer">
+                                    <span>GitHub repo</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                </a>
+                                <button type="button" data-open-project="house-price" aria-label="Open case notes: House Price Prediction">Case notes</button>
+                            </div>
+                        </div>
+                        <details class="estimator" id="price-estimator">
+                            <summary class="estimator-summary">
+                                <div class="estimator-summary-left">
+                                    <span class="estimator-heading">Instant estimator</span>
+                                    <span class="simulator-note">Simplified ML baseline</span>
+                                </div>
+                                <div class="estimator-summary-right">
+                                    <span class="estimator-mini" id="est-price-mini">—</span>
+                                </div>
+                            </summary>
+                            <div class="estimator-body">
+                                <div class="est-presets" role="group" aria-label="Quick Bengaluru property presets">
+                                    <button class="est-preset-chip" type="button" data-est-preset="whitefield">2 BHK Whitefield</button>
+                                    <button class="est-preset-chip" type="button" data-est-preset="indiranagar">3 BHK Indiranagar</button>
+                                    <button class="est-preset-chip" type="button" data-est-preset="koramangala">4 BHK Koramangala</button>
+                                </div>
+                                <div class="sim-field">
+                                    <label for="est-sqft">Area <output id="est-sqft-val" for="est-sqft">1,200 sq ft</output></label>
+                                    <input type="range" id="est-sqft" min="500" max="5000" step="50" value="1200">
+                                </div>
+                                <div class="sim-field">
+                                    <span class="sim-label" id="est-bhk-label">Bedrooms</span>
+                                    <div class="sim-segment" role="group" aria-labelledby="est-bhk-label">
+                                         <button type="button" data-est-bhk="1" aria-pressed="false">1</button>
+                                        <button type="button" data-est-bhk="2" aria-pressed="true">2</button>
+                                        <button type="button" data-est-bhk="3" aria-pressed="false">3</button>
+                                        <button type="button" data-est-bhk="4" aria-pressed="false">4</button>
+                                        <button type="button" data-est-bhk="5" aria-pressed="false">5+</button>
+                                    </div>
+                                </div>
+                                <div class="sim-2col">
+                                    <div class="sim-field">
+                                        <label for="est-tier">Location tier</label>
+                                        <select id="est-tier">
+                                            <option value="metro" selected>Tier 1 Metro</option>
+                                            <option value="suburban">Suburban</option>
+                                            <option value="developing">Developing Hub</option>
+                                        </select>
+                                    </div>
+                                    <div class="sim-field">
+                                        <label for="est-amen">Amenities</label>
+                                        <select id="est-amen">
+                                            <option value="basic">Basic</option>
+                                            <option value="standard" selected>Standard</option>
+                                            <option value="luxury">Luxury</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <p class="estimator-output" aria-live="polite"><span id="est-price">—</span> <span class="estimator-ci" id="est-ci"></span></p>
+                                <p class="simulator-foot">Simplified in-browser estimate (±4.2%). The full Random Forest model runs in the <a href="https://house-price-prediction-using-machine-learning-algorithms-9qccn.streamlit.app/" target="_blank" rel="noopener noreferrer">Streamlit app</a>.</p>
+                            </div>
+                        </details>
+                    </article>
+                    <!-- 5. N-GELO (Digital Marketplace for Developers) -->
+                    <article class="project-card project-row reveal" data-category="db web" data-project="ngelo">
+                        <a class="project-row-thumb" href="https://ecom-seven-sand.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open N-GELO live site">
+                            <picture>
+                                <source srcset="pics/projects/ngelo.webp" type="image/webp">
+                                <img src="pics/projects/ngelo.png" alt="N-GELO digital marketplace screenshot" width="900" height="560" loading="lazy">
+                            </picture>
+                        </a>
+                        <div class="project-row-body">
+                            <div class="project-header-row">
+                                <p class="project-label">
+                                    <span class="project-category">Developer Marketplace</span>
+                                    <span class="project-period">Vue 3 &amp; Next.js 16</span>
+                                </p>
+                                <span class="live-badge">Live · Marketplace</span>
+                            </div>
+                            <h3>N-GELO — Digital Marketplace for Developers</h3>
+                            <p class="project-row-desc">Rebuilt a BCA major project into a developer digital marketplace shipping from a unified spec across dual pixel-identical stacks: Vue 3 + Pinia + shadcn-vue and Next.js 16 + React 19 + Zustand. Features 14 developer products across 7 categories, faceted search, interactive code previews, coupon-supported cart, mock checkout with order generation, and buyer/seller/admin dashboards.</p>
+                            <div class="tag-row">
+                                <span>Vue 3 / Next.js 16</span>
+                                <span>Pinia / Zustand</span>
+                                <span>shadcn UI</span>
+                                <span>Tailwind CSS</span>
+                                <span>TypeScript</span>
+                                <span>Vercel</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="https://ecom-seven-sand.vercel.app" target="_blank" rel="noopener noreferrer">
+                                    <span>Live site</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                </a>
+                                <a href="https://github.com/abustark/project_bmw" target="_blank" rel="noopener noreferrer">
+                                    <span>GitHub repo</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                </a>
+                                <button type="button" data-open-project="ngelo" aria-label="Open case notes: N-GELO">Case notes</button>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- 6. CoverCraft (AI Cover Letter Builder) -->
+                    <article class="project-card project-row reveal" data-category="ai web" data-project="covercraft">
+                        <a class="project-row-thumb" href="https://github.com/abustark/cover_letter_gen" target="_blank" rel="noopener noreferrer" aria-label="Open CoverCraft GitHub repository">
+                            <picture>
+                                <source srcset="pics/projects/covercraft.webp" type="image/webp">
+                                <img src="pics/projects/covercraft.png" alt="CoverCraft AI cover letter builder screenshot" width="900" height="560" loading="lazy">
+                            </picture>
+                        </a>
+                        <div class="project-row-body">
+                            <div class="project-header-row">
+                                <p class="project-label">
+                                    <span class="project-category">Applied AI</span>
+                                    <span class="project-period">React 19 &amp; Vercel Functions</span>
+                                </p>
+                                <span class="live-badge live-badge-private">GitHub · Source</span>
+                            </div>
+                            <h3>CoverCraft — AI Cover Letter Builder</h3>
+                            <p class="project-row-desc">Built an applied AI cover-letter generator with React 19, Vite, TypeScript, and Tailwind CSS v4. Features two Vercel serverless proxy functions that isolate OpenRouter keys and scrape job postings server-side to bypass CORS. Includes lazy-loaded PDF/DOCX resume parsing with optional AI reformatting, 16 mode-and-tone model routing paths, Google sign-in gating, and one-click PDF/DOCX export.</p>
+                            <div class="tag-row">
+                                <span>React 19</span>
+                                <span>TypeScript</span>
+                                <span>Tailwind CSS v4</span>
+                                <span>Vercel Functions</span>
+                                <span>OpenRouter</span>
+                                <span>Google OAuth</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="https://github.com/abustark/cover_letter_gen" target="_blank" rel="noopener noreferrer">
+                                    <span>GitHub repo</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                </a>
+                                <button type="button" data-open-project="covercraft" aria-label="Open case notes: CoverCraft">Case notes</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </details>
+            <div class="section-end" aria-hidden="true"><span></span></div>
+        </section>
+
+        <!-- Section 03: Technical Capabilities -->
+        <section class="section skills-section" id="skills" aria-labelledby="skills-title">
+            <div class="section-sticky">
+                <p class="section-index">03 / skills</p>
+            </div>
+            <h2 id="skills-title">Technical Capabilities</h2>
+            <div class="section-head">
+                <p class="section-lead">
+                    Core technical competencies across enterprise data analysis, database systems, predictive machine learning, and applied AI development.
+                </p>
+            </div>
+
+            <div class="skills-grid">
+                <!-- Card 1: Data Analysis & SQL Intelligence -->
+                <article class="skills-card spotlight-card reveal" data-skill-type="analytics">
+                    <div class="skills-card-header">
+                        <div class="skills-icon-wrap">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        </div>
+                        <div>
+                            <p class="mono-label">01 / Analytics</p>
+                            <h3>Data Analysis &amp; SQL Querying</h3>
+                        </div>
+                    </div>
+                    <div class="skills-metric-pill">
+                        <span class="status-dot"></span>
+                        <span>Structured Querying &amp; Business Intelligence</span>
+                    </div>
+                    <p>Extracting operational insights from large-scale multi-modal data, authoring optimized relational queries (MySQL &amp; PostgreSQL), building automated Python data pipelines, and delivering executive dashboards via Power BI and MS Excel.</p>
+                    <div class="tool-group">
+                        <span>SQL (MySQL &amp; Postgres)</span>
+                        <span>Python</span>
+                        <span>Pandas</span>
+                        <span>Power BI</span>
+                        <span>MS Excel</span>
+                        <span>Feature Engineering</span>
+                        <span>ETL Pipelines</span>
+                    </div>
+                </article>
+
+                <!-- Card 2: Predictive Machine Learning -->
+                <article class="skills-card spotlight-card reveal" data-skill-type="ml">
+                    <div class="skills-card-header">
+                        <div class="skills-icon-wrap">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                        </div>
+                        <div>
+                            <p class="mono-label">02 / Modeling</p>
+                            <h3>Predictive ML &amp; Modeling</h3>
+                        </div>
+                    </div>
+                    <div class="skills-metric-pill">
+                        <span class="status-dot"></span>
+                        <span>Supervised Learning &amp; Benchmarking</span>
+                    </div>
+                    <p>End-to-end predictive modeling workflows: exploratory data analysis, data transformations, Random Forest and regression baseline benchmarking, and real-time interactive deployment on Streamlit.</p>
+                    <div class="tool-group">
+                        <span>Scikit-learn</span>
+                        <span>Pandas</span>
+                        <span>NumPy</span>
+                        <span>Random Forest</span>
+                        <span>Regression Baselines</span>
+                        <span>Jupyter Notebooks</span>
+                        <span>Streamlit</span>
+                        <span>Model Evaluation</span>
+                    </div>
+                </article>
+
+                <!-- Card 3: Database Systems & Backend Engineering -->
+                <article class="skills-card spotlight-card reveal" data-skill-type="ai">
+                    <div class="skills-card-header">
+                        <div class="skills-icon-wrap">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>
+                        </div>
+                        <div>
+                            <p class="mono-label">03 / Databases</p>
+                            <h3>Database Architecture &amp; Backend Systems</h3>
+                        </div>
+                    </div>
+                    <div class="skills-metric-pill">
+                        <span class="status-dot"></span>
+                        <span>Relational Schemas &amp; Serverless Caching</span>
+                    </div>
+                    <p>Designing normalized relational schemas and high-throughput document stores, engineering cached connection utilities in MongoDB Atlas to eliminate serverless query latency, and building secure REST APIs.</p>
+                    <div class="tool-group">
+                        <span>PostgreSQL</span>
+                        <span>MySQL</span>
+                        <span>MongoDB Atlas</span>
+                        <span>Firebase Firestore</span>
+                        <span>Schema Design</span>
+                        <span>Node.js &amp; Express</span>
+                        <span>REST APIs</span>
+                        <span>Vercel Functions</span>
+                    </div>
+                </article>
+
+                <!-- Card 4: Enterprise Validation & Data Rigor -->
+                <article class="skills-card spotlight-card reveal" data-skill-type="quality">
+                    <div class="skills-card-header">
+                        <div class="skills-icon-wrap">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+                        </div>
+                        <div>
+                            <p class="mono-label">04 / Enterprise Rigor</p>
+                            <h3>ML Data Operations &amp; Pipeline Rigor</h3>
+                        </div>
+                    </div>
+                    <div class="skills-metric-pill">
+                        <span class="status-dot"></span>
+                        <span>Amazon Enterprise Experience · 98%+ Accuracy</span>
+                    </div>
+                    <p>Auditing enterprise multimodal training datasets (text, image, audio, video) at Amazon, authoring SQL &amp; Python verification scripts, diagnosing throughput bottlenecks, and proposing workflow UX improvements that boosted team efficiency by 16%.</p>
+                    <div class="tool-group">
+                        <span>Data Quality Audits</span>
+                        <span>Dataset Reliability</span>
+                        <span>Multimodal ML Datasets</span>
+                        <span>SQL &amp; Python Scripts</span>
+                        <span>Throughput Escalation</span>
+                        <span>+16% Team Efficiency</span>
+                        </div>
+                </article>
+            </div>
+            <div class="section-end" aria-hidden="true"><span></span></div>
+        </section>
+
+        <!-- Section 04: Experience & Education -->
+        <section class="section experience-section" id="experience" aria-labelledby="experience-title">
+            <div class="section-sticky">
+                <p class="section-index">04 / experience</p>
+            </div>
+            <h2 id="experience-title">Experience &amp; Education</h2>
+            <div class="section-head">
+                <p class="section-lead">
+                    Enterprise data quality evaluation at Amazon and Master's degree in Computer Applications.
+                </p>
+            </div>
+
+            <div class="timeline-container">
+                <div class="timeline-spine" aria-hidden="true">
+                    <svg class="timeline-spine-svg" viewBox="0 0 24 500" preserveAspectRatio="none" fill="none">
+                        <!-- Background track rail from bottom education to top job -->
+                        <path class="timeline-rail" d="M12,488 Q4,410 12,350 T12,250 Q4,160 12,100 T12,12" stroke="var(--line)" stroke-width="2" stroke-linecap="round" />
+                        <!-- Dynamic glowing wiggle energy wave moving from bottom education up to top job -->
+                        <path class="timeline-wave" pathLength="500" d="M12,488 Q4,410 12,350 T12,250 Q4,160 12,100 T12,12" stroke="url(#timeline-grad)" stroke-width="3" stroke-linecap="round" />
+                        <defs>
+                            <linearGradient id="timeline-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+                                <stop offset="0%" stop-color="var(--accent-cool)" stop-opacity="0.3" />
+                                <stop offset="60%" stop-color="var(--accent)" stop-opacity="0.9" />
+                                <stop offset="100%" stop-color="var(--accent-strong)" stop-opacity="1" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <ol class="timeline" id="experience-timeline">
+                    <li class="timeline-item reveal" data-milestone="job">
+                        <div class="timeline-node">
+                            <span class="timeline-dot current"></span>
+                        </div>
+                        <time><span class="status-dot"></span> Aug 2023 — Present</time>
+                        <div class="timeline-body">
+                            <h3>ML Data Associate II · Amazon</h3>
+                            <p class="timeline-location">Chennai, Tamil Nadu, India</p>
+                            <p>
+                                Maintained 98%+ data accuracy and integrity across large-scale multimodal ML datasets (text, image, audio, video) while exceeding productivity targets, reaching up to 240% of monthly goals. Authored SQL queries and operational Python scripts to validate data records, correct inconsistencies, and strengthen input quality for downstream model training pipelines. Evaluated internal tools via structured test workflows, delivering UI/UX enhancements that drove a 16% increase in team efficiency, and escalated critical throughput bottlenecks to technical engineering teams for rapid resolution.
+                            </p>
+                        </div>
+                    </li>
+                    <li class="timeline-item reveal" data-milestone="mca">
+                        <div class="timeline-node">
+                            <span class="timeline-dot"></span>
+                        </div>
+                        <time>2021 — 2023</time>
+                        <div class="timeline-body">
+                            <h3>Master of Computer Applications (MCA)</h3>
+                            <p class="timeline-location">The American College · Madurai, Tamil Nadu, India</p>
+                            <p>Specialized in Advanced Database Management Systems, Machine Learning, Cloud Architectures, and Object-Oriented Software Design.</p>
+                        </div>
+                    </li>
+                    <li class="timeline-item reveal" data-milestone="bca">
+                        <div class="timeline-node">
+                            <span class="timeline-dot"></span>
+                        </div>
+                        <time>2018 — 2021</time>
+                        <div class="timeline-body">
+                            <h3>Bachelor of Computer Applications (BCA)</h3>
+                            <p class="timeline-location">Thiagarajar College · Madurai, Tamil Nadu, India</p>
+                            <p>Foundations in Core Computer Science, Relational Database Normalization, Data Structures &amp; Algorithms, and Web Development.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+            <div class="section-end" aria-hidden="true"><span></span></div>
+        </section>
+
+        <!-- Section 05: Get In Touch -->
+        <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+            <div class="contact-card spotlight-card reveal">
+                <div>
+                    <p class="section-index">05 / contact</p>
+                    <h2 id="contact-title">Get In Touch</h2>
+                    <p class="section-lead">
+                        Open to <strong>Data &amp; Analytics Engineer</strong>, <strong>Data Analyst</strong>, <strong>Database / SQL Developer</strong>, and <strong>Applied AI</strong> roles — prioritizing Remote and Hybrid opportunities (Madurai, Coimbatore, Chennai). Feel free to connect directly via email or LinkedIn.
+                    </p>
+                    <div class="contact-links">
+                        <a class="secondary-button" href="mailto:bas.abu0802@gmail.com">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            <span>bas.abu0802@gmail.com</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/bas-abu/" target="_blank" rel="noopener noreferrer">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="https://github.com/abustark" target="_blank" rel="noopener noreferrer">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                            <span>GitHub</span>
+                        </a>
+                    </div>
+                </div>
+
+                <form id="contact-form" action="https://formspree.io/f/xqaebqgb" method="POST">
+                    <label for="contact-name">
+                        <span>Name</span>
+                        <input id="contact-name" type="text" name="name" autocomplete="name" maxlength="80" placeholder="Your name" required>
+                    </label>
+                    <label for="contact-email">
+                        <span>Email</span>
+                        <input id="contact-email" type="email" name="email" autocomplete="email" maxlength="120" placeholder="you@company.com" required>
+                    </label>
+                    <label for="contact-message">
+                        <span>Message</span>
+                        <textarea id="contact-message" name="message" rows="4" maxlength="2000" placeholder="Describe the role, project, or data challenge..." required aria-describedby="form-note"></textarea>
+                    </label>
+                    <input type="text" name="_gotcha" class="hidden-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <button class="primary-button" type="submit" id="contact-submit">
+                        <span>Send message</span>
+                        <span class="btn-icon-pill" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                        </span>
+                    </button>
+                    <p class="form-note" id="form-note">Form delivery is instant via Formspree. Direct email: bas.abu0802@gmail.com</p>
+                    <div class="form-message" id="form-message" role="status" aria-live="polite"></div>
+                </form>
+            </div>
+            <div class="section-end" aria-hidden="true"><span></span></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-brand-wrap">
+            <p class="footer-copy">&copy; 2026 ABu. All rights reserved.</p>
+            <p class="footer-tagline">Crafted for data precision, high performance, and real-world impact.</p>
+        </div>
+        <div class="footer-actions">
+            <a class="footer-link" href="https://www.linkedin.com/in/bas-abu/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z"/></svg>
+                <span>LinkedIn</span>
+            </a>
+            <a class="footer-link" href="https://github.com/abustark" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                <span>GitHub</span>
+            </a>
+            <a class="footer-link" href="assets/Basith_AbuSyed_Resume.pdf" target="_blank" rel="noopener noreferrer" data-open-resume aria-label="Preview resume (quick look)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                <span>Resume</span>
+            </a>
+            <button type="button" data-copy-link>Copy portfolio link</button>
+            <a href="#home">Back to top ↑</a>
+        </div>
+    </footer>
+
+    <!-- Interactive Spotlight Command Palette Modal -->
+    <dialog class="command-dialog" id="command-menu" aria-modal="true" aria-label="Command Palette">
+        <div class="command-search-bar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="command-search-input" class="command-search-input" placeholder="Search projects, skills, themes..." autocomplete="off" spellcheck="false">
+            <button type="button" class="dialog-close" data-close-command aria-label="Close command palette">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <div class="command-results" id="command-results" role="listbox">
+        </div>
+        <div class="command-footer">
+            <div class="command-shortcuts">
+                <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+                <span><kbd>↵</kbd> select</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+            <span>Spotlight</span>
+        </div>
+    </dialog>
+
+    <!-- Case Notes Modal -->
+    <dialog class="project-dialog" id="project-dialog" aria-modal="true" aria-labelledby="dialog-title">
+        <div class="dialog-header">
+            <div>
+                <p class="project-label" id="dialog-label"></p>
+                <h2 id="dialog-title"></h2>
+            </div>
+            <button class="dialog-close" type="button" data-close-dialog aria-label="Close project details">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <p id="dialog-description"></p>
+        <div class="dialog-grid">
+            <div>
+                <h3>Focus &amp; Problem Solved</h3>
+                <p id="dialog-focus"></p>
+            </div>
+            <div>
+                <h3>Technology &amp; Architecture</h3>
+                <div class="tag-row" id="dialog-tags"></div>
+            </div>
+        </div>
+        <div class="project-actions dialog-actions-spaced">
+            <a class="primary-button" id="dialog-link" href="#" target="_blank" rel="noopener noreferrer">
+                <span>Open project</span>
+                <span class="btn-icon-pill" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </span>
+            </a>
+        </div>
+    </dialog>
+
+    <!-- Resume Quick-Look Modal -->
+    <dialog class="resume-dialog" id="resume-dialog" aria-modal="true" aria-labelledby="resume-title">
+        <div class="dialog-header">
+            <div>
+                <p class="project-label">Resume · Quick look</p>
+                <h2 id="resume-title">Basith AbuSyed</h2>
+                <p class="resume-role">Data &amp; Analytics Engineer</p>
+            </div>
+            <button class="dialog-close" type="button" data-close-resume aria-label="Close resume preview">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <p class="resume-contact">
+            <a href="mailto:bas.abu0802@gmail.com">bas.abu0802@gmail.com</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://www.linkedin.com/in/bas-abu/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://github.com/abustark" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <span aria-hidden="true">·</span>
+            <span>Madurai, India · Remote &amp; Hybrid</span>
+        </p>
+        <p class="resume-summary">Data &amp; Analytics Engineer with 3+ years of enterprise experience at Amazon validating large-scale ML datasets with 98%+ accuracy — SQL &amp; Python validation scripting, predictive modeling, and deployed AI applications.</p>
+        <div class="dialog-grid resume-grid">
+            <div>
+                <h3>Experience</h3>
+                <p><strong>ML Data Associate II · Amazon</strong> (Aug 2023 — Present, Chennai): 98%+ data accuracy across multimodal datasets; productivity up to 240% of goals; SQL/Python validation tooling; UI/UX work driving +16% team efficiency.</p>
+            </div>
+            <div>
+                <h3>Education</h3>
+                <p><strong>MCA</strong>, The American College (2021 — 2023): DBMS, Machine Learning, Cloud, OOD.<br><strong>BCA</strong>, Thiagarajar College (2018 — 2021): CS foundations, RDBMS, DSA, Web Dev.</p>
+            </div>
+        </div>
+        <div class="tag-row resume-tags" aria-label="Core skills">
+            <span>SQL</span><span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>Power BI</span><span>PostgreSQL</span><span>MongoDB</span><span>Streamlit</span>
+        </div>
+        <div class="resume-actions">
+            <a class="primary-button" href="assets/Basith_AbuSyed_Resume.pdf" download="Basith_AbuSyed_Resume.pdf">
+                <span>Download PDF</span>
+                <span class="btn-icon-pill" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                </span>
+            </a>
+            <button class="secondary-button" type="button" data-copy-resume>
+                <span>Copy plaintext</span>
+            </button>
+        </div>
+    </dialog>
+
+    <!-- Keyboard Shortcuts Cheat Sheet Dialog -->
+    <dialog class="shortcuts-dialog" id="shortcuts-dialog" aria-modal="true" aria-labelledby="shortcuts-dialog-title">
+        <div class="dialog-header">
+            <div>
+                <p class="mono-label">Ergonomics &amp; Hotkeys</p>
+                <h2 id="shortcuts-dialog-title">Keyboard Shortcuts</h2>
+            </div>
+            <button class="dialog-close" type="button" data-close-shortcuts aria-label="Close shortcuts dialog">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <div class="shortcuts-grid">
+            <div class="shortcut-item"><kbd>1</kbd><span>Home / Hero</span></div>
+            <div class="shortcut-item"><kbd>2</kbd><span>About / Target Roles</span></div>
+            <div class="shortcut-item"><kbd>3</kbd><span>Featured Projects</span></div>
+            <div class="shortcut-item"><kbd>4</kbd><span>Skills &amp; Capabilities</span></div>
+            <div class="shortcut-item"><kbd>5</kbd><span>Contact Section</span></div>
+            <div class="shortcut-item"><kbd>G</kbd><kbd>P</kbd><span>Jump to Projects</span></div>
+            <div class="shortcut-item"><kbd>G</kbd><kbd>E</kbd><span>Jump to Experience</span></div>
+            <div class="shortcut-item"><kbd>T</kbd><span>Cycle Color Palette</span></div>
+            <div class="shortcut-item"><kbd>V</kbd><span>Toggle Grid / List View</span></div>
+            <div class="shortcut-item"><kbd>R</kbd><span>Resume Quick-Look</span></div>
+            <div class="shortcut-item"><kbd>Ctrl K</kbd><span>Spotlight Command Menu</span></div>
+            <div class="shortcut-item"><kbd>?</kbd><span>Show / Hide Shortcuts</span></div>
+        </div>
+    </dialog>
+
+    <!-- Toast Component -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <span id="toast-text">Notification</span>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
