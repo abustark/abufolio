@@ -435,6 +435,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     let currentSqlPreset = 'role';
+    let sqlExecutionTimer = null;
 
     const renderSqlTable = (preset) => {
         if (!sqlResults || !preset) return;
@@ -452,6 +453,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const runMockSqlQuery = () => {
         if (!sqlRunBtn || !sqlStatus) return;
+        if (sqlExecutionTimer) {
+            clearTimeout(sqlExecutionTimer);
+            sqlExecutionTimer = null;
+        }
         const preset = SQL_PRESETS[currentSqlPreset] || SQL_PRESETS.role;
         const rowCount = preset.rows.length;
         sqlRunBtn.setAttribute('disabled', 'true');
@@ -459,14 +464,15 @@ document.addEventListener('DOMContentLoaded', () => {
         sqlStatus.textContent = 'Executing query on replica...';
         sqlStatus.classList.add('executing');
 
-        if (sqlResults) {
+        if (sqlResults && !sqlResults.hidden) {
             sqlResults.style.opacity = '0.5';
         }
 
-        setTimeout(() => {
+        sqlExecutionTimer = setTimeout(() => {
             const execMs = Math.floor(Math.random() * 8 + 11);
             renderSqlTable(preset);
             if (sqlResults) {
+                sqlResults.hidden = false;
                 sqlResults.style.opacity = '1';
                 const headerSpan = sqlResults.querySelector('.sql-result-header span');
                 if (headerSpan) headerSpan.textContent = `RESULT SET (${rowCount} ${rowCount === 1 ? 'row' : 'rows'} · ${execMs}ms)`;
@@ -475,6 +481,7 @@ document.addEventListener('DOMContentLoaded', () => {
             sqlStatus.classList.remove('executing');
             sqlRunBtn.removeAttribute('disabled');
             sqlRunBtn.classList.remove('is-running');
+            sqlExecutionTimer = null;
         }, 280);
     };
 
@@ -493,7 +500,22 @@ document.addEventListener('DOMContentLoaded', () => {
             if (sqlLineNumbers) {
                 sqlLineNumbers.innerHTML = Array.from({ length: preset.lines }, (_, i) => `<span>${i + 1}</span>`).join('');
             }
-            runMockSqlQuery();
+            // Reset query results and status so user clicks "Run Query" to execute
+            if (sqlExecutionTimer) {
+                clearTimeout(sqlExecutionTimer);
+                sqlExecutionTimer = null;
+            }
+            if (sqlResults) {
+                sqlResults.hidden = true;
+            }
+            if (sqlStatus) {
+                sqlStatus.textContent = 'Ready to execute';
+                sqlStatus.classList.remove('executing');
+            }
+            if (sqlRunBtn) {
+                sqlRunBtn.removeAttribute('disabled');
+                sqlRunBtn.classList.remove('is-running');
+            }
         });
     });
 

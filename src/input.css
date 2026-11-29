@@ -4644,7 +4644,7 @@ details.estimator[open] .estimator-summary::after {
     gap: 0.5rem;
     padding: 0.5rem 0.85rem;
     background: color-mix(in srgb, var(--surface) 90%, transparent);
-    border-bottom: 1px solid var(--line);
+    border-bottom: none;
     min-height: 2.6rem;
 }
 
@@ -4693,6 +4693,12 @@ details.estimator[open] .estimator-summary::after {
 .sql-results-window {
     padding: 0.65rem 0.85rem 0.75rem;
     background: rgba(0, 0, 0, 0.2);
+    border-top: 1px solid var(--line);
+    transition: opacity 180ms ease;
+}
+
+.sql-results-window[hidden] {
+    display: none !important;
 }
 
 .light-mode .sql-results-window {
