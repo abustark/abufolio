@@ -32,10 +32,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # Rebuild the stylesheet so the staleness gate compares against a fresh
-      # compile rather than skipping when `node_modules/.bin` is cold.
-      - name: Compile CSS
-        run: npm run build:css
+      - name: Typecheck & build bundle
+        run: npm run build
 
       - name: Run quality gates
         run: npm run check
@@ -60,8 +58,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Compile CSS
-        run: npm run build:css
+      - name: Build bundle
+        run: npm run build
 
       - name: Verify live project URLs
         run: npm run check:links

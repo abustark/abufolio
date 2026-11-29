@@ -1,13 +1,15 @@
 {
   "name": "abufolio",
-  "version": "1.0.0",
-  "description": "Personal portfolio of Basith AbuSyed — data, analytics and applied AI projects.",
+  "version": "2.0.0",
+  "description": "Personal portfolio of Basith AbuSyed — Data & Analytics Engineer, ML Data Associate II at Amazon.",
   "private": true,
+  "type": "module",
   "scripts": {
-    "build:css": "tailwindcss -i ./src/input.css -o ./css/styles.css --minify",
-    "watch:css": "tailwindcss -i ./src/input.css -o ./css/styles.css --watch",
+    "dev": "vite",
     "build:assets": "node scripts/build-assets.mjs",
-    "build": "npm run build:css && npm run build:assets",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
     "check": "node scripts/check-site.mjs",
     "check:links": "node scripts/check-site.mjs --links",
     "shots": "node scripts/capture-previews.mjs"
@@ -21,25 +23,40 @@
     "data-analytics",
     "machine-learning",
     "applied-ai",
-    "full-stack",
-    "static-site",
+    "react",
+    "vite",
+    "threejs",
+    "lenis",
+    "gsap",
     "tailwindcss"
   ],
   "author": "Basith AbuSyed",
   "license": "UNLICENSED",
-  "type": "commonjs",
   "bugs": {
     "url": "https://github.com/abustark/abufolio/issues"
   },
   "homepage": "https://abufolio.vercel.app/",
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "@phosphor-icons/react": "^2.1.10",
+    "@react-three/fiber": "^9.8.2",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.29",
+    "motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
   "devDependencies": {
-    "@fontsource/geist-mono": "^5.3.0",
-    "@fontsource/geist-sans": "^5.3.0",
-    "@fontsource/space-grotesk": "^5.3.0",
-    "autoprefixer": "^10.4.21",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.0",
     "playwright": "^1.63.0",
-    "postcss": "^8.5.6",
     "sharp": "^0.35.3",
-    "tailwindcss": "^3.4.13"
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0"
   }
 }

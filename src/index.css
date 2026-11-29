@@ -1,0 +1,449 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------
+   Self-Hosted Web Fonts (All weights actually present in assets/fonts)
+------------------------------------------------------------- */
+@font-face {
+    font-family: "Space Grotesk";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: url("/assets/fonts/space-grotesk-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Space Grotesk";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 500;
+    src: url("/assets/fonts/space-grotesk-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Space Grotesk";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 700;
+    src: url("/assets/fonts/space-grotesk-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Geist Sans";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: url("/assets/fonts/geist-sans-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Geist Sans";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 500;
+    src: url("/assets/fonts/geist-sans-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Geist Sans";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 600;
+    src: url("/assets/fonts/geist-sans-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Geist Sans";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 700;
+    src: url("/assets/fonts/geist-sans-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Geist Sans";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 900;
+    src: url("/assets/fonts/geist-sans-latin-900-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Geist Mono";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: url("/assets/fonts/geist-mono-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Geist Mono";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 500;
+    src: url("/assets/fonts/geist-mono-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Geist Mono";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 700;
+    src: url("/assets/fonts/geist-mono-latin-700-normal.woff2") format("woff2");
+}
+
+@theme {
+    --font-display: "Space Grotesk", system-ui, sans-serif;
+    --font-sans: "Geist Sans", system-ui, sans-serif;
+    --font-mono: "Geist Mono", Consolas, monospace;
+}
+
+/* -------------------------------------------------------------
+   Signature 4-Palette + Dark/Light Token System
+------------------------------------------------------------- */
+:root {
+    color-scheme: dark;
+    --bg: #080d13;
+    --bg-soft: #0e1621;
+    --surface: #111b27;
+    --surface-elevated: #152232;
+    --surface-glass: rgba(15, 24, 36, 0.82);
+    --surface-hover: #1a2a3d;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --line: rgba(241, 245, 249, 0.12);
+    --ink: #071016;
+    --danger: #f87171;
+    --success: #10b981;
+    --shadow-sm: 0 8px 24px -6px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 28px 64px -16px rgba(0, 0, 0, 0.65);
+
+    /* Palette 1: Cyber Emerald (Default) */
+    --accent: #10b981;
+    --accent-strong: #059669;
+    --accent-cool: #34d399;
+    --accent-glow: rgba(16, 185, 129, 0.24);
+    --line-strong: rgba(16, 185, 129, 0.34);
+}
+
+[data-palette="violet"] {
+    --accent: #c084fc;
+    --accent-strong: #a855f7;
+    --accent-cool: #818cf8;
+    --accent-glow: rgba(192, 132, 252, 0.24);
+    --line-strong: rgba(192, 132, 252, 0.34);
+}
+
+[data-palette="blue"] {
+    --accent: #38bdf8;
+    --accent-strong: #0284c7;
+    --accent-cool: #60a5fa;
+    --accent-glow: rgba(56, 189, 248, 0.24);
+    --line-strong: rgba(56, 189, 248, 0.34);
+}
+
+[data-palette="amber"] {
+    --accent: #fbbf24;
+    --accent-strong: #f59e0b;
+    --accent-cool: #fb7185;
+    --accent-glow: rgba(251, 191, 36, 0.24);
+    --line-strong: rgba(251, 191, 36, 0.34);
+}
+
+.light-mode {
+    color-scheme: light;
+    --bg: #f6f8fb;
+    --bg-soft: #eef2f7;
+    --surface: #ffffff;
+    --surface-elevated: #ffffff;
+    --surface-glass: rgba(255, 255, 255, 0.86);
+    --surface-hover: #f1f5f9;
+    --text: #0f172a;
+    --muted: #475569;
+    --line: rgba(15, 23, 42, 0.11);
+    --ink: #ffffff;
+    --danger: #dc2626;
+    --success: #047857;
+    --shadow-sm: 0 8px 24px -8px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 24px 60px -16px rgba(15, 23, 42, 0.15);
+
+    --accent: #047857;
+    --accent-strong: #065f46;
+    --accent-cool: #0f766e;
+    --accent-glow: rgba(4, 120, 87, 0.18);
+    --line-strong: rgba(4, 120, 87, 0.3);
+}
+
+.light-mode[data-palette="violet"] {
+    --accent: #7e22ce;
+    --accent-strong: #6b21a8;
+    --accent-cool: #4338ca;
+    --accent-glow: rgba(126, 34, 206, 0.16);
+    --line-strong: rgba(126, 34, 206, 0.28);
+}
+
+.light-mode[data-palette="blue"] {
+    --accent: #0369a1;
+    --accent-strong: #075985;
+    --accent-cool: #2563eb;
+    --accent-glow: rgba(3, 105, 161, 0.16);
+    --line-strong: rgba(3, 105, 161, 0.28);
+}
+
+.light-mode[data-palette="amber"] {
+    --accent: #b45309;
+    --accent-strong: #92400e;
+    --accent-cool: #be123c;
+    --accent-glow: rgba(180, 83, 9, 0.16);
+    --line-strong: rgba(180, 83, 9, 0.28);
+}
+
+/* -------------------------------------------------------------
+   Base Typography, Selection, Scrollbar & Focus
+------------------------------------------------------------- */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    overflow-x: clip;
+    scrollbar-color: var(--accent) var(--bg);
+    scrollbar-width: thin;
+}
+
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+body {
+    min-height: 100dvh;
+    margin: 0;
+    overflow-x: clip;
+    background:
+        radial-gradient(circle at 12% 6%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 36rem),
+        radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--accent-cool) 14%, transparent), transparent 30rem),
+        linear-gradient(145deg, var(--bg), var(--bg-soft) 55%, var(--bg));
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 15.5px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 220ms ease, color 220ms ease;
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--ink);
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--accent), var(--accent-strong));
+    border: 2px solid var(--bg);
+    border-radius: 999px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.skip-link {
+    position: fixed;
+    left: 1rem;
+    top: 1rem;
+    z-index: 300;
+    transform: translateY(-160%);
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--ink);
+    padding: 0.7rem 1.2rem;
+    font-weight: 700;
+    box-shadow: var(--shadow-lg);
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+/* -------------------------------------------------------------
+   Hardware-Friendly Card Surfaces & Spotlight Hook
+   (Backdrop-blur reserved strictly for fixed/sticky overlays!)
+------------------------------------------------------------- */
+.surface-card {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    box-shadow: var(--shadow-sm);
+    transition: border-color 240ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1), transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.surface-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+        420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+        color-mix(in srgb, var(--accent) 14%, transparent),
+        transparent 62%
+    );
+    transition: opacity 280ms ease;
+}
+
+.surface-card:hover {
+    border-color: var(--line-strong);
+    box-shadow: 0 18px 44px -14px var(--accent-glow), var(--shadow-sm);
+}
+
+.surface-card:hover::after {
+    opacity: 1;
+}
+
+.surface-card.skill-match-glow {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), 0 18px 42px -10px var(--accent-glow);
+}
+
+/* -------------------------------------------------------------
+   Sticky Section Bar & Fixed Frosted Surfaces
+------------------------------------------------------------- */
+.glass-chrome {
+    background: var(--surface-glass);
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .glass-chrome {
+        background: var(--surface-elevated);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+}
+
+/* -------------------------------------------------------------
+   Live Dot Pulse & Marquee
+------------------------------------------------------------- */
+@keyframes pulse-ring {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.85;
+    }
+    70% {
+        transform: scale(2.2);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(2.4);
+        opacity: 0;
+    }
+}
+
+.live-dot {
+    position: relative;
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: var(--accent);
+    flex-shrink: 0;
+}
+
+.live-dot::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--accent) 60%, transparent);
+    animation: pulse-ring 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes marquee-slide {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-slide 34s linear infinite;
+    will-change: transform;
+}
+
+.marquee-wrap:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes caret-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.caret-blink {
+    animation: caret-blink 1s steps(1) infinite;
+}
+
+/* -------------------------------------------------------------
+   Native Dialog Styling
+------------------------------------------------------------- */
+dialog.native-dialog {
+    margin: auto;
+    border: 1px solid var(--line-strong);
+    border-radius: 1.25rem;
+    background: var(--surface-elevated);
+    color: var(--text);
+    box-shadow: var(--shadow-lg);
+    padding: 0;
+    max-height: 88dvh;
+    overflow: hidden;
+}
+
+dialog.native-dialog::backdrop {
+    background: rgba(5, 8, 13, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* -------------------------------------------------------------
+   Reduced Motion Respect (Honors OS setting strictly)
+------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .marquee-track {
+        animation: none !important;
+    }
+
+    .live-dot::before {
+        animation: none !important;
+        opacity: 0;
+    }
+}

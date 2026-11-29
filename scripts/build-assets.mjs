@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import sharp from 'sharp';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const pics = join(root, 'pics');
+const pics = join(root, 'public', 'pics');
 const projectPics = join(pics, 'projects');
 
 mkdirSync(pics, { recursive: true });

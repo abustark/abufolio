@@ -15,7 +15,7 @@ import { chromium } from 'playwright';
 import sharp from 'sharp';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const outDir = join(root, 'pics', 'projects');
+const outDir = join(root, 'public', 'pics', 'projects');
 mkdirSync(outDir, { recursive: true });
 
 const WIDTH = 900;
