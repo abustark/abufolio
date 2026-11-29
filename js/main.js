@@ -79,13 +79,13 @@ const COMMAND_ACTIONS = [
     { type: 'action', title: 'Open Resume (PDF)', subtitle: 'Quick look, download or copy plaintext', action: 'open-resume', badge: 'Action', keywords: '/resume resume cv' },
     { type: 'action', title: 'Copy Portfolio Link', subtitle: 'Share this website link', action: 'copy-link', badge: 'Action' },
 
-    // Projects
-    { type: 'project', title: 'PriceTrail — Smart Price Tracker', subtitle: 'Next.js 14, MongoDB Atlas & Vercel Cron', target: 'https://price-trail-ruddy.vercel.app/', badge: 'Live App' },
+    // Projects (ranked best-first matching PROJECT-INFO.md)
     { type: 'project', title: 'ABot — Multi-Model AI Chat Hub', subtitle: '31 Models across Gemini, Groq, NIM & OpenRouter', target: 'https://abot-ai.vercel.app/', badge: 'Live App' },
     { type: 'project', title: 'Linkly — Link Management Platform', subtitle: 'Serverless Vercel, MongoDB Atlas & REST API', target: 'https://linkly-link.vercel.app/', badge: 'Live Utility' },
+    { type: 'project', title: 'PriceTracked — Ecommerce Price Tracker', subtitle: 'Next.js 15, React 19, MongoDB Atlas & Vercel Cron', target: 'https://pricetracked.vercel.app/', badge: 'Live App' },
     { type: 'project', title: 'House Price Prediction', subtitle: 'Streamlit Random Forest ML App (R² = 0.787)', target: 'https://house-price-prediction-using-machine-learning-algorithms-9qccn.streamlit.app/', badge: 'Live ML' },
-    { type: 'project', title: 'N-Gelo — Modern Storefront', subtitle: 'Vue.js 3 & Vite Shopping Cart', target: 'https://ecom-seven-sand.vercel.app/', badge: 'Live App' },
-    { type: 'project', title: 'CoverCraft — AI Cover Letter Builder', subtitle: 'GitHub Repository (React + TypeScript)', target: 'https://github.com/abustark/cover_letter_gen', badge: 'GitHub' },
+    { type: 'project', title: 'N-GELO — Digital Marketplace', subtitle: 'Vue 3 & Next.js 16 Dual-Stack Storefront', target: 'https://ecom-seven-sand.vercel.app/', badge: 'Live App' },
+    { type: 'project', title: 'CoverCraft — AI Cover Letter Builder', subtitle: 'React 19 + Vercel Functions (Live + Source)', target: 'https://coverltr.vercel.app/', badge: 'Live App' },
 
     // Shortcut queries (/amazon, /skills)
     { type: 'nav', title: '/amazon — Amazon Experience', subtitle: 'ML Data Associate II, validation highlights', target: '#experience', badge: 'Shortcut', keywords: '/amazon amazon' },
@@ -208,42 +208,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 2. Dynamic Theme Mouse Cursor (Desktop)
     // -------------------------------------------------------------
     function updateDynamicCursor() {
-        try {
-            if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-
-            const computed = getComputedStyle(document.documentElement);
-            const accent = computed.getPropertyValue('--accent').trim() || '#10b981';
-            const cool = computed.getPropertyValue('--accent-cool').trim() || '#34d399';
-            const isLight = document.body.classList.contains('light-mode');
-            const strokeColor = isLight ? '%23ffffff' : '%2305080c';
-
-            const encAccent = encodeURIComponent(accent);
-            const encCool = encodeURIComponent(cool);
-
-            const defaultCursor = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'><polygon points='3,2 3,21 8.5,16.5 13.5,23 16.5,21 11.5,14.5 19,14.5' fill='${encAccent}' stroke='${strokeColor}' stroke-width='1.5' stroke-linejoin='round'/></svg>`;
-
-            const pointerCursor = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'><polygon points='3,2 3,21 8.5,16.5 13.5,23 16.5,21 11.5,14.5 19,14.5' fill='${encCool}' stroke='${strokeColor}' stroke-width='1.5' stroke-linejoin='round'/><circle cx='18' cy='18' r='3.5' fill='${encAccent}' stroke='${strokeColor}' stroke-width='1'/></svg>`;
-
-            let styleEl = document.getElementById('dynamic-cursor-style');
-            if (!styleEl) {
-                styleEl = document.createElement('style');
-                styleEl.id = 'dynamic-cursor-style';
-                document.head.appendChild(styleEl);
-            }
-
-            styleEl.textContent = `
-                @media (hover: hover) and (pointer: fine) {
-                    html, body {
-                        cursor: url("${defaultCursor}") 3 2, auto !important;
-                    }
-                    a, button, input[type="submit"], input[type="button"], select, [role="button"], [role="tab"], .filter-chip, .palette-option, .command-item, .project-card, .skills-card, .status-pill, summary {
-                        cursor: url("${pointerCursor}") 3 2, pointer !important;
-                    }
-                }
-            `;
-        } catch (e) {
-            console.warn('Cursor styling error:', e);
-        }
+        // Native OS cursors retained for crisp zero-overhead pointer feedback
     }
 
     // -------------------------------------------------------------
@@ -1520,4 +1485,174 @@ document.addEventListener('DOMContentLoaded', () => {
             submitButton?.removeAttribute('disabled');
         }
     });
+
+    // -------------------------------------------------------------
+    // 15. Lightweight 3D Card Perspective Tilt + Projected Spatial Lattice
+    // -------------------------------------------------------------
+    if (!prefersReducedMotion()) {
+        document.querySelectorAll('.spotlight-card, .profile-card, .terminal-card').forEach((card) => {
+            card.addEventListener('pointermove', (e) => {
+                const rect = card.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+                const px = e.clientX - rect.left;
+                const py = e.clientY - rect.top;
+                card.style.setProperty('--spot-x', `${px}px`);
+                card.style.setProperty('--spot-y', `${py}px`);
+                const strength = e.pointerType === 'mouse' ? 6 : 4;
+                const rx = (((py / rect.height) - 0.5) * -strength).toFixed(2);
+                const ry = (((px / rect.width) - 0.5) * strength).toFixed(2);
+                card.style.transform = `perspective(1050px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(5px)`;
+            }, { passive: true });
+
+            const resetTilt = () => {
+                card.style.transform = 'perspective(1050px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+            };
+            card.addEventListener('pointerleave', resetTilt, { passive: true });
+            card.addEventListener('pointerup', resetTilt, { passive: true });
+        });
+
+        const canvas3d = document.getElementById('ambient-3d-canvas');
+        const navConn = navigator.connection;
+        if (canvas3d instanceof HTMLCanvasElement && !navConn?.saveData) {
+            const ctx = canvas3d.getContext('2d');
+            if (ctx) {
+                const phi = (1 + Math.sqrt(5)) / 2;
+                const rawVerts = [
+                    [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
+                    [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi],
+                    [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1],
+                ].map(([x, y, z]) => {
+                    const len = Math.hypot(x, y, z);
+                    return [x / len, y / len, z / len];
+                });
+                const edges = [];
+                for (let i = 0; i < rawVerts.length; i++) {
+                    for (let j = i + 1; j < rawVerts.length; j++) {
+                        const d = Math.hypot(
+                            rawVerts[i][0] - rawVerts[j][0],
+                            rawVerts[i][1] - rawVerts[j][1],
+                            rawVerts[i][2] - rawVerts[j][2],
+                        );
+                        if (d < 1.15) edges.push([i, j]);
+                    }
+                }
+                const particles = Array.from({ length: 42 }, (_, idx) => ({
+                    x: ((idx * 37) % 100) / 50 - 1,
+                    y: ((idx * 53) % 100) / 50 - 1,
+                    z: ((idx * 19) % 100) / 50 - 1,
+                    r: 1.2 + (idx % 3) * 0.65,
+                }));
+
+                let width = 0;
+                let height = 0;
+                let px = 0;
+                let py = 0;
+                let rafId = 0;
+                let start = performance.now();
+
+                const resize = () => {
+                    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+                    width = window.innerWidth;
+                    height = window.innerHeight;
+                    canvas3d.width = Math.floor(width * dpr);
+                    canvas3d.height = Math.floor(height * dpr);
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                };
+                resize();
+                window.addEventListener('resize', resize, { passive: true });
+                window.addEventListener('pointermove', (e) => {
+                    px = (e.clientX / Math.max(1, width)) * 2 - 1;
+                    py = (e.clientY / Math.max(1, height)) * 2 - 1;
+                }, { passive: true });
+
+                const project = (x, y, z, cx, cy, scale) => {
+                    const fov = 4.2;
+                    const factor = fov / (fov + z);
+                    return [cx + x * scale * factor, cy + y * scale * factor, factor];
+                };
+
+                const rotatePt = ([x, y, z], ax, ay) => {
+                    const cosY = Math.cos(ay);
+                    const sinY = Math.sin(ay);
+                    const x1 = x * cosY - z * sinY;
+                    const z1 = x * sinY + z * cosY;
+                    const cosX = Math.cos(ax);
+                    const sinX = Math.sin(ax);
+                    return [x1, y * cosX - z1 * sinX, y * sinX + z1 * cosX];
+                };
+
+                const render = (now) => {
+                    if (document.hidden) {
+                        rafId = 0;
+                        return;
+                    }
+                    const t = (now - start) * 0.001;
+                    const isMobile = width < 768;
+                    const maxScroll = Math.max(1, document.documentElement.scrollHeight - height);
+                    const scrollRatio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+
+                    const cs = getComputedStyle(document.documentElement);
+                    const accent = cs.getPropertyValue('--accent').trim() || '#10b981';
+                    const cool = cs.getPropertyValue('--accent-cool').trim() || '#34d399';
+                    const isLight = body.classList.contains('light-mode');
+
+                    ctx.clearRect(0, 0, width, height);
+
+                    const cx = isMobile ? width * 0.5 : width * 0.72;
+                    const cy = isMobile ? height * (0.42 - scrollRatio * 0.14) : height * (0.48 - scrollRatio * 0.12);
+                    const scale = isMobile ? Math.min(width, height) * 0.34 : Math.min(width, height) * 0.27;
+                    const ay = t * 0.32 + px * 0.35 + scrollRatio * 1.4;
+                    const ax = Math.sin(t * 0.45) * 0.32 + py * 0.25;
+
+                    // 1. Projected data particles
+                    ctx.fillStyle = cool;
+                    ctx.globalAlpha = isLight ? 0.28 : 0.42;
+                    for (const p of particles) {
+                        const rp = rotatePt([p.x * 2.2, p.y * 1.6, p.z * 1.8], ax * 0.6, ay * 0.55);
+                        const [sx, sy, f] = project(rp[0], rp[1], rp[2], width * 0.5, height * 0.5, Math.min(width, height) * 0.32);
+                        ctx.beginPath();
+                        ctx.arc(sx, sy, Math.max(0.8, p.r * f), 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    // 2. Projected 3D icosahedron wireframe
+                    const projected = rawVerts.map((v) => project(...rotatePt(v, ax, ay), cx, cy, scale));
+                    ctx.strokeStyle = accent;
+                    ctx.lineWidth = 1.25;
+                    ctx.globalAlpha = isLight ? 0.26 : 0.38;
+                    ctx.beginPath();
+                    for (const [a, b] of edges) {
+                        ctx.moveTo(projected[a][0], projected[a][1]);
+                        ctx.lineTo(projected[b][0], projected[b][1]);
+                    }
+                    ctx.stroke();
+
+                    // 3. Orbital 3D ring
+                    ctx.strokeStyle = cool;
+                    ctx.lineWidth = 1.4;
+                    ctx.globalAlpha = isLight ? 0.24 : 0.36;
+                    ctx.beginPath();
+                    for (let i = 0; i <= 48; i++) {
+                        const ang = (i / 48) * Math.PI * 2;
+                        const pt = rotatePt([Math.cos(ang) * 1.45, Math.sin(ang) * 1.45, 0], ax + 1.05, -ay * 0.7);
+                        const [rx, ry] = project(pt[0], pt[1], pt[2], cx, cy, scale);
+                        if (i === 0) ctx.moveTo(rx, ry);
+                        else ctx.lineTo(rx, ry);
+                    }
+                    ctx.stroke();
+                    ctx.globalAlpha = 1;
+
+                    rafId = window.requestAnimationFrame(render);
+                };
+
+                document.addEventListener('visibilitychange', () => {
+                    if (!document.hidden && !rafId) {
+                        start = performance.now();
+                        rafId = window.requestAnimationFrame(render);
+                    }
+                });
+                rafId = window.requestAnimationFrame(render);
+            }
+        }
+    }
 });
