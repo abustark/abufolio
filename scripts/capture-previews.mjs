@@ -1,8 +1,8 @@
 /**
  * Capture live screenshots of deployed projects for the portfolio cards.
  *
- *   npm run shots            -> capture every project with a live URL
- *   npm run shots abot linkly -> capture only the listed slugs
+ *   bun run shots            -> capture every project with a live URL
+ *   bun run shots abot linkly -> capture only the listed slugs
  *
  * Writes pics/projects/<slug>.png (900x560) and .webp (900px, q85) — the same
  * formats build-assets.mjs produces — so the card markup needs no changes.

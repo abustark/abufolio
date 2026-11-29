@@ -2,10 +2,10 @@
  * Static quality gates for abufolio (Vite + React + Three.js + Tailwind v4).
  *
  * Run offline (default):
- *   npm run check
+ *   bun run check
  *
  * Run with live URL probes (for post-merge / scheduled verification):
- *   npm run check:links
+ *   bun run check:links
  */
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -62,14 +62,14 @@ function checkBuildAndBackup() {
     const dist404 = join(distDir, '404.html');
 
     if (!existsSync(distIndex) || !existsSync(dist404)) {
-        fail(gate, 'dist/index.html or dist/404.html missing — run `npm run build` before `npm run check`.');
+        fail(gate, 'dist/index.html or dist/404.html missing — run `bun run build` before `bun run check`.');
         return;
     }
 
     const srcTime = Math.max(newestMtime(srcDir), statSync(join(root, 'index.html')).mtimeMs);
     const distTime = statSync(distIndex).mtimeMs;
     if (distTime + 1000 < srcTime) {
-        warn(gate, 'dist/index.html is older than source files — run `npm run build` to refresh output.');
+        warn(gate, 'dist/index.html is older than source files — run `bun run build` to refresh output.');
     }
 
     // Ensure preserved legacy backup snapshot remains intact
