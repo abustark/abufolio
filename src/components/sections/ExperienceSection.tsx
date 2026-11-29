@@ -9,13 +9,13 @@ export function ExperienceSection() {
     const { reducedMotion } = usePortfolio();
 
     return (
-        <section id="experience" className="relative py-20 sm:py-24 px-4 sm:px-6">
+        <section id="experience" aria-labelledby="experience-title" className="relative z-10 py-16 sm:py-20 px-4 sm:px-6">
             <div className="mx-auto w-full max-w-[1160px]">
                 <SectionHeader
-                    indexLabel="04 · EXPERIENCE & EDUCATION"
-                    sectionLabel="Timeline & Enterprise Track Record"
-                    title="Consistent execution from computer science foundations to Amazon."
-                    description="Progressive growth across core database normalization, machine learning research, and high-accuracy enterprise dataset operations."
+                    indexLabel="04 / experience"
+                    sectionLabel="Experience & Education"
+                    title="Experience & Education"
+                    description="Enterprise data quality evaluation at Amazon and Master's degree in Computer Applications."
                 />
 
                 <div className="relative pl-8 sm:pl-14">
@@ -62,7 +62,6 @@ export function ExperienceSection() {
                                     }}
                                     className="relative"
                                 >
-                                    {/* Timeline Node */}
                                     <span
                                         aria-hidden="true"
                                         className="absolute -left-[2.15rem] sm:-left-[3.1rem] top-6 flex h-5 w-5 items-center justify-center rounded-full border border-[var(--line-strong)] bg-[var(--bg)] shadow-[0_0_16px_var(--accent-glow)]"
@@ -86,13 +85,14 @@ export function ExperienceSection() {
                                             </div>
 
                                             <span
-                                                className={`font-mono text-xs font-bold px-3 py-1 rounded-full border ${
+                                                className={`inline-flex items-center gap-1.5 font-mono text-xs font-bold px-3 py-1 rounded-full border ${
                                                     entry.current
                                                         ? 'border-[var(--accent)] bg-[color-mix(in_srgb,var(--accent)_15%,transparent)] text-[var(--accent)]'
                                                         : 'border-[var(--line)] bg-[var(--bg-soft)] text-[var(--muted)]'
                                                 }`}
                                             >
-                                                {entry.period}
+                                                {entry.current && <span className="live-dot" aria-hidden="true" />}
+                                                <span>{entry.period}</span>
                                             </span>
                                         </div>
 

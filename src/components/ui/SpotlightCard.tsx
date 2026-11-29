@@ -1,70 +1,100 @@
 import React, { useCallback, useRef } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
+import { usePortfolio } from '../../hooks/usePortfolioStore';
 
 interface SpotlightCardProps extends React.HTMLAttributes<HTMLElement> {
     as?: 'article' | 'div' | 'section';
     tilt?: boolean;
+    scrollDepth?: boolean;
     children: React.ReactNode;
 }
 
 /**
- * Hardware-friendly interactive card with cursor-tracked radial spotlight
- * (--spot-x / --spot-y) and optional subtle 3D tilt, updating CSS properties
- * directly via requestAnimationFrame without React re-renders.
+ * Spatial 3D SpotlightCard:
+ * - Desktop: mouse-tracked radial spotlight + responsive ±6deg 3D tilt & specular sheen.
+ * - Mobile & Desktop: scroll-linked 3D perspective pitch (`rotateX`) + depth lift (`scale`)
+ *   and touch-drag micro-tilt so 3D UI stays tangible on every viewport.
  */
 export function SpotlightCard({
-    as: Tag = 'article',
-    tilt = false,
+    as = 'article',
+    tilt = true,
+    scrollDepth = true,
     className = '',
     children,
+    onPointerMove,
+    onPointerLeave,
+    style,
     ...rest
 }: SpotlightCardProps) {
-    const cardRef = useRef<HTMLElement | null>(null);
-    const rafRef = useRef<number | null>(null);
+    const { reducedMotion } = usePortfolio();
+    const cardRef = useRef<HTMLDivElement>(null);
+
+    const { scrollYProgress } = useScroll({
+        target: cardRef,
+        offset: ['start end', 'end start'],
+    });
+
+    const scrollRotateX = useTransform(scrollYProgress, [0, 0.28, 0.72, 1], [8, 0, 0, -5]);
+    const scrollScale = useTransform(scrollYProgress, [0, 0.25, 0.75, 1], [0.965, 1, 1, 0.98]);
+
+    const applyTiltTransform = useCallback((el: HTMLDivElement, clientX: number, clientY: number, isTouch: boolean) => {
+        const rect = el.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const px = clientX - rect.left;
+        const py = clientY - rect.top;
+        el.style.setProperty('--spot-x', `${px}px`);
+        el.style.setProperty('--spot-y', `${py}px`);
+
+        if (!tilt || reducedMotion) return;
+        const strength = isTouch ? 4.5 : 6.5;
+        const rx = (((py / rect.height) - 0.5) * -strength).toFixed(2);
+        const ry = (((px / rect.width) - 0.5) * strength).toFixed(2);
+        el.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(6px)`;
+    }, [reducedMotion, tilt]);
 
     const handlePointerMove = useCallback(
         (e: React.PointerEvent<HTMLElement>) => {
-            if (e.pointerType !== 'mouse') return;
             const el = cardRef.current;
-            if (!el) return;
-            const clientX = e.clientX;
-            const clientY = e.clientY;
-
-            if (rafRef.current) cancelAnimationFrame(rafRef.current);
-            rafRef.current = requestAnimationFrame(() => {
-                const rect = el.getBoundingClientRect();
-                const x = clientX - rect.left;
-                const y = clientY - rect.top;
-                el.style.setProperty('--spot-x', `${x}px`);
-                el.style.setProperty('--spot-y', `${y}px`);
-
-                if (tilt) {
-                    const rx = ((y / rect.height) - 0.5) * -4;
-                    const ry = ((x / rect.width) - 0.5) * 4;
-                    el.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
-                }
-            });
+            if (el) {
+                applyTiltTransform(el, e.clientX, e.clientY, e.pointerType !== 'mouse');
+            }
+            onPointerMove?.(e);
         },
-        [tilt],
+        [applyTiltTransform, onPointerMove],
     );
 
-    const handlePointerLeave = useCallback(() => {
-        if (rafRef.current) cancelAnimationFrame(rafRef.current);
-        const el = cardRef.current;
-        if (!el) return;
-        if (tilt) {
-            el.style.transform = '';
-        }
-    }, [tilt]);
+    const handlePointerLeave = useCallback(
+        (e: React.PointerEvent<HTMLElement>) => {
+            const el = cardRef.current;
+            if (el && tilt) {
+                el.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+            }
+            onPointerLeave?.(e);
+        },
+        [onPointerLeave, tilt],
+    );
+
+    const MotionTag =
+        as === 'div' ? motion.div : as === 'section' ? motion.section : motion.article;
 
     return (
-        <Tag
-            ref={cardRef as React.RefObject<never>}
-            className={`surface-card ${className}`.trim()}
+        <MotionTag
+            ref={cardRef as React.RefObject<HTMLDivElement>}
             onPointerMove={handlePointerMove}
             onPointerLeave={handlePointerLeave}
-            {...rest}
+            onPointerUp={handlePointerLeave}
+            style={{
+                transformPerspective: 1100,
+                transformStyle: 'preserve-3d',
+                ...(scrollDepth && !reducedMotion
+                    ? { rotateX: scrollRotateX, scale: scrollScale }
+                    : {}),
+                ...style,
+            }}
+            className={`surface-card will-change-transform ${className}`}
+            {...(rest as Record<string, unknown>)}
         >
             {children}
-        </Tag>
+        </MotionTag>
     );
 }

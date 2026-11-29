@@ -142,19 +142,19 @@ export const PROJECTS: ProjectItem[] = [
         id: 'abot',
         name: 'ABot — Multi-Model AI Chat Hub',
         shortTitle: 'ABot',
-        label: 'Full-Stack AI Application · Jul 2025 - Present',
+        label: 'Full-Stack AI Application · Jul 2025 – Present',
         categoryLabel: 'Full-Stack AI Application',
-        period: 'Jul 2025 - Present',
+        period: 'Jul 2025 – Present',
         categories: ['ai', 'web'],
         featured: true,
         summary:
-            'Zero-framework vanilla ES modules AI chat hub routing 31 configured models across Gemini, Groq, NVIDIA NIM, and OpenRouter with real-time SSE streaming, hardened serverless proxy, Firebase Auth, and Firestore chat storage.',
+            'Architected a zero-framework vanilla ES modules AI chat hub routing 31 models across Google Gemini, Groq, NVIDIA NIM, and OpenRouter with real-time SSE streaming. Built a dual Express dev / Vercel serverless proxy with rate limiting, email-verified Firebase Auth, and Cloud Firestore chat storage with guest migration.',
         description:
             'A multi-model AI chat hub built with 13 vanilla ES modules and compiled Tailwind CSS, routing 31 configured models across Google Gemini, Groq, NVIDIA NIM, and OpenRouter with 100ms throttled SSE streaming and installable PWA support.',
         focus:
             'Designed a dual Express dev / Vercel serverless proxy (api/chat.js) with Firebase JWT verification, email-verified gates, per-uid and hashed-IP rate limits, 40/8k/200k payload caps, and a 55s upstream abort inside a 60s serverless limit.',
         metrics: ['31 models / 4 providers', '9 prompt presets', '4 test suites', 'Strict CSP PWA'],
-        tags: ['Vanilla JS', 'Node.js / Express', 'Vercel Serverless', 'SSE Streaming', 'Firebase Auth & Firestore', 'PWA'],
+        tags: ['Vanilla JavaScript', 'Node.js / Express', 'Vercel Serverless', 'SSE Streaming', 'Firebase Auth & Firestore', 'PWA'],
         liveUrl: 'https://abot-ai.vercel.app/',
         primaryLink: 'https://abot-ai.vercel.app/',
         domainBadge: 'abot-ai.vercel.app',
@@ -168,13 +168,13 @@ export const PROJECTS: ProjectItem[] = [
         id: 'linkly',
         name: 'Linkly — Link Management & Analytics Platform',
         shortTitle: 'Linkly',
-        label: 'Database & Serverless Service · Aug 2025 - Present',
+        label: 'Database & Serverless Service · Aug 2025 – Present',
         categoryLabel: 'Database & Serverless Service',
-        period: 'Aug 2025 - Present',
+        period: 'Aug 2025 – Present',
         categories: ['db', 'web'],
         featured: true,
         summary:
-            'Full-stack link management platform and OpenAPI 3.1 REST API on Node.js/Express, MongoDB Atlas, and Vercel Serverless with atomic 302 click tracking, single-$facet 30-day analytics, and rotating HMAC visitor hashes.',
+            'Engineered a link management platform and public REST API with dual Express dev and Vercel serverless production runtimes on MongoDB Atlas. Features atomic 302 click tracking with a single-query $facet aggregation pipeline for 30-day analytics, privacy-preserving rotating HMAC visitor tracking, SHA-256 hashed API keys, and GIS Google sign-in.',
         description:
             'A link management platform and public REST API built on Node.js/Express and MongoDB Atlas (Mongoose 7), pairing atomic 302 redirects and pre-aggregated daily click buckets with Firebase Google sign-in and a seeded 12-link live demo.',
         focus:
@@ -194,13 +194,13 @@ export const PROJECTS: ProjectItem[] = [
         id: 'price-trail',
         name: 'PriceTracked — Ecommerce Price Tracker',
         shortTitle: 'PriceTracked',
-        label: 'Full-Stack Next.js 15 App · May 2026 - Present',
+        label: 'Full-Stack Next.js 15 App · May 2026 – Present',
         categoryLabel: 'Full-Stack Next.js 15 App',
-        period: 'May 2026 - Present',
+        period: 'May 2026 – Present',
         categories: ['ai', 'db', 'web'],
         featured: true,
         summary:
-            'Automated ecommerce price tracker built with Next.js 15 App Router, React 19, TypeScript, and raw MongoDB driver monitoring Amazon India, Flipkart, Myntra, and AJIO with daily Vercel Cron rescans and SVG history charts.',
+            'Engineered an automated ecommerce price tracker using Next.js 15 App Router, React 19, and MongoDB Atlas. Features dedicated scraping adapters for Amazon India, Flipkart, Myntra, and AJIO with SSRF protection, interactive SVG price-history charts, BUY/WAIT deal scoring, in-app target alerts, and Google sign-in with guest-watchlist migration.',
         description:
             'A full-stack Next.js 15 App Router + React 19 price tracker backed by the raw MongoDB 6.16 driver. Scrapes Amazon India, Flipkart, Myntra, and AJIO with JSON-LD/OG/regex adapters, SSRF guards, Auth.js Google OAuth, and guest-to-account watchlist claiming.',
         focus:
@@ -226,7 +226,7 @@ export const PROJECTS: ProjectItem[] = [
         categories: ['data'],
         featured: false,
         summary:
-            'Final-year MCA thesis trained on 13,320 Bengaluru housing records. Engineered an 8-feature preprocessing pipeline in src/encoding.py, tuning a Random Forest Regressor (R² = 0.787) over Linear/Ridge baselines (0.644), served via Streamlit and FastAPI.',
+            'Final-year MCA thesis at The American College. Analyzed 13,320 Bengaluru housing records, engineered an 8-feature preprocessing pipeline with unit normalization and frequency encoding in src/encoding.py, and benchmarked Linear and Ridge baselines (R² = 0.644) against a tuned Random Forest Regressor (R² = 0.787). Deployed via a 4-page interactive Streamlit app and containerized FastAPI REST service.',
         description:
             'End-to-end regression pipeline trained on 13,320 Kaggle Bengaluru housing records comparing Linear Regression, Ridge (alpha=0.1 via 5-fold CV), and Random Forest (200 trees, min_samples_leaf=3), deployed via a 4-page Streamlit app and containerized FastAPI REST API.',
         focus:
@@ -253,7 +253,7 @@ export const PROJECTS: ProjectItem[] = [
         categories: ['db', 'web'],
         featured: false,
         summary:
-            'Rebuilt a BCA major project into a dual-stack developer marketplace shipping pixel-identically in Vue 3 (Pinia + shadcn-vue) and Next.js 16 (React 19 + Zustand + shadcn/ui) with 14 catalog items, faceted filtering, coupons, and triple role dashboards.',
+            'Rebuilt a BCA major project into a developer digital marketplace shipping from a unified spec across dual pixel-identical stacks: Vue 3 + Pinia + shadcn-vue and Next.js 16 + React 19 + Zustand. Features 14 developer products across 7 categories, faceted search, interactive code previews, coupon-supported cart, mock checkout with order generation, and buyer/seller/admin dashboards.',
         description:
             'Dual-stack digital marketplace for developer UI components and templates rebuilt from a Thiagarajar College BCA project into pixel-identical Vue 3 + Vite and Next.js 16 + React 19 apps driven by a unified 158-line spec.',
         focus:
@@ -279,7 +279,7 @@ export const PROJECTS: ProjectItem[] = [
         categories: ['ai', 'web'],
         featured: false,
         summary:
-            'Applied AI cover-letter generator built with React 19, Vite 6, Tailwind v4, and TypeScript. Uses two Vercel serverless functions to secure OpenRouter keys and scrape job URLs server-side, plus lazy PDF/DOCX resume parsing and export.',
+            'Built an applied AI cover-letter generator with React 19, Vite, TypeScript, and Tailwind CSS v4. Features two Vercel serverless proxy functions that isolate OpenRouter keys and scrape job postings server-side to bypass CORS. Includes lazy-loaded PDF/DOCX resume parsing with optional AI reformatting, 16 mode-and-tone model routing paths, Google sign-in gating, and one-click PDF/DOCX export.',
         description:
             'A React 19 + Vite 6 + Tailwind CSS v4 AI cover-letter builder that tailors letters from uploaded PDF/DOCX resumes and pasted descriptions or posting URLs using OpenRouter free models (Nemotron 3 Ultra/Super & Gemma 4).',
         focus:
@@ -290,7 +290,7 @@ export const PROJECTS: ProjectItem[] = [
         repoUrl: 'https://github.com/abustark/cover_letter_gen',
         primaryLink: 'https://github.com/abustark/cover_letter_gen',
         domainBadge: 'coverltr.vercel.app',
-        livePillLabel: 'Live + Source',
+        livePillLabel: 'GitHub · Source',
         imageWebp: '/pics/projects/covercraft.webp',
         imagePng: '/pics/projects/covercraft.png',
         imageAlt: 'CoverCraft AI cover letter builder screenshot',
@@ -306,11 +306,8 @@ export const TECH_STACK_MARQUEE = [
     'PostgreSQL',
     'MySQL',
     'MongoDB Atlas',
-    'FastAPI',
     'Streamlit',
-    'React 19',
-    'TypeScript',
-    'Next.js 15',
+    'Node.js',
     'Data Pipelines',
 ] as const;
 
@@ -387,9 +384,8 @@ export const SQL_PRESETS: Record<'role' | 'stack' | 'apps', SqlPreset> = {
 export const PROFILE_JSON_LINES = [
     '{',
     '  "name": "Basith AbuSyed",',
-    '  "role": "Data & Analytics Engineer",',
-    '  "exp": "3+ yrs @ Amazon (ML Data Assoc II)",',
-    '  "focus": ["SQL", "Python", "ML", "Applied AI"],',
+    '  "role": "Data & Analytics",',
+    '  "exp": "3+ yrs @ Amazon",',
     '  "status": "READY_TO_HIRE"',
     '}',
 ] as const;
@@ -400,9 +396,9 @@ export const SKILL_CARDS: SkillCard[] = [
         index: '01 / Analytics',
         domain: 'Structured Querying & Business Intelligence',
         title: 'Data Analysis & SQL Querying',
-        pill: 'MySQL, PostgreSQL & BI Reporting',
+        pill: 'Structured Querying & Business Intelligence',
         summary:
-            'Extracting operational insights from large-scale multimodal data, authoring optimized relational queries, building automated Python validation pipelines, and delivering dashboards in Power BI and MS Excel.',
+            'Extracting operational insights from large-scale multi-modal data, authoring optimized relational queries (MySQL & PostgreSQL), building automated Python data pipelines, and delivering executive dashboards via Power BI and MS Excel.',
         tools: ['SQL (MySQL & Postgres)', 'Python', 'Pandas', 'Power BI', 'MS Excel', 'Feature Engineering', 'ETL Pipelines'],
     },
     {
@@ -410,19 +406,19 @@ export const SKILL_CARDS: SkillCard[] = [
         index: '02 / Modeling',
         domain: 'Supervised Learning & Benchmarking',
         title: 'Predictive ML & Modeling',
-        pill: '13,320-Record Pipeline · R² 0.787',
+        pill: 'Supervised Learning & Benchmarking',
         summary:
-            'End-to-end predictive modeling workflows: exploratory data analysis, leakage-safe train-only frequency encoding, Random Forest vs. linear/ridge benchmarking, and live deployment via FastAPI and Streamlit.',
-        tools: ['Scikit-learn', 'Pandas', 'NumPy', 'Random Forest', 'Regression Baselines', 'FastAPI', 'Streamlit', 'Model Evaluation'],
+            'End-to-end predictive modeling workflows: exploratory data analysis, data transformations, Random Forest and regression baseline benchmarking, and real-time interactive deployment on Streamlit.',
+        tools: ['Scikit-learn', 'Pandas', 'NumPy', 'Random Forest', 'Regression Baselines', 'Jupyter Notebooks', 'Streamlit', 'Model Evaluation'],
     },
     {
         id: 'db',
         index: '03 / Databases',
         domain: 'Relational Schemas & Serverless Caching',
         title: 'Database Architecture & Backend Systems',
-        pill: 'MongoDB Atlas, PostgreSQL & APIs',
+        pill: 'Relational Schemas & Serverless Caching',
         summary:
-            'Designing normalized relational schemas and high-throughput document stores, engineering $facet analytics pipelines, cached serverless DB utilities, and rate-limited REST APIs.',
+            'Designing normalized relational schemas and high-throughput document stores, engineering cached connection utilities in MongoDB Atlas to eliminate serverless query latency, and building secure REST APIs.',
         tools: ['PostgreSQL', 'MySQL', 'MongoDB Atlas', 'Firebase Firestore', 'Schema Design', 'Node.js & Express', 'REST APIs', 'Vercel Functions'],
     },
     {
@@ -430,9 +426,9 @@ export const SKILL_CARDS: SkillCard[] = [
         index: '04 / Enterprise Rigor',
         domain: 'Amazon Enterprise Experience · 98%+ Accuracy',
         title: 'ML Data Operations & Pipeline Rigor',
-        pill: 'Up to 240% Goals · +16% Efficiency',
+        pill: 'Amazon Enterprise Experience · 98%+ Accuracy',
         summary:
-            'Auditing enterprise multimodal training datasets (text, image, audio, video) at Amazon, authoring SQL & Python verification scripts, diagnosing throughput bottlenecks, and proposing workflow UX improvements.',
+            'Auditing enterprise multimodal training datasets (text, image, audio, video) at Amazon, authoring SQL & Python verification scripts, diagnosing throughput bottlenecks, and proposing workflow UX improvements that boosted team efficiency by 16%.',
         tools: ['Data Quality Audits', 'Dataset Reliability', 'Multimodal ML Datasets', 'SQL & Python Scripts', 'Throughput Escalation', '+16% Team Efficiency'],
     },
 ];
@@ -440,16 +436,16 @@ export const SKILL_CARDS: SkillCard[] = [
 export const TIMELINE_ENTRIES: TimelineEntry[] = [
     {
         id: 'job',
-        period: 'Aug 2023 - Present',
+        period: 'Aug 2023 — Present',
         current: true,
         title: 'ML Data Associate II · Amazon',
         location: 'Chennai, Tamil Nadu, India',
         description:
-            'Maintained 98%+ data accuracy and integrity across large-scale multimodal ML datasets (text, image, audio, video) while exceeding productivity targets up to 240% of monthly goals. Authored SQL queries and operational Python scripts to validate records and strengthen training pipelines. Delivered workflow UX improvements driving a 16% increase in team efficiency and escalated critical throughput bottlenecks to engineering teams.',
+            'Maintained 98%+ data accuracy and integrity across large-scale multimodal ML datasets (text, image, audio, video) while exceeding productivity targets, reaching up to 240% of monthly goals. Authored SQL queries and operational Python scripts to validate data records, correct inconsistencies, and strengthen input quality for downstream model training pipelines. Evaluated internal tools via structured test workflows, delivering UI/UX enhancements that drove a 16% increase in team efficiency, and escalated critical throughput bottlenecks to technical engineering teams for rapid resolution.',
     },
     {
         id: 'mca',
-        period: '2021 - 2023',
+        period: '2021 — 2023',
         title: 'Master of Computer Applications (MCA)',
         location: 'The American College · Madurai, Tamil Nadu, India',
         description:
@@ -457,7 +453,7 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
     },
     {
         id: 'bca',
-        period: '2018 - 2021',
+        period: '2018 — 2021',
         title: 'Bachelor of Computer Applications (BCA)',
         location: 'Thiagarajar College · Madurai, Tamil Nadu, India',
         description:

@@ -30,19 +30,14 @@ export function Footer() {
     };
 
     return (
-        <footer className="border-t border-[var(--line)] bg-[color-mix(in_srgb,var(--bg)_90%,var(--surface))] px-4 sm:px-6 py-10">
+        <footer className="relative z-10 border-t border-[var(--line)] bg-[color-mix(in_srgb,var(--bg)_90%,var(--surface))] px-4 sm:px-6 py-10">
             <div className="mx-auto flex w-full max-w-[1160px] flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 <div>
-                    <div className="flex items-center gap-2.5">
-                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--line-strong)] bg-[color-mix(in_srgb,var(--accent)_14%,transparent)] font-display text-sm font-black text-[var(--accent)]">
-                            A
-                        </span>
-                        <p className="font-display text-sm sm:text-base font-bold text-[var(--text)]">
-                            © 2026 ABu · {OWNER.name}
-                        </p>
-                    </div>
-                    <p className="mt-1.5 text-xs text-[var(--muted)]">
-                        {OWNER.roleTitle} · {OWNER.currentRole} · Engineered with React, Three.js, Lenis &amp; GSAP.
+                    <p className="font-display text-sm sm:text-base font-bold text-[var(--text)]">
+                        &copy; 2026 ABu. All rights reserved.
+                    </p>
+                    <p className="mt-1 text-xs text-[var(--muted)]">
+                        Crafted for data precision, high performance, and real-world impact.
                     </p>
                 </div>
 
@@ -85,7 +80,7 @@ export function Footer() {
                         className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] px-3 py-1.5 text-xs font-semibold text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--line-strong)] cursor-pointer transition-colors"
                     >
                         <LinkSimple size={14} weight="duotone" aria-hidden="true" />
-                        <span>Copy link</span>
+                        <span>Copy portfolio link</span>
                     </button>
 
                     <button
@@ -106,8 +101,8 @@ export function Footer() {
                         }}
                         className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line-strong)] bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] px-3.5 py-1.5 text-xs font-bold text-[var(--accent)] cursor-pointer transition hover:-translate-y-0.5"
                     >
+                        <span>Back to top</span>
                         <ArrowUp size={13} weight="bold" aria-hidden="true" />
-                        <span>Top</span>
                     </button>
                 </div>
             </div>

@@ -3,13 +3,10 @@ import { motion, AnimatePresence, LayoutGroup } from 'motion/react';
 import {
     ArrowUpRight,
     CaretDown,
-    CaretUp,
-    Code,
     GithubLogo,
     Lock,
     Notebook,
     Rows,
-    SlidersHorizontal,
     SquaresFour,
 } from '@phosphor-icons/react';
 import {
@@ -26,7 +23,7 @@ import { SpotlightCard } from '../ui/SpotlightCard';
 import { ArchitectureReel } from './ArchitectureReel';
 
 const FILTER_TABS: Array<{ id: ProjectFilter; label: string }> = [
-    { id: 'all', label: 'All (6)' },
+    { id: 'all', label: 'All' },
     { id: 'ai', label: 'AI Applications' },
     { id: 'db', label: 'Cloud & Databases' },
     { id: 'data', label: 'Data & ML' },
@@ -43,75 +40,77 @@ function formatInrEstimate(amountInr: number): string {
 }
 
 function HousePriceEstimator() {
-    const [sqft, setSqft] = useState(1450);
-    const [bhk, setBhk] = useState(3);
+    const [sqft, setSqft] = useState(1200);
+    const [bhk, setBhk] = useState(2);
     const [tier, setTier] = useState<TierKey>('metro');
     const [amen, setAmen] = useState<AmenKey>('standard');
     const [activePresetId, setActivePresetId] = useState<string>('custom');
 
-    const { estimate, perSqft } = useMemo(() => {
+    const { estimate, low, high } = useMemo(() => {
         const rate = ESTIMATOR_RATES[tier];
         const bhkFactor = 1 + Math.max(0, bhk - 2) * 0.045;
         const total = Math.round(sqft * rate * bhkFactor * ESTIMATOR_AMEN[amen]);
         return {
             estimate: total,
-            perSqft: Math.round(total / Math.max(1, sqft)),
+            low: Math.round(total * 0.958),
+            high: Math.round(total * 1.042),
         };
     }, [sqft, bhk, tier, amen]);
 
     return (
-        <div
+        <details
             id="price-estimator"
-            className="mt-4 rounded-xl border border-[var(--line)] bg-[color-mix(in_srgb,var(--bg-soft)_80%,transparent)] p-4"
+            className="mt-4 rounded-xl border border-[var(--line)] bg-[color-mix(in_srgb,var(--bg-soft)_84%,transparent)] overflow-hidden"
         >
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span className="inline-flex items-center gap-1.5 font-mono text-[0.72rem] font-bold uppercase tracking-wider text-[var(--accent)]">
-                    <SlidersHorizontal size={14} weight="duotone" aria-hidden="true" />
-                    <span>Interactive Bengaluru ML Estimator</span>
-                </span>
-                <div className="text-right">
-                    <span className="font-display text-lg font-bold text-[var(--text)] tabular-nums">
-                        {formatInrEstimate(estimate)}
+            <summary className="flex cursor-pointer items-center justify-between gap-3 px-4 py-3 select-none hover:bg-[var(--surface-hover)] transition-colors">
+                <div>
+                    <span className="block font-display text-sm font-bold text-[var(--text)]">
+                        Instant estimator
                     </span>
-                    <span className="ml-2 font-mono text-[0.7rem] text-[var(--muted)] tabular-nums">
-                        ({perSqft.toLocaleString('en-IN')}/sqft)
+                    <span className="block font-mono text-[0.7rem] text-[var(--muted)]">
+                        Simplified ML baseline
                     </span>
                 </div>
-            </div>
+                <span className="font-mono text-sm font-bold text-[var(--accent)] tabular-nums">
+                    {formatInrEstimate(estimate)}
+                </span>
+            </summary>
 
-            <div className="flex flex-wrap gap-1.5 mb-3">
-                {ESTIMATOR_PRESETS.map((preset) => (
-                    <button
-                        key={preset.id}
-                        type="button"
-                        onClick={() => {
-                            setSqft(preset.sqft);
-                            setBhk(preset.bhk);
-                            setTier(preset.tier);
-                            setAmen(preset.amen);
-                            setActivePresetId(preset.id);
-                        }}
-                        className={`px-2.5 py-1 rounded-full font-mono text-[0.68rem] font-semibold border cursor-pointer transition-colors ${
-                            activePresetId === preset.id
-                                ? 'border-[var(--accent)] bg-[color-mix(in_srgb,var(--accent)_16%,transparent)] text-[var(--accent)]'
-                                : 'border-[var(--line)] text-[var(--muted)] hover:text-[var(--text)]'
-                        }`}
-                    >
-                        {preset.label}
-                    </button>
-                ))}
-            </div>
+            <div className="border-t border-[var(--line)] p-4 space-y-3.5 text-xs">
+                <div className="flex flex-wrap gap-1.5" role="group" aria-label="Quick Bengaluru property presets">
+                    {ESTIMATOR_PRESETS.map((preset) => (
+                        <button
+                            key={preset.id}
+                            type="button"
+                            onClick={() => {
+                                setSqft(preset.sqft);
+                                setBhk(preset.bhk);
+                                setTier(preset.tier);
+                                setAmen(preset.amen);
+                                setActivePresetId(preset.id);
+                            }}
+                            className={`px-2.5 py-1 rounded-full font-mono text-[0.68rem] font-semibold border cursor-pointer transition-colors ${
+                                activePresetId === preset.id
+                                    ? 'border-[var(--accent)] bg-[color-mix(in_srgb,var(--accent)_16%,transparent)] text-[var(--accent)]'
+                                    : 'border-[var(--line)] text-[var(--muted)] hover:text-[var(--text)]'
+                            }`}
+                        >
+                            {preset.label}
+                        </button>
+                    ))}
+                </div>
 
-            <div className="space-y-3 text-xs">
                 <label className="block">
                     <div className="flex justify-between font-mono text-[0.7rem] text-[var(--muted)] mb-1">
-                        <span>Area (Sq.Ft)</span>
-                        <span className="text-[var(--text)] font-bold tabular-nums">{sqft.toLocaleString('en-IN')}</span>
+                        <span>Area</span>
+                        <output className="text-[var(--text)] font-bold tabular-nums">
+                            {sqft.toLocaleString('en-IN')} sq ft
+                        </output>
                     </div>
                     <input
                         type="range"
-                        min={550}
-                        max={4500}
+                        min={500}
+                        max={5000}
                         step={50}
                         value={sqft}
                         aria-label="Property area in square feet"
@@ -123,64 +122,85 @@ function HousePriceEstimator() {
                     />
                 </label>
 
-                <div className="grid grid-cols-3 gap-2">
-                    <label className="block">
-                        <span className="block font-mono text-[0.68rem] text-[var(--muted)] mb-1">BHK</span>
-                        <select
-                            value={bhk}
-                            aria-label="Number of bedrooms"
-                            onChange={(e) => {
-                                setBhk(Number(e.target.value));
-                                setActivePresetId('custom');
-                            }}
-                            className="w-full rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2 py-1 text-xs text-[var(--text)]"
-                        >
-                            {[1, 2, 3, 4, 5].map((n) => (
-                                <option key={n} value={n}>{n} BHK</option>
-                            ))}
-                        </select>
-                    </label>
+                <div>
+                    <span className="block font-mono text-[0.7rem] text-[var(--muted)] mb-1.5">Bedrooms</span>
+                    <div className="grid grid-cols-5 gap-1.5" role="group" aria-label="Bedrooms">
+                        {[1, 2, 3, 4, 5].map((n) => (
+                            <button
+                                key={n}
+                                type="button"
+                                aria-pressed={bhk === n}
+                                onClick={() => {
+                                    setBhk(n);
+                                    setActivePresetId('custom');
+                                }}
+                                className={`rounded-lg border py-1.5 font-mono text-xs font-bold cursor-pointer transition-colors ${
+                                    bhk === n
+                                        ? 'border-[var(--accent)] bg-[color-mix(in_srgb,var(--accent)_16%,transparent)] text-[var(--accent)]'
+                                        : 'border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--text)]'
+                                }`}
+                            >
+                                {n === 5 ? '5+' : n}
+                            </button>
+                        ))}
+                    </div>
+                </div>
 
+                <div className="grid grid-cols-2 gap-2.5">
                     <label className="block">
-                        <span className="block font-mono text-[0.68rem] text-[var(--muted)] mb-1">Zone</span>
+                        <span className="block font-mono text-[0.68rem] text-[var(--muted)] mb-1">Location tier</span>
                         <select
                             value={tier}
-                            aria-label="Bengaluru location tier"
                             onChange={(e) => {
                                 setTier(e.target.value as TierKey);
                                 setActivePresetId('custom');
                             }}
-                            className="w-full rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2 py-1 text-xs text-[var(--text)]"
+                            className="w-full rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1.5 text-xs text-[var(--text)]"
                         >
-                            <option value="metro">Metro</option>
-                            <option value="suburban">IT Belt</option>
-                            <option value="developing">Outer</option>
+                            <option value="metro">Tier 1 Metro</option>
+                            <option value="suburban">Suburban</option>
+                            <option value="developing">Developing Hub</option>
                         </select>
                     </label>
 
                     <label className="block">
-                        <span className="block font-mono text-[0.68rem] text-[var(--muted)] mb-1">Tier</span>
+                        <span className="block font-mono text-[0.68rem] text-[var(--muted)] mb-1">Amenities</span>
                         <select
                             value={amen}
-                            aria-label="Amenities tier"
                             onChange={(e) => {
                                 setAmen(e.target.value as AmenKey);
                                 setActivePresetId('custom');
                             }}
-                            className="w-full rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2 py-1 text-xs text-[var(--text)]"
+                            className="w-full rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1.5 text-xs text-[var(--text)]"
                         >
                             <option value="basic">Basic</option>
-                            <option value="standard">Std</option>
+                            <option value="standard">Standard</option>
                             <option value="luxury">Luxury</option>
                         </select>
                     </label>
                 </div>
-            </div>
 
-            <p className="mt-2.5 font-mono text-[0.66rem] text-[var(--muted)]">
-                Interactive heuristic tuned to 13,320-record ranges; full Random Forest (R² 0.787) runs live via Streamlit.
-            </p>
-        </div>
+                <p className="font-display text-lg font-bold text-[var(--text)] tabular-nums" aria-live="polite">
+                    {formatInrEstimate(estimate)}{' '}
+                    <span className="font-mono text-[0.72rem] font-normal text-[var(--muted)]">
+                        ({formatInrEstimate(low)} – {formatInrEstimate(high)})
+                    </span>
+                </p>
+
+                <p className="font-mono text-[0.68rem] text-[var(--muted)] leading-relaxed">
+                    Simplified in-browser estimate (±4.2%). The full Random Forest model runs in the{' '}
+                    <a
+                        href="https://house-price-prediction-using-machine-learning-algorithms-9qccn.streamlit.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[var(--accent)] underline"
+                    >
+                        Streamlit app
+                    </a>
+                    .
+                </p>
+            </div>
+        </details>
     );
 }
 
@@ -208,6 +228,268 @@ function doesProjectMatchSkill(project: ProjectItem, skill: string | null): bool
     return keywords.some((kw) => haystack.includes(kw));
 }
 
+function BrowserFrameCard({
+    project,
+    isSkillHighlighted,
+    onOpenNotes,
+    isList,
+}: {
+    project: ProjectItem;
+    isSkillHighlighted: boolean;
+    onOpenNotes: (p: ProjectItem) => void;
+    isList: boolean;
+}) {
+    const { triggerHaptic } = usePortfolio();
+
+    return (
+        <SpotlightCard
+            tilt
+            className={`h-full overflow-hidden flex ${isList ? 'flex-col lg:flex-row' : 'flex-col'} ${
+                isSkillHighlighted ? 'skill-match-glow' : ''
+            }`}
+        >
+            {/* Safari / Browser Chrome Frame */}
+            <div
+                className={`border-[var(--line)] bg-[var(--bg-soft)] ${
+                    isList
+                        ? 'lg:w-[360px] shrink-0 border-b lg:border-b-0 lg:border-r'
+                        : 'border-b'
+                }`}
+            >
+                <div className="flex items-center justify-between gap-2 border-b border-[var(--line)] bg-[var(--surface-elevated)] px-3 py-2">
+                    <div className="flex items-center gap-1.5" aria-hidden="true">
+                        <span className="h-2.5 w-2.5 rounded-full bg-rose-400/75" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-amber-400/75" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/75" />
+                    </div>
+                    <div className="inline-flex min-w-0 items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--bg-soft)] px-2.5 py-0.5 font-mono text-[0.66rem] text-[var(--muted)]">
+                        <Lock size={10} weight="bold" aria-hidden="true" />
+                        <span className="truncate">{project.domainBadge}</span>
+                    </div>
+                    <span className="shrink-0 font-mono text-[0.64rem] font-bold text-[var(--accent)]">
+                        {project.livePillLabel}
+                    </span>
+                </div>
+
+                <a
+                    href={project.primaryLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${project.shortTitle} live site`}
+                    className="block aspect-[16/10] overflow-hidden"
+                >
+                    <picture>
+                        <source srcSet={project.imageWebp} type="image/webp" />
+                        <img
+                            src={project.imagePng}
+                            alt={project.imageAlt}
+                            width={900}
+                            height={560}
+                            loading="lazy"
+                            decoding="async"
+                            className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
+                        />
+                    </picture>
+                </a>
+            </div>
+
+            <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span className="font-mono text-[0.7rem] font-bold uppercase tracking-wider text-[var(--accent)]">
+                            {project.categoryLabel}
+                        </span>
+                        <span className="font-mono text-[0.68rem] text-[var(--muted)]">{project.period}</span>
+                    </div>
+
+                    <h3 className="font-display text-lg sm:text-xl font-bold text-[var(--text)] mb-2.5">
+                        {project.name}
+                    </h3>
+
+                    <p className="text-sm text-[var(--muted)] leading-relaxed mb-4">{project.summary}</p>
+
+                    <div className="flex flex-wrap gap-1.5">
+                        {project.tags.map((tag) => (
+                            <span
+                                key={tag}
+                                className="font-mono text-[0.68rem] px-2 py-0.5 rounded-md border border-[var(--line)] bg-[var(--bg-soft)] text-[var(--muted)]"
+                            >
+                                {tag}
+                            </span>
+                        ))}
+                    </div>
+
+                    {project.hasEstimator && <HousePriceEstimator />}
+                </div>
+
+                <div className="mt-5 pt-4 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                        {project.liveUrl && (
+                            <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => triggerHaptic(10)}
+                                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition hover:-translate-y-0.5"
+                                style={{
+                                    background: 'linear-gradient(135deg, var(--accent), var(--accent-strong))',
+                                    color: 'var(--ink)',
+                                }}
+                            >
+                                <span>Live site</span>
+                                <ArrowUpRight size={13} weight="bold" aria-hidden="true" />
+                            </a>
+                        )}
+
+                        {project.repoUrl && (
+                            <a
+                                href={project.repoUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] px-3 py-1.5 text-xs font-semibold text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--line-strong)] transition-colors"
+                            >
+                                <GithubLogo size={14} weight="duotone" aria-hidden="true" />
+                                <span>GitHub repo</span>
+                            </a>
+                        )}
+                    </div>
+
+                    <button
+                        type="button"
+                        onClick={() => {
+                            triggerHaptic(10);
+                            onOpenNotes(project);
+                        }}
+                        aria-label={`Open case notes: ${project.shortTitle}`}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--bg-soft)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer transition-colors"
+                    >
+                        <Notebook size={14} weight="duotone" aria-hidden="true" />
+                        <span>Case notes</span>
+                    </button>
+                </div>
+            </div>
+        </SpotlightCard>
+    );
+}
+
+function MoreProjectRow({
+    project,
+    isSkillHighlighted,
+    onOpenNotes,
+}: {
+    project: ProjectItem;
+    isSkillHighlighted: boolean;
+    onOpenNotes: (p: ProjectItem) => void;
+}) {
+    const { triggerHaptic } = usePortfolio();
+
+    return (
+        <SpotlightCard
+            tilt
+            className={`p-4 sm:p-5 flex flex-col md:flex-row gap-5 items-start ${
+                isSkillHighlighted ? 'skill-match-glow' : ''
+            }`}
+        >
+            <a
+                href={project.primaryLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${project.shortTitle}`}
+                className="w-full md:w-[270px] shrink-0 overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--bg-soft)] aspect-[16/10]"
+            >
+                <picture>
+                    <source srcSet={project.imageWebp} type="image/webp" />
+                    <img
+                        src={project.imagePng}
+                        alt={project.imageAlt}
+                        width={900}
+                        height={560}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
+                    />
+                </picture>
+            </a>
+
+            <div className="flex-1 min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                    <p className="font-mono text-[0.72rem]">
+                        <span className="font-bold uppercase tracking-wider text-[var(--accent)]">
+                            {project.categoryLabel}
+                        </span>
+                        <span className="mx-2 text-[var(--muted)]">·</span>
+                        <span className="text-[var(--muted)]">{project.period}</span>
+                    </p>
+                    <span className="rounded-full border border-[var(--line-strong)] bg-[color-mix(in_srgb,var(--accent)_10%,transparent)] px-2.5 py-0.5 font-mono text-[0.68rem] font-semibold text-[var(--accent)]">
+                        {project.livePillLabel}
+                    </span>
+                </div>
+
+                <h3 className="font-display text-lg sm:text-xl font-bold text-[var(--text)] mb-2">
+                    {project.name}
+                </h3>
+
+                <p className="text-sm text-[var(--muted)] leading-relaxed mb-3.5">{project.summary}</p>
+
+                <div className="flex flex-wrap gap-1.5 mb-4">
+                    {project.tags.map((tag) => (
+                        <span
+                            key={tag}
+                            className="font-mono text-[0.68rem] px-2 py-0.5 rounded-md border border-[var(--line)] bg-[var(--bg-soft)] text-[var(--muted)]"
+                        >
+                            {tag}
+                        </span>
+                    ))}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                    {project.liveUrl && (
+                        <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => triggerHaptic(10)}
+                            className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold"
+                            style={{
+                                background: 'linear-gradient(135deg, var(--accent), var(--accent-strong))',
+                                color: 'var(--ink)',
+                            }}
+                        >
+                            <span>Live site</span>
+                            <ArrowUpRight size={13} weight="bold" aria-hidden="true" />
+                        </a>
+                    )}
+                    {project.repoUrl && (
+                        <a
+                            href={project.repoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] px-3 py-1.5 text-xs font-semibold text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--line-strong)]"
+                        >
+                            <GithubLogo size={14} weight="duotone" aria-hidden="true" />
+                            <span>GitHub repo</span>
+                        </a>
+                    )}
+                    <button
+                        type="button"
+                        onClick={() => {
+                            triggerHaptic(10);
+                            onOpenNotes(project);
+                        }}
+                        aria-label={`Open case notes: ${project.shortTitle}`}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--bg-soft)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+                    >
+                        <Notebook size={14} weight="duotone" aria-hidden="true" />
+                        <span>Case notes</span>
+                    </button>
+                </div>
+
+                {project.hasEstimator && <HousePriceEstimator />}
+            </div>
+        </SpotlightCard>
+    );
+}
+
 export function ProjectsSection() {
     const {
         viewMode,
@@ -219,22 +501,26 @@ export function ProjectsSection() {
     } = usePortfolio();
 
     const [filter, setFilter] = useState<ProjectFilter>('all');
-    const [showAllMobile, setShowAllMobile] = useState(false);
 
     const filteredProjects = useMemo(() => {
         if (filter === 'all') return PROJECTS;
         return PROJECTS.filter((p) => p.categories.includes(filter));
     }, [filter]);
 
+    const showSplitFeaturedAndMore = filter === 'all' && viewMode === 'grid';
+    const featuredCards = showSplitFeaturedAndMore ? PROJECTS.slice(0, 3) : filteredProjects;
+    const moreRows = showSplitFeaturedAndMore ? PROJECTS.slice(3) : [];
+
     const viewSwitcher = (
         <div
-            role="group"
-            aria-label="Project layout view mode"
+            role="radiogroup"
+            aria-label="Project view mode"
             className="inline-flex items-center rounded-full border border-[var(--line)] bg-[color-mix(in_srgb,var(--bg-soft)_85%,transparent)] p-0.5"
         >
             <button
                 type="button"
-                aria-pressed={viewMode === 'grid'}
+                aria-checked={viewMode === 'grid'}
+                role="radio"
                 onClick={() => {
                     triggerHaptic(10);
                     setViewMode('grid');
@@ -250,7 +536,8 @@ export function ProjectsSection() {
             </button>
             <button
                 type="button"
-                aria-pressed={viewMode === 'list'}
+                aria-checked={viewMode === 'list'}
+                role="radio"
                 onClick={() => {
                     triggerHaptic(10);
                     setViewMode('list');
@@ -268,16 +555,16 @@ export function ProjectsSection() {
     );
 
     return (
-        <section id="work" className="relative py-20 sm:py-24 px-4 sm:px-6">
+        <section id="work" aria-labelledby="work-title" className="relative z-10 py-16 sm:py-20 px-4 sm:px-6">
             <div className="mx-auto w-full max-w-[1160px]">
                 <SectionHeader
-                    indexLabel="02 · SELECTED WORK"
-                    sectionLabel="Production Systems & ML"
-                    title="Live deployments engineered end-to-end."
-                    description="Six verified systems ranked by architectural complexity — from multi-provider AI streaming and MongoDB $facet analytics to leakage-safe machine learning pipelines."
+                    indexLabel="02 / projects"
+                    sectionLabel="Featured Projects"
+                    title="Featured Projects"
+                    description="Live production builds and machine learning applications covering predictive analytics, full-stack AI integrations, and serverless backend services."
                     stickyRight={viewSwitcher}
                     rightSlot={
-                        <div className="flex flex-wrap items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Project filters">
                             {FILTER_TABS.map((tab) => {
                                 const active = filter === tab.id;
                                 return (
@@ -289,7 +576,7 @@ export function ProjectsSection() {
                                             triggerHaptic(10);
                                             setFilter(tab.id);
                                         }}
-                                        className={`relative rounded-full px-3.5 py-2 text-xs sm:text-[0.8rem] font-semibold cursor-pointer transition-colors border ${
+                                        className={`rounded-full px-3.5 py-2 text-xs sm:text-[0.8rem] font-semibold cursor-pointer transition-colors border ${
                                             active
                                                 ? 'border-[var(--accent)] bg-[color-mix(in_srgb,var(--accent)_16%,transparent)] text-[var(--accent)]'
                                                 : 'border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--line-strong)]'
@@ -305,7 +592,9 @@ export function ProjectsSection() {
 
                 {highlightedSkill && (
                     <div className="mb-6 flex items-center justify-between rounded-xl border border-[var(--line-strong)] bg-[color-mix(in_srgb,var(--accent)_10%,transparent)] px-4 py-2 text-xs font-mono text-[var(--accent)]">
-                        <span>Highlighting deployments using skill: <strong>{highlightedSkill}</strong></span>
+                        <span>
+                            Highlighting deployments using skill: <strong>{highlightedSkill}</strong>
+                        </span>
                     </div>
                 )}
 
@@ -319,193 +608,53 @@ export function ProjectsSection() {
                         }
                     >
                         <AnimatePresence mode="popLayout">
-                            {filteredProjects.map((project, index) => {
-                                const hiddenOnCompactMobile =
-                                    filter === 'all' &&
-                                    viewMode === 'grid' &&
-                                    !showAllMobile &&
-                                    index >= 3;
-                                const isSkillHighlighted = doesProjectMatchSkill(project, highlightedSkill);
-
-                                return (
-                                    <motion.div
-                                        key={project.id}
-                                        layout={!reducedMotion}
-                                        initial={reducedMotion ? false : { opacity: 0, y: 16 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        exit={reducedMotion ? undefined : { opacity: 0, scale: 0.96 }}
-                                        transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                                        className={hiddenOnCompactMobile ? 'hidden md:block' : 'block'}
-                                    >
-                                        <SpotlightCard
-                                            tilt={viewMode === 'grid'}
-                                            className={`h-full overflow-hidden flex ${
-                                                viewMode === 'list'
-                                                    ? 'flex-col lg:flex-row'
-                                                    : 'flex-col'
-                                            } ${isSkillHighlighted ? 'skill-match-glow' : ''}`}
-                                        >
-                                            {/* Preview Artwork */}
-                                            <div
-                                                className={`relative overflow-hidden bg-[var(--bg-soft)] border-[var(--line)] ${
-                                                    viewMode === 'list'
-                                                        ? 'lg:w-[340px] shrink-0 border-b lg:border-b-0 lg:border-r aspect-[16/10] lg:aspect-auto'
-                                                        : 'aspect-[16/10] border-b'
-                                                }`}
-                                            >
-                                                <picture>
-                                                    <source srcSet={project.imageWebp} type="image/webp" />
-                                                    <img
-                                                        src={project.imagePng}
-                                                        alt={project.imageAlt}
-                                                        loading={index < 3 ? 'eager' : 'lazy'}
-                                                        decoding="async"
-                                                        className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
-                                                    />
-                                                </picture>
-                                                <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/75 px-2.5 py-1 font-mono text-[0.68rem] font-semibold text-white">
-                                                    <span className="live-dot" aria-hidden="true" />
-                                                    <span>{project.livePillLabel}</span>
-                                                </span>
-                                            </div>
-
-                                            {/* Card Body */}
-                                            <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
-                                                <div>
-                                                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                                                        <span className="font-mono text-[0.7rem] font-bold uppercase tracking-wider text-[var(--accent)]">
-                                                            {project.categoryLabel}
-                                                        </span>
-                                                        <span className="font-mono text-[0.68rem] text-[var(--muted)]">
-                                                            {project.period}
-                                                        </span>
-                                                    </div>
-
-                                                    <h3 className="font-display text-lg sm:text-xl font-bold text-[var(--text)] mb-2.5">
-                                                        {project.name}
-                                                    </h3>
-
-                                                    <p className="text-sm text-[var(--muted)] leading-relaxed mb-4">
-                                                        {project.summary}
-                                                    </p>
-
-                                                    {/* Verified Metrics */}
-                                                    <div className="flex flex-wrap gap-1.5 mb-3">
-                                                        {project.metrics.map((metric) => (
-                                                            <span
-                                                                key={metric}
-                                                                className="font-mono text-[0.68rem] font-semibold px-2 py-0.5 rounded-md border border-[var(--line-strong)] bg-[color-mix(in_srgb,var(--accent)_10%,transparent)] text-[var(--accent)]"
-                                                            >
-                                                                {metric}
-                                                            </span>
-                                                        ))}
-                                                    </div>
-
-                                                    {/* Stack Tags */}
-                                                    <div className="flex flex-wrap gap-1.5">
-                                                        {project.tags.slice(0, 4).map((tag) => (
-                                                            <span
-                                                                key={tag}
-                                                                className="font-mono text-[0.68rem] px-2 py-0.5 rounded-md border border-[var(--line)] bg-[var(--bg-soft)] text-[var(--muted)]"
-                                                            >
-                                                                {tag}
-                                                            </span>
-                                                        ))}
-                                                    </div>
-
-                                                    {project.hasEstimator && <HousePriceEstimator />}
-                                                </div>
-
-                                                {/* Action Row */}
-                                                <div className="mt-5 pt-4 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-2">
-                                                    <div className="flex flex-wrap items-center gap-2">
-                                                        {project.liveUrl && (
-                                                            <a
-                                                                href={project.liveUrl}
-                                                                target="_blank"
-                                                                rel="noopener noreferrer"
-                                                                onClick={() => triggerHaptic(10)}
-                                                                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition hover:-translate-y-0.5"
-                                                                style={{
-                                                                    background: 'linear-gradient(135deg, var(--accent), var(--accent-strong))',
-                                                                    color: 'var(--ink)',
-                                                                }}
-                                                            >
-                                                                <span>Live Demo</span>
-                                                                <ArrowUpRight size={13} weight="bold" aria-hidden="true" />
-                                                            </a>
-                                                        )}
-
-                                                        {project.repoUrl ? (
-                                                            <a
-                                                                href={project.repoUrl}
-                                                                target="_blank"
-                                                                rel="noopener noreferrer"
-                                                                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] px-3 py-1.5 text-xs font-semibold text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--line-strong)] transition-colors"
-                                                            >
-                                                                <GithubLogo size={14} weight="duotone" aria-hidden="true" />
-                                                                <span>Source</span>
-                                                            </a>
-                                                        ) : project.isPrivateRepo ? (
-                                                            <span
-                                                                title="Source repository is private"
-                                                                className="inline-flex items-center gap-1 rounded-full border border-[var(--line)] px-2.5 py-1.5 font-mono text-[0.68rem] text-[var(--muted)]"
-                                                            >
-                                                                <Lock size={12} weight="duotone" aria-hidden="true" />
-                                                                <span>Private</span>
-                                                            </span>
-                                                        ) : null}
-                                                    </div>
-
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => {
-                                                            triggerHaptic(10);
-                                                            setOpenProject(project);
-                                                        }}
-                                                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--bg-soft)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer transition-colors"
-                                                    >
-                                                        <Notebook size={14} weight="duotone" aria-hidden="true" />
-                                                        <span>Case Notes</span>
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </SpotlightCard>
-                                    </motion.div>
-                                );
-                            })}
+                            {featuredCards.map((project) => (
+                                <motion.div
+                                    key={project.id}
+                                    layout={!reducedMotion}
+                                    initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={reducedMotion ? undefined : { opacity: 0, scale: 0.96 }}
+                                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                                >
+                                    <BrowserFrameCard
+                                        project={project}
+                                        isSkillHighlighted={doesProjectMatchSkill(project, highlightedSkill)}
+                                        onOpenNotes={setOpenProject}
+                                        isList={viewMode === 'list'}
+                                    />
+                                </motion.div>
+                            ))}
                         </AnimatePresence>
                     </motion.div>
                 </LayoutGroup>
 
-                {/* Mobile-only expandable toggle when showing All Grid cards */}
-                {filter === 'all' && viewMode === 'grid' && PROJECTS.length > 3 && (
-                    <div className="mt-6 flex justify-center md:hidden">
-                        <button
-                            type="button"
-                            onClick={() => {
-                                triggerHaptic(10);
-                                setShowAllMobile((prev) => !prev);
-                            }}
-                            className="inline-flex items-center gap-2 rounded-full border border-[var(--line-strong)] bg-[var(--surface)] px-5 py-2.5 font-mono text-xs font-bold text-[var(--accent)] cursor-pointer"
-                        >
-                            {showAllMobile ? (
-                                <>
-                                    <CaretUp size={15} weight="bold" aria-hidden="true" />
-                                    <span>Show fewer projects</span>
-                                </>
-                            ) : (
-                                <>
-                                    <CaretDown size={15} weight="bold" aria-hidden="true" />
-                                    <span>Show all {PROJECTS.length} projects (+3 incl. ML Estimator)</span>
-                                    <Code size={14} weight="duotone" aria-hidden="true" />
-                                </>
-                            )}
-                        </button>
-                    </div>
+                {moreRows.length > 0 && (
+                    <details className="mt-8 rounded-2xl border border-[var(--line)] bg-[color-mix(in_srgb,var(--surface)_60%,transparent)] p-4 sm:p-5" open>
+                        <summary className="flex cursor-pointer items-center justify-between gap-2 font-display text-base sm:text-lg font-bold text-[var(--text)] select-none">
+                            <span className="inline-flex items-center gap-2.5">
+                                <span>More projects</span>
+                                <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full border border-[var(--line-strong)] bg-[color-mix(in_srgb,var(--accent)_14%,transparent)] px-2 font-mono text-xs text-[var(--accent)]">
+                                    {moreRows.length}
+                                </span>
+                            </span>
+                            <CaretDown size={16} weight="bold" className="text-[var(--muted)]" aria-hidden="true" />
+                        </summary>
+
+                        <div className="mt-5 flex flex-col gap-4">
+                            {moreRows.map((project) => (
+                                <MoreProjectRow
+                                    key={project.id}
+                                    project={project}
+                                    isSkillHighlighted={doesProjectMatchSkill(project, highlightedSkill)}
+                                    onOpenNotes={setOpenProject}
+                                />
+                            ))}
+                        </div>
+                    </details>
                 )}
 
-                {/* Isolated GSAP ScrollTrigger Pinned Showcase Leaf */}
+                {/* Isolated GSAP ScrollTrigger Pinned Architecture Reel */}
                 <ArchitectureReel />
             </div>
         </section>

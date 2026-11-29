@@ -3,6 +3,7 @@ import { MotionConfig } from 'motion/react';
 import { PortfolioProvider, usePortfolio } from './hooks/usePortfolioStore';
 import { useLenisSync } from './hooks/useLenisSync';
 import { Header } from './components/sections/Header';
+import { HeroSignalStage } from './components/three/HeroSignalStage';
 import { HeroSection } from './components/sections/HeroSection';
 import { AboutSection } from './components/sections/AboutSection';
 import { ProjectsSection } from './components/sections/ProjectsSection';
@@ -144,7 +145,9 @@ function PortfolioShell() {
 
             <Header />
 
-            <main id="main-content">
+            <HeroSignalStage />
+
+            <main id="main-content" className="relative z-10">
                 <HeroSection />
                 <AboutSection />
                 <ProjectsSection />

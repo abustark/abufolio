@@ -44,13 +44,13 @@ export function SkillsSection() {
     };
 
     return (
-        <section id="skills" className="relative py-20 sm:py-24 px-4 sm:px-6">
+        <section id="skills" aria-labelledby="skills-title" className="relative z-10 py-16 sm:py-20 px-4 sm:px-6">
             <div className="mx-auto w-full max-w-[1160px]">
                 <SectionHeader
-                    indexLabel="03 · CAPABILITIES"
-                    sectionLabel="Data, Modeling & Systems Stack"
-                    title="Core technical capabilities verified in production."
-                    description="Hover any tool badge to illuminate matching deployments above, or click a capability to jump straight to its live implementations."
+                    indexLabel="03 / skills"
+                    sectionLabel="Technical Capabilities"
+                    title="Technical Capabilities"
+                    description="Core technical competencies across enterprise data analysis, database systems, predictive machine learning, and applied AI development."
                     stickyRight={
                         pinnedSkill ? (
                             <button
@@ -86,26 +86,24 @@ export function SkillsSection() {
                             >
                                 <SpotlightCard tilt className="h-full p-6 sm:p-7 flex flex-col justify-between gap-5">
                                     <div>
-                                        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                                            <div className="flex items-center gap-2.5">
-                                                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--line-strong)] bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] text-[var(--accent)]">
-                                                    <Icon size={20} weight="duotone" aria-hidden="true" />
-                                                </span>
-                                                <div>
-                                                    <p className="font-mono text-[0.7rem] font-bold uppercase tracking-wider text-[var(--accent)]">
-                                                        {card.index}
-                                                    </p>
-                                                    <p className="text-xs text-[var(--muted)]">{card.domain}</p>
-                                                </div>
-                                            </div>
-                                            <span className="font-mono text-[0.7rem] font-semibold px-2.5 py-1 rounded-full border border-[var(--line)] bg-[var(--bg-soft)] text-[var(--text)]">
-                                                {card.pill}
+                                        <div className="flex items-center gap-3 mb-4">
+                                            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--line-strong)] bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] text-[var(--accent)]">
+                                                <Icon size={22} weight="duotone" aria-hidden="true" />
                                             </span>
+                                            <div>
+                                                <p className="font-mono text-[0.7rem] font-bold uppercase tracking-wider text-[var(--accent)]">
+                                                    {card.index}
+                                                </p>
+                                                <h3 className="font-display text-lg sm:text-xl font-bold text-[var(--text)]">
+                                                    {card.title}
+                                                </h3>
+                                            </div>
                                         </div>
 
-                                        <h3 className="font-display text-lg sm:text-xl font-bold text-[var(--text)] mb-2.5">
-                                            {card.title}
-                                        </h3>
+                                        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--bg-soft)] px-3 py-1 font-mono text-[0.7rem] font-semibold text-[var(--text)]">
+                                            <span className="live-dot" aria-hidden="true" />
+                                            <span>{card.pill}</span>
+                                        </div>
 
                                         <p className="text-sm text-[var(--muted)] leading-relaxed">
                                             {card.summary}

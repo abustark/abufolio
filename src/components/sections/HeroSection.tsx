@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import {
     Check,
@@ -18,7 +18,6 @@ import {
     TECH_STACK_MARQUEE,
 } from '../../data/portfolio';
 import { usePortfolio } from '../../hooks/usePortfolioStore';
-import { HeroSignalStage } from '../three/HeroSignalStage';
 import { SpotlightCard } from '../ui/SpotlightCard';
 
 const STORAGE_ROLE_KEY = 'abufolio_hero_role_index';
@@ -32,17 +31,7 @@ export function HeroSection() {
         triggerHaptic,
     } = usePortfolio();
 
-    // Pointer tracking stored in a ref so the 3D scene reads it at 60/120Hz with 0 React re-renders
-    const pointerRef = useRef({ x: 0, y: 0 });
     const heroSectionRef = useRef<HTMLElement>(null);
-
-    const handlePointerMove = useCallback((e: React.PointerEvent<HTMLElement>) => {
-        if (e.pointerType !== 'mouse') return;
-        const rect = heroSectionRef.current?.getBoundingClientRect();
-        if (!rect) return;
-        pointerRef.current.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        pointerRef.current.y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
-    }, []);
 
     // Role Typewriter with session persistence
     const [displayRole, setDisplayRole] = useState<string>(() => {
@@ -195,12 +184,8 @@ export function HeroSection() {
         <section
             ref={heroSectionRef}
             id="home"
-            onPointerMove={handlePointerMove}
             className="relative min-h-[100dvh] w-full flex flex-col justify-center overflow-hidden pt-20 pb-7 sm:pt-24 sm:pb-9"
         >
-            {/* Full-Bleed Procedural 3D Hero Centerpiece (lazy mounted post-LCP) */}
-            <HeroSignalStage pointerRef={pointerRef} />
-
             <div className="relative z-10 mx-auto w-full max-w-[1160px] px-4 sm:px-6">
                 <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.22fr)_minmax(320px,0.82fr)] gap-10 lg:gap-12 items-center">
                     {/* Left Copy Column */}

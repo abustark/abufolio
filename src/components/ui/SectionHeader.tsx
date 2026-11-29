@@ -5,6 +5,7 @@ interface SectionHeaderProps {
     sectionLabel: string;
     title: string;
     description?: string;
+    descriptionNode?: ReactNode;
     rightSlot?: ReactNode;
     stickyRight?: ReactNode;
 }
@@ -17,6 +18,7 @@ export function SectionHeader({
     sectionLabel,
     title,
     description,
+    descriptionNode,
     rightSlot,
     stickyRight,
 }: SectionHeaderProps) {
@@ -45,11 +47,13 @@ export function SectionHeader({
                     <h2 className="font-display text-[clamp(1.75rem,3.6vw,2.65rem)] font-bold leading-[1.12] tracking-[-0.03em] text-[var(--text)]">
                         {title}
                     </h2>
-                    {description && (
-                        <p className="mt-2.5 max-w-[64ch] text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-                            {description}
-                        </p>
-                    )}
+                    {descriptionNode
+                        ? descriptionNode
+                        : description && (
+                              <p className="mt-2.5 max-w-[64ch] text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+                                  {description}
+                              </p>
+                          )}
                 </div>
                 {rightSlot && <div className="shrink-0">{rightSlot}</div>}
             </div>
