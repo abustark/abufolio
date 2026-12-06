@@ -58,20 +58,18 @@ abufolio/
 │  └─ input.css               # Tailwind source + custom design system
 ├─ assets/
 │  ├─ fonts/                  # self-hosted woff2 files
-│  └─ Basith_AbuSyed_Resume.pdf
+│  └─ Basith_Resume.pdf
 ├─ pics/
 │  ├─ abu.png / abu.webp      # hero portrait (abu.webp is generated)
 │  ├─ og.png                  # generated Open Graph card
 │  └─ projects/               # live project screenshots (png + webp)
 ├─ scripts/
 │  ├─ build-assets.mjs        # portrait, OG card and WebP generation
-│  └─ capture-previews.mjs    # Playwright live screenshots
-├─ docs/
-│  ├─ commits.md              # versioned commit log
-│  ├─ FUTURE_FEATURES_ROADMAP.md
-│  └─ opencode-suggested-ui-updates.md
+│  ├─ capture-previews.mjs    # Playwright live screenshots
+│  └─ check-site.mjs          # static quality gates
 ├─ PROJECT-INFO.md            # verified facts for every featured project
 ├─ package.json
+├─ bun.lock
 ├─ tailwind.config.js
 ├─ postcss.config.js
 └─ vercel.json
@@ -81,11 +79,11 @@ abufolio/
 
 ## Getting started
 
-**Requirements:** Node.js 18+ (for the build scripts) and npm.
+**Requirements:** [Bun](https://bun.sh/) (or Node.js 18+ for build scripts).
 
 ```bash
-npm install
-npm run build        # compile CSS + regenerate image assets
+bun install
+bun run build        # compile CSS + regenerate image assets
 ```
 
 Then serve the folder with any static server:
@@ -93,7 +91,7 @@ Then serve the folder with any static server:
 ```bash
 python -m http.server 4173
 # or
-npx serve .
+bunx serve .
 ```
 
 Open <http://localhost:4173>.
@@ -101,7 +99,7 @@ Open <http://localhost:4173>.
 During CSS work, run the watcher in a second terminal:
 
 ```bash
-npm run watch:css
+bun run watch:css
 ```
 
 ---
@@ -110,22 +108,22 @@ npm run watch:css
 
 | Command | What it does |
 |---|---|
-| `npm run build:css` | Compiles `src/input.css` → `css/styles.css` (minified). |
-| `npm run watch:css` | Recompiles the stylesheet on change. |
-| `npm run build:assets` | Generates `abu.webp`, `abu-400.webp`, `og.png` and project WebP files. |
-| `npm run build` | Runs the CSS build and the asset build. |
-| `npm run check` | Runs the static quality gates (HTML, refs, encoding, CSS freshness, content sync). |
-| `npm run check:links` | Also verifies every live project URL responds (needs network). |
-| `npm run shots` | Captures fresh 900×560 screenshots of the live projects with Playwright. |
+| `bun run build:css` | Compiles `src/input.css` → `css/styles.css` (minified). |
+| `bun run watch:css` | Recompiles the stylesheet on change. |
+| `bun run build:assets` | Generates `abu.webp`, `abu-400.webp`, `og.png` and project WebP files. |
+| `bun run build` | Runs the CSS build and the asset build. |
+| `bun run check` | Runs the static quality gates (HTML, refs, encoding, CSS freshness, content sync). |
+| `bun run check:links` | Also verifies every live project URL responds (needs network). |
+| `bun run shots` | Captures fresh 900×560 screenshots of the live projects with Playwright. |
 
-`npm run shots` accepts project slugs, for example `npm run shots abot linkly`.
+`bun run shots` accepts project slugs, for example `bun run shots abot linkly`.
 A scheduled GitHub Actions workflow refreshes the previews every Monday.
 
 ---
 
 ## Quality gates
 
-`npm run check` runs `scripts/check-site.mjs` — a dependency-free static checker
+`bun run check` runs `scripts/check-site.mjs` — a dependency-free static checker
 that fails the build on:
 
 | Gate | What it enforces |
@@ -167,7 +165,7 @@ Projects are displayed in a deliberate ranking, best first:
 | 6 | CoverCraft — AI Cover Letter Builder | `covercraft` |
 
 Cards 1–3 render in the grid; 4–6 sit inside the "More projects" `<details>`.
-`npm run check` fails if either the card order or the `projectDetails` order
+`bun run check` fails if either the card order or the `projectDetails` order
 diverges from this ranking — change the ranking in `scripts/check-site.mjs`
 (`RANKED_ORDER`) or override it for one run with `PROJECT_ORDER=a,b,c`.
 
@@ -175,15 +173,15 @@ diverges from this ranking — change the ranking in `scripts/check-site.mjs`
 
 ## Deployment
 
-The site is deployed on Vercel. `vercel.json` runs `npm run build` and serves the
+The site is deployed on Vercel. `vercel.json` runs `bun run build` and serves the
 repository root as static output:
 
 ```json
 {
-  "buildCommand": "npm run build",
+  "buildCommand": "bun run build",
   "outputDirectory": ".",
   "framework": null,
-  "installCommand": "npm install"
+  "installCommand": "bun install"
 }
 ```
 

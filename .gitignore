@@ -1,9 +1,5 @@
 /node_modules
 .DS_Store
 .env
-.freebuff/
-.opencode.json
-start-ai.bat
-old_portfolio_backup/
 dist/
 .agents/

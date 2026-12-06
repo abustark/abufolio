@@ -59,10 +59,10 @@ const PALETTES = [
 
 const COMMAND_ACTIONS = [
     { type: 'nav', title: 'Home / Hero', subtitle: 'Data & Analytics Engineer Portfolio', target: '#home', badge: 'Section' },
-    { type: 'nav', title: 'About / Role Fit', subtitle: 'Target roles: Data & Analytics, SQL, Applied AI', target: '#about', badge: 'Section' },
+    { type: 'nav', title: 'About / Role Fit', subtitle: 'Target roles: Data & Analytics, Data Analyst, AI Data, SQL', target: '#about', badge: 'Section' },
     { type: 'nav', title: 'Projects & Work', subtitle: 'ABot, Linkly, PriceTracked, House Price ML, N-GELO, CoverCraft', target: '#work', badge: 'Section' },
-    { type: 'nav', title: 'Technical Skills', subtitle: 'SQL, Python, Scikit-learn, Power BI, MongoDB', target: '#skills', badge: 'Section' },
-    { type: 'nav', title: 'Experience (Amazon)', subtitle: 'Amazon ML Data Associate II (Aug 2023 – Present)', target: '#experience', badge: 'Section' },
+    { type: 'nav', title: 'Technical Skills', subtitle: 'SQL, Python, JavaScript, Scikit-learn, FastAPI, Power BI, Docker', target: '#skills', badge: 'Section' },
+    { type: 'nav', title: 'Experience (Amazon)', subtitle: 'Amazon ML Data Associate II (Promoted Feb 2026)', target: '#experience', badge: 'Section' },
     { type: 'nav', title: 'Contact', subtitle: 'Open to Remote & Hybrid (Madurai, Coimbatore, Chennai)', target: '#contact', badge: 'Section' },
     
     // Palettes
@@ -89,7 +89,7 @@ const COMMAND_ACTIONS = [
 
     // Shortcut queries (/amazon, /skills)
     { type: 'nav', title: '/amazon — Amazon Experience', subtitle: 'ML Data Associate II, validation highlights', target: '#experience', badge: 'Shortcut', keywords: '/amazon amazon' },
-    { type: 'nav', title: '/skills — Technical Skills', subtitle: 'Python, Scikit-learn, SQL, Power BI', target: '#skills', badge: 'Shortcut', keywords: '/skills skills' },
+    { type: 'nav', title: '/skills — Technical Skills', subtitle: 'SQL, Python, JavaScript, Scikit-learn, Power BI, FastAPI, Docker', target: '#skills', badge: 'Shortcut', keywords: '/skills skills' },
     { type: 'nav', title: '/model — Price estimator', subtitle: 'Try the in-page ML estimate', target: '#price-estimator', badge: 'Shortcut', keywords: '/model model estimator' }
 ];
 
@@ -385,8 +385,8 @@ document.addEventListener('DOMContentLoaded', () => {
             rows: [
                 [
                     '<span class="sql-badge-role">ML Data Assoc II</span>',
-                    '<span class="sql-badge-accuracy">98.4%</span>',
-                    '<span class="sql-badge-impact">+16% team speed</span>'
+                    '<span class="sql-badge-accuracy">98%+</span>',
+                    '<span class="sql-badge-impact">Up to 240% goal</span>'
                 ]
             ]
         },
@@ -1015,20 +1015,24 @@ document.addEventListener('DOMContentLoaded', () => {
     // 11b. Resume Quick-Look Modal (<dialog>)
     // -------------------------------------------------------------
     const RESUME_PLAINTEXT = [
-        'Basith AbuSyed — Data & Analytics Engineer',
-        'bas.abu0802@gmail.com · linkedin.com/in/bas-abu · github.com/abustark · Madurai, India (Remote & Hybrid)',
+        'Basith AbuSyed — Data & Analytics Engineer · Data Analyst',
+        'bas.abu0802@gmail.com · linkedin.com/in/bas-abu · github.com/abustark · abufolio.vercel.app · Madurai, India (Remote & Hybrid)',
         '',
         'SUMMARY',
-        'Data & Analytics Engineer with 3+ years of enterprise experience at Amazon validating large-scale ML datasets with 98%+ accuracy. SQL & Python validation scripting, predictive modeling, and deployed AI applications.',
+        'Data analyst with 3 years at Amazon validating large-scale ML datasets at 98%+ accuracy, evaluating AI model outputs, and using SQL on structured JSON data. Built a Random Forest price-prediction model (R² 0.787) and full-stack AI applications that integrate multiple AI providers with real data pipelines.',
         '',
         'EXPERIENCE',
-        'ML Data Associate II, Amazon — Chennai (Aug 2023 to Present). 98%+ data accuracy across multimodal datasets; productivity up to 240% of goals; SQL/Python validation tooling; UI/UX work driving +16% team efficiency.',
+        'ML Data Associate II (promoted from ML Data Associate, Feb 2026), Amazon — Chennai, India (Aug 2023 to Present).',
+        '- Validated large-scale text, image, audio, and video datasets for ML training at 98%+ accuracy while reaching up to 240% of monthly productivity targets.',
+        '- Evaluated AI model outputs and wrote prompts and chain-of-thought responses; used SQL to query structured JSON annotation outputs and ran routine database operations.',
+        '- Traced tool-side annotation misplacements with engineering, proposed video-frame UI/UX workflow fixes bringing AHT to/below target, co-created a pilot SOP used by 100+ associates globally, and delivered recurring Excel and dashboard quality reports.',
         '',
         'EDUCATION',
-        'MCA, The American College, Madurai (2021-2023). BCA, Thiagarajar College, Madurai (2018-2021).',
+        'Master of Computer Applications (MCA), The American College (2021-2023).',
+        'Bachelor of Computer Applications (BCA), Thiagarajar College (2018-2021).',
         '',
         'SKILLS',
-        'SQL, Python, Pandas, Scikit-learn, Power BI, PostgreSQL, MySQL, MongoDB Atlas, Streamlit, Node.js'
+        'Data Analysis, Data Quality Validation, Data Cleaning, Feature Engineering, MS Excel, Power BI, SQL, Python, JavaScript, Scikit-learn, Pandas, NumPy, Predictive Modeling, Regression Analysis, Model/Data Evaluation, Prompt & LLM Output Evaluation, Streamlit, Jupyter Notebook, MySQL, PostgreSQL, MongoDB Atlas, Firebase Firestore, Multi-Provider AI Integration, Node.js, Express.js, FastAPI, REST APIs, JSON, Authentication, Vercel, Firebase, Docker, Git, GitHub, CI/CD'
     ].join('\n');
 
     let lastResumeFocus = null;
