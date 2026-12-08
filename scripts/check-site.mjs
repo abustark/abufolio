@@ -360,17 +360,20 @@ function checkCssBuild() {
     const out = statSync(outPath).mtimeMs;
 
     // Rebuild into a temp file and compare — the only trustworthy staleness test.
-    const tailwindCmd = process.platform === 'win32'
-        ? join(root, 'node_modules', '.bin', 'tailwindcss.cmd')
-        : join(root, 'node_modules', '.bin', 'tailwindcss');
-    if (!existsSync(tailwindCmd)) {
+    const tailwindCandidates = process.platform === 'win32'
+        ? ['tailwindcss.cmd', 'tailwindcss.exe']
+        : ['tailwindcss'];
+    const tailwindCmd = tailwindCandidates
+        .map((bin) => join(root, 'node_modules', '.bin', bin))
+        .find((p) => existsSync(p));
+    if (!tailwindCmd) {
         if (allowStaleCss) {
-            warn(GATE, 'Tailwind CLI not installed — skipped compiled-CSS freshness check (run npm ci)');
+            warn(GATE, 'Tailwind CLI not installed — skipped compiled-CSS freshness check (run bun install)');
         } else {
-            warn(GATE, 'Tailwind CLI not installed — skipped compiled-CSS freshness check (run npm ci)');
+            warn(GATE, 'Tailwind CLI not installed — skipped compiled-CSS freshness check (run bun install)');
         }
         if (out < src) {
-            err(GATE, 'css/styles.css is older than src/input.css — run `npm run build:css`');
+            err(GATE, 'css/styles.css is older than src/input.css — run `bun run build:css`');
         } else {
             pass(GATE, 'css/styles.css is newer than src/input.css (content not verified)');
         }
