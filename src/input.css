@@ -1384,8 +1384,9 @@ h3 {
     }
 }
 
-.timeline-item time .status-dot {
-    margin-right: 0.35rem;
+.trace-status-pill .status-dot {
+    width: 0.42rem;
+    height: 0.42rem;
 }
 
 .terminal-card {
@@ -1876,13 +1877,6 @@ a.about-email {
 
 a.about-email:hover {
     text-decoration: underline;
-}
-
-.timeline-location {
-    color: var(--accent);
-    font-weight: 700;
-    font-size: 0.88rem;
-    margin-top: 0.2rem;
 }
 
 .dialog-actions-spaced {
@@ -2756,141 +2750,410 @@ a.about-email:hover {
 }
 
 /* -------------------------------------------------------------
-   Trajectory / Experience Timeline (Dynamic Zig-Zag Wiggle Spine)
+   Career Trace & Commit Graph (Section 04)
 ------------------------------------------------------------- */
-.timeline-container {
+.trace-layout {
+    display: grid;
+    grid-template-columns: minmax(270px, 37%) minmax(0, 1fr);
+    gap: 1.4rem;
+    align-items: stretch;
+}
+
+.trace-rail-wrap {
     position: relative;
+    padding-left: 1.85rem;
+    display: flex;
+    flex-direction: column;
 }
 
-.timeline-spine {
+.trace-branch {
     position: absolute;
-    top: 0.5rem;
-    bottom: 2rem;
-    left: calc(12rem + 1rem);
-    width: 24px;
-    transform: translateX(-50%);
+    left: 0.55rem;
+    top: 1.35rem;
+    bottom: 1.35rem;
+    width: 2px;
     pointer-events: none;
-    z-index: 1;
+    overflow: hidden;
 }
 
-.timeline-spine-svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-    overflow: visible;
+.trace-branch-line {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--accent) 0%, color-mix(in srgb, var(--accent-cool) 65%, transparent) 55%, var(--line) 100%);
+    opacity: 0.48;
 }
 
-.timeline-rail {
-    opacity: 0.28;
-}
-
-.timeline-wave {
-    stroke-dasharray: 130 500;
-    stroke-dashoffset: 130;
+.trace-branch-pulse {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -35%;
+    height: 35%;
+    background: linear-gradient(180deg, transparent, var(--accent), var(--accent-cool), transparent);
     opacity: 0;
-    filter: drop-shadow(0 0 8px var(--accent-glow));
-    pointer-events: none;
+    filter: drop-shadow(0 0 6px var(--accent-glow));
 }
 
-.timeline-spine.wave-active .timeline-wave {
-    animation: timelineWaveRise 2.4s cubic-bezier(0.25, 1, 0.45, 1) 1 forwards;
+.trace-branch-pulse.is-pulsing {
+    animation: traceBranchRise 2.1s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
 }
 
-@keyframes timelineWaveRise {
+@keyframes traceBranchRise {
     0% {
-        stroke-dashoffset: 130;
+        bottom: -35%;
         opacity: 0;
     }
-    12% {
+    15% {
         opacity: 1;
     }
     85% {
         opacity: 1;
     }
     100% {
-        stroke-dashoffset: -500;
+        bottom: 105%;
         opacity: 0;
     }
 }
 
-.timeline {
-    display: grid;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+.trace-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    height: 100%;
+    justify-content: space-between;
+}
+
+.trace-node {
     position: relative;
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    padding: 0.95rem 1.05rem;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface) 84%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+    min-width: 0;
+}
+
+.trace-dot {
+    position: absolute;
+    left: -1.3rem;
+    top: 1.45rem;
+    transform: translate(-50%, -50%);
+    width: 0.72rem;
+    height: 0.72rem;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid color-mix(in srgb, var(--accent) 70%, var(--line-strong));
+    transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
     z-index: 2;
 }
 
-.timeline-item {
-    display: grid;
-    grid-template-columns: 12rem minmax(0, 1fr);
-    gap: 2rem;
-    align-items: start;
-    padding: 2.25rem 0;
-    border-top: 1px solid var(--line);
-    position: relative;
+.trace-dot.is-current {
+    border-color: var(--accent);
 }
 
-.timeline-item:first-child {
-    border-top: 0;
-    padding-top: 0;
+.trace-node:hover {
+    border-color: var(--line-strong);
+    transform: translateX(2px);
 }
 
-.timeline-node {
-    position: absolute;
-    left: calc(12rem + 1rem);
-    top: 2.25rem;
-    transform: translate(-50%, -50%);
-    z-index: 3;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.trace-node.active {
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    background:
+        radial-gradient(ellipse at 20% 20%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 72%),
+        color-mix(in srgb, var(--surface-strong) 90%, transparent);
+    box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.12), 0 8px 26px -8px var(--accent-glow);
 }
 
-.timeline-item:first-child .timeline-node {
-    top: 0.85rem;
-}
-
-.timeline-dot {
-    width: 0.75rem;
-    height: 0.75rem;
-    border-radius: 50%;
-    background: var(--surface);
-    border: 2px solid var(--accent);
-    box-shadow: 0 0 6px var(--accent-glow);
-    transition: transform 0.2s ease, background 0.2s ease;
-}
-
-.timeline-dot.current {
+.trace-node.active .trace-dot {
     background: var(--accent);
     border-color: var(--accent);
-    box-shadow: 0 0 10px var(--accent-glow);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent), 0 0 12px var(--accent-glow);
+    transform: translate(-50%, -50%) scale(1.15);
 }
 
-.timeline-item time {
-    display: inline-flex;
+.trace-node-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    min-width: 0;
+    width: 100%;
+}
+
+.trace-node-meta {
+    display: flex;
     align-items: center;
-    gap: 0.65rem;
-    color: var(--accent);
+    justify-content: space-between;
+    gap: 0.5rem;
     font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.trace-node.active .trace-node-meta {
+    color: var(--accent);
+}
+
+.trace-node-badge {
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: var(--accent);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.trace-node-title {
     font-size: 0.94rem;
     font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-    padding-left: 0.2rem;
-    padding-bottom: 0.3rem;
-    border-bottom: 2px solid var(--accent);
-    width: fit-content;
-    margin: 0 0 0.5rem 0;
-    overflow: visible;
+    color: var(--text);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
 }
 
-.timeline-item p {
+.trace-node-sub {
+    font-size: 0.78rem;
     color: var(--muted);
-    margin: 0.45rem 0 0;
-    font-size: 0.96rem;
-    line-height: 1.65;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Right Column: Milestone Inspector Panel */
+.trace-inspector {
+    padding: 1.5rem 1.65rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.15rem;
+}
+
+.trace-pane {
+    display: none;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.trace-pane.active {
+    display: flex;
+}
+
+.trace-pane-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+}
+
+.trace-pane-head h3 {
+    margin: 0;
+    font-size: 1.24rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.trace-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.24rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.trace-subtabs {
+    align-self: flex-start;
+}
+
+.trace-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin: 0;
+}
+
+.trace-kpis > div {
+    padding: 0.8rem 0.9rem;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+    background: color-mix(in srgb, var(--accent) 6%, var(--surface-strong));
+    min-width: 0;
+}
+
+.trace-kpis dt {
+    font-family: var(--font-display);
+    font-size: 1.38rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+}
+
+.trace-kpis dt span {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+}
+
+.trace-kpis dd {
+    margin: 0.25rem 0 0;
+    font-size: 0.74rem;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.trace-subpane {
+    display: none;
+}
+
+.trace-subpane.active {
+    display: block;
+}
+
+.trace-highlights {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.trace-highlights li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.72rem 0.88rem;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface-strong) 72%, rgba(255, 255, 255, 0.015));
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: color-mix(in srgb, var(--text) 88%, var(--muted));
+}
+
+.trace-highlights li strong {
+    color: var(--text);
+}
+
+.trace-row-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--line));
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 0.08rem;
+}
+
+.trace-row-icon svg {
+    width: 14px;
+    height: 14px;
+    display: block;
+}
+
+/* Bottom Academic Quick-Switch Strip */
+.trace-edu-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    padding-top: 0.95rem;
+    border-top: 1px solid var(--line);
+}
+
+.trace-edu-link {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface-strong) 68%, transparent);
+    font: inherit;
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+    min-width: 0;
+}
+
+.trace-edu-link > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.trace-edu-deg {
+    padding: 0.14rem 0.45rem;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.trace-edu-link:hover,
+.trace-edu-link.active {
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    background: color-mix(in srgb, var(--accent) 10%, var(--surface-strong));
+    color: var(--text);
+}
+
+/* Light-Mode Polish for Career Trace */
+.light-mode .trace-node {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: rgba(15, 23, 42, 0.09);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.light-mode .trace-node.active {
+    background:
+        radial-gradient(ellipse at 20% 20%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 72%),
+        #ffffff;
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.light-mode .trace-kpis > div {
+    background: color-mix(in srgb, var(--accent) 7%, #ffffff);
+    border-color: color-mix(in srgb, var(--accent) 22%, rgba(15, 23, 42, 0.08));
+}
+
+.light-mode .trace-highlights li,
+.light-mode .trace-edu-link {
+    background: rgba(248, 250, 252, 0.9);
+    border-color: rgba(15, 23, 42, 0.08);
+}
+
+.light-mode .trace-edu-link:hover,
+.light-mode .trace-edu-link.active {
+    background: color-mix(in srgb, var(--accent) 9%, #ffffff);
 }
 
 /* -------------------------------------------------------------
@@ -3891,8 +4154,41 @@ details.estimator[open] .estimator-summary::after {
         gap: 1.25rem;
     }
 
-    .timeline-item {
-        grid-template-columns: 12rem minmax(0, 1fr);
+    .trace-layout {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .trace-rail-wrap {
+        padding-left: 0;
+    }
+
+    .trace-branch {
+        display: none;
+    }
+
+    .trace-rail {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+    }
+
+    .trace-node {
+        padding: 0.8rem 0.85rem;
+    }
+
+    .trace-dot {
+        position: static;
+        transform: none;
+        width: 0.55rem;
+        height: 0.55rem;
+        margin-top: 0.22rem;
+        margin-right: 0.55rem;
+        flex-shrink: 0;
+    }
+
+    .trace-node.active .trace-dot {
+        transform: none;
     }
 }
 
@@ -4419,7 +4715,6 @@ details.estimator[open] .estimator-summary::after {
         font-size: 1.2rem;
     }
 
-    .timeline-item,
     .dialog-grid {
         grid-template-columns: 1fr;
         gap: 0.75rem;
@@ -4443,26 +4738,74 @@ details.estimator[open] .estimator-summary::after {
         grid-template-columns: 1fr;
     }
 
-    .timeline-spine {
-        left: 0.65rem;
+    .trace-rail {
+        gap: 0.5rem;
     }
 
-    .timeline-node {
-        left: 0.65rem;
-        top: 2.25rem;
+    .trace-node {
+        padding: 0.72rem 0.75rem;
+        border-radius: 11px;
     }
 
-    .timeline-item:first-child .timeline-node {
-        top: 0.85rem;
+    .trace-dot {
+        margin-right: 0.42rem;
     }
 
-    .timeline-item {
-        position: relative;
-        padding-left: 2rem;
+    .trace-node-meta {
+        font-size: 0.6rem;
+        flex-wrap: wrap;
+        gap: 0.25rem;
     }
 
-    .timeline-item time {
-        padding-left: 0;
+    .trace-node-title {
+        font-size: 0.8rem;
+    }
+
+    .trace-node-sub {
+        font-size: 0.7rem;
+    }
+
+    .trace-inspector {
+        padding: 1.2rem 1.05rem;
+    }
+
+    .trace-pane-head h3 {
+        font-size: 1.08rem;
+    }
+
+    .trace-subtabs {
+        width: 100%;
+    }
+
+    .trace-kpis {
+        gap: 0.45rem;
+    }
+
+    .trace-kpis > div {
+        padding: 0.62rem 0.55rem;
+    }
+
+    .trace-kpis dt {
+        font-size: 1.12rem;
+    }
+
+    .trace-kpis dt span {
+        font-size: 0.78rem;
+    }
+
+    .trace-kpis dd {
+        font-size: 0.66rem;
+    }
+
+    .trace-highlights li {
+        padding: 0.65rem 0.75rem;
+        gap: 0.6rem;
+        font-size: 0.83rem;
+    }
+
+    .trace-edu-bar {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
     }
 
     .contact-card {
@@ -4895,6 +5238,12 @@ details.estimator[open] .estimator-summary::after {
 @media (max-width: 440px) {
     .terminal-lang-badge {
         display: none;
+    }
+}
+
+@media (max-width: 360px) {
+    .trace-rail {
+        grid-template-columns: 1fr;
     }
 }
 

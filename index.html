@@ -1106,71 +1106,293 @@
             <div class="section-end" aria-hidden="true"><span></span></div>
         </section>
 
-        <!-- Section 04: Experience & Education -->
+        <!-- Section 04: Experience & Education (Career Trace & Commit Graph) -->
         <section class="section experience-section" id="experience" aria-labelledby="experience-title">
             <div class="section-sticky">
                 <p class="section-index">04 / experience</p>
             </div>
-            <h2 id="experience-title">Experience &amp; Education</h2>
+            <h2 id="experience-title">Career Trace &amp; Academics</h2>
             <div class="section-head">
                 <p class="section-lead">
-                    Enterprise data quality evaluation at Amazon and Master's degree in Computer Applications.
+                    Interactive career commit trace across Amazon ML data operations and Computer Applications degrees.
                 </p>
             </div>
 
-            <div class="timeline-container">
-                <div class="timeline-spine" aria-hidden="true">
-                    <svg class="timeline-spine-svg" viewBox="0 0 24 500" preserveAspectRatio="none" fill="none">
-                        <!-- Background track rail from bottom education to top job -->
-                        <path class="timeline-rail" d="M12,488 Q4,410 12,350 T12,250 Q4,160 12,100 T12,12" stroke="var(--line)" stroke-width="2" stroke-linecap="round" />
-                        <!-- Dynamic glowing wiggle energy wave moving from bottom education up to top job -->
-                        <path class="timeline-wave" pathLength="500" d="M12,488 Q4,410 12,350 T12,250 Q4,160 12,100 T12,12" stroke="url(#timeline-grad)" stroke-width="3" stroke-linecap="round" />
-                        <defs>
-                            <linearGradient id="timeline-grad" x1="0%" y1="100%" x2="0%" y2="0%">
-                                <stop offset="0%" stop-color="var(--accent-cool)" stop-opacity="0.3" />
-                                <stop offset="60%" stop-color="var(--accent)" stop-opacity="0.9" />
-                                <stop offset="100%" stop-color="var(--accent-strong)" stop-opacity="1" />
-                            </linearGradient>
-                        </defs>
-                    </svg>
+            <div class="trace-layout">
+                <!-- Left Column: Vertical Commit Graph Rail (2x2 compact selector on mobile) -->
+                <div class="trace-rail-wrap reveal">
+                    <div class="trace-branch" aria-hidden="true">
+                        <span class="trace-branch-line"></span>
+                        <span class="trace-branch-pulse" id="trace-branch-pulse"></span>
+                    </div>
+                    <div class="trace-rail" role="group" aria-label="Career and education milestones">
+                        <button type="button" class="trace-node active" data-trace-node="assoc2" aria-pressed="true" aria-controls="trace-pane-assoc2">
+                            <span class="trace-dot is-current" aria-hidden="true"></span>
+                            <span class="trace-node-body">
+                                <span class="trace-node-meta">
+                                    <span>Feb 2026 — Present</span>
+                                    <span class="trace-node-badge">Promoted</span>
+                                </span>
+                                <strong class="trace-node-title">ML Data Associate II</strong>
+                                <span class="trace-node-sub">Amazon · Chennai</span>
+                            </span>
+                        </button>
+
+                        <button type="button" class="trace-node" data-trace-node="assoc1" aria-pressed="false" aria-controls="trace-pane-assoc1">
+                            <span class="trace-dot" aria-hidden="true"></span>
+                            <span class="trace-node-body">
+                                <span class="trace-node-meta">
+                                    <span>Aug 2023 — Jan 2026</span>
+                                </span>
+                                <strong class="trace-node-title">Joined Amazon (ML Data Assoc.)</strong>
+                                <span class="trace-node-sub">Amazon · Multimodal &amp; Pilot</span>
+                            </span>
+                        </button>
+
+                        <button type="button" class="trace-node" data-trace-node="mca" aria-pressed="false" aria-controls="trace-pane-mca">
+                            <span class="trace-dot" aria-hidden="true"></span>
+                            <span class="trace-node-body">
+                                <span class="trace-node-meta">
+                                    <span>2021 — 2023</span>
+                                </span>
+                                <strong class="trace-node-title">MCA · Master of Comp. Apps</strong>
+                                <span class="trace-node-sub">The American College</span>
+                            </span>
+                        </button>
+
+                        <button type="button" class="trace-node" data-trace-node="bca" aria-pressed="false" aria-controls="trace-pane-bca">
+                            <span class="trace-dot" aria-hidden="true"></span>
+                            <span class="trace-node-body">
+                                <span class="trace-node-meta">
+                                    <span>2018 — 2021</span>
+                                </span>
+                                <strong class="trace-node-title">BCA · Bachelor of Comp. Apps</strong>
+                                <span class="trace-node-sub">Thiagarajar College</span>
+                            </span>
+                        </button>
+                    </div>
                 </div>
-                <ol class="timeline" id="experience-timeline">
-                    <li class="timeline-item reveal" data-milestone="job">
-                        <div class="timeline-node">
-                            <span class="timeline-dot current"></span>
+
+                <!-- Right Column: Interactive Milestone Inspector -->
+                <article class="bento-card trace-inspector spotlight-card reveal" id="trace-inspector" aria-live="polite">
+                    <!-- Milestone Pane 1: ML Data Associate II (Default Active) -->
+                    <div class="trace-pane active" id="trace-pane-assoc2" data-trace-pane="assoc2">
+                        <div class="trace-pane-head">
+                            <div>
+                                <h3>Amazon · ML Data Associate II</h3>
+                                <p class="bento-kicker">AUG 2023 — PRESENT · PROMOTED FEB 2026 · CHENNAI</p>
+                            </div>
+                            <span class="trace-status-pill"><span class="status-dot" aria-hidden="true"></span>Current Role</span>
                         </div>
-                        <time><span class="status-dot"></span> Aug 2023 — Present · Promoted Feb 2026</time>
-                        <div class="timeline-body">
-                            <h3>ML Data Associate II · Amazon</h3>
-                            <p class="timeline-location">Chennai, Tamil Nadu, India</p>
-                            <p>
-                                Promoted from ML Data Associate (Feb 2026). Validated large-scale text, image, audio, and video ML training datasets at 98%+ accuracy while reaching up to 240% of monthly productivity targets. Evaluated AI model outputs, authored prompts and chain-of-thought responses, and used SQL to query and select structured JSON annotation outputs alongside routine database operations. Traced verification errors to tool-side annotation misplacements with engineering, proposed video-frame workflow/UI/UX fixes that brought average handling time to or below target, co-created a pilot SOP now used by 100+ associates in Chennai and global Amazon teams, and delivered recurring reports via internal dashboards and Excel.
-                            </p>
+
+                        <div class="bento-tabs trace-subtabs" role="tablist" aria-label="Amazon ML Data Associate II focus areas">
+                            <button type="button" class="bento-tab active" role="tab" id="trace-subtab-impact" aria-selected="true" data-trace-subtab="impact">Impact &amp; Quality</button>
+                            <button type="button" class="bento-tab" role="tab" id="trace-subtab-sql" aria-selected="false" data-trace-subtab="sql">SQL &amp; AI Eval</button>
+                            <button type="button" class="bento-tab" role="tab" id="trace-subtab-ux" aria-selected="false" data-trace-subtab="ux">UX &amp; SOP</button>
                         </div>
-                    </li>
-                    <li class="timeline-item reveal" data-milestone="mca">
-                        <div class="timeline-node">
-                            <span class="timeline-dot"></span>
+
+                        <dl class="trace-kpis">
+                            <div>
+                                <dt>98%+</dt>
+                                <dd>Accuracy</dd>
+                            </div>
+                            <div>
+                                <dt>240%</dt>
+                                <dd>Productivity</dd>
+                            </div>
+                            <div>
+                                <dt>100+</dt>
+                                <dd>SOP Users</dd>
+                            </div>
+                        </dl>
+
+                        <div class="trace-subpane active" data-trace-subpane="impact" role="tabpanel" aria-labelledby="trace-subtab-impact">
+                            <ul class="trace-highlights">
+                                <li>
+                                    <span class="trace-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg></span>
+                                    <span>Validated large-scale <strong>text, image, audio, and video</strong> datasets for ML training, maintaining <strong>98%+ accuracy</strong> while reaching up to <strong>240% of monthly productivity targets</strong>.</span>
+                                </li>
+                                <li>
+                                    <span class="trace-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></span>
+                                    <span>Delivered recurring <strong>data quality and performance reports</strong> through internal dashboards and <strong>MS Excel</strong>.</span>
+                                </li>
+                                <li>
+                                    <span class="trace-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg></span>
+                                    <span>Promoted from ML Data Associate to <strong>ML Data Associate II (Feb 2026)</strong> for consistent dataset rigor and workflow leadership.</span>
+                                </li>
+                            </ul>
                         </div>
-                        <time>2021 — 2023</time>
-                        <div class="timeline-body">
-                            <h3>Master of Computer Applications (MCA)</h3>
-                            <p class="timeline-location">The American College · Madurai, Tamil Nadu, India</p>
-                            <p>Specialized in Advanced Database Management Systems, Machine Learning, Cloud Architectures, and Object-Oriented Software Design.</p>
+
+                        <div class="trace-subpane" data-trace-subpane="sql" role="tabpanel" aria-labelledby="trace-subtab-sql" hidden>
+                            <ul class="trace-highlights">
+                                <li>
+                                    <span class="trace-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>
+                                    <span>Evaluated <strong>AI model outputs</strong> and authored structured <strong>prompts and chain-of-thought responses</strong> to assess and improve model quality.</span>
+                                </li>
+                                <li>
+                                    <span class="trace-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path></svg></span>
+                                    <span>Used <strong>SQL</strong> to query and select <strong>structured JSON annotation outputs</strong> for comparison and next-stage pipeline processing, running routine database operations as needed.</span>
+                                </li>
+                                <li>
+                                    <span class="trace-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span>
+                                    <span>Audited multimodal annotation schemas to catch edge-case discrepancies prior to model training ingestion.</span>
+                                </li>
+                            </ul>
                         </div>
-                    </li>
-                    <li class="timeline-item reveal" data-milestone="bca">
-                        <div class="timeline-node">
-                            <span class="timeline-dot"></span>
+
+                        <div class="trace-subpane" data-trace-subpane="ux" role="tabpanel" aria-labelledby="trace-subtab-ux" hidden>
+                            <ul class="trace-highlights">
+                                <li>
+                                    <span class="trace-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1"></path></svg></span>
+                                    <span>Traced verification errors to <strong>tool-side annotation misplacements</strong> and drove fixes through management and engineering, <strong>reducing error counts</strong>.</span>
+                                </li>
+                                <li>
+                                    <span class="trace-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span>
+                                    <span>Proposed workflow, <strong>UI, and UX fixes</strong> (buffering, shortcuts, redesigned flow) for video-frame annotation — moving <strong>average handling time</strong> from above target to <strong>at or below it</strong>.</span>
+                                </li>
+                                <li>
+                                    <span class="trace-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>
+                                    <span>Pilot member of a new annotation process and <strong>co-created its SOP</strong>, now used by <strong>100+ associates in Chennai</strong> and Amazon teams worldwide.</span>
+                                </li>
+                            </ul>
                         </div>
-                        <time>2018 — 2021</time>
-                        <div class="timeline-body">
-                            <h3>Bachelor of Computer Applications (BCA)</h3>
-                            <p class="timeline-location">Thiagarajar College · Madurai, Tamil Nadu, India</p>
-                            <p>Foundations in Core Computer Science, Relational Database Normalization, Data Structures &amp; Algorithms, and Web Development.</p>
+                    </div>
+
+                    <!-- Milestone Pane 2: Joined Amazon (ML Data Associate) -->
+                    <div class="trace-pane" id="trace-pane-assoc1" data-trace-pane="assoc1" hidden>
+                        <div class="trace-pane-head">
+                            <div>
+                                <h3>Amazon · ML Data Associate</h3>
+                                <p class="bento-kicker">AUG 2023 — JAN 2026 · FOUNDATIONAL TENURE · CHENNAI</p>
+                            </div>
+                            <span class="trace-status-pill">2.5 Yrs Pre-Promotion</span>
                         </div>
-                    </li>
-                </ol>
+
+                        <dl class="trace-kpis">
+                            <div>
+                                <dt>98%+</dt>
+                                <dd>Validation Accuracy</dd>
+                            </div>
+                            <div>
+                                <dt>4 Modes</dt>
+                                <dd>Text · Audio · Img · Video</dd>
+                            </div>
+                            <div>
+                                <dt>Pilot</dt>
+                                <dd>Global SOP Co-Author</dd>
+                            </div>
+                        </dl>
+
+                        <ul class="trace-highlights">
+                            <li>
+                                <span class="trace-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg></span>
+                                <span>Built domain mastery auditing large-scale multimodal ML datasets while consistently exceeding monthly quality and throughput benchmarks.</span>
+                            </li>
+                            <li>
+                                <span class="trace-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path></svg></span>
+                                <span>Adopted <strong>SQL</strong> querying on structured JSON outputs and diagnostic error root-causing across internal annotation tooling.</span>
+                            </li>
+                            <li>
+                                <span class="trace-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
+                                <span>Co-authored the pilot SOP scaled to <strong>100+ associates</strong> and earned promotion to <strong>ML Data Associate II in Feb 2026</strong>.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Milestone Pane 3: MCA -->
+                    <div class="trace-pane" id="trace-pane-mca" data-trace-pane="mca" hidden>
+                        <div class="trace-pane-head">
+                            <div>
+                                <h3>Master of Computer Applications (MCA)</h3>
+                                <p class="bento-kicker">2021 — 2023 · THE AMERICAN COLLEGE · MADURAI, INDIA</p>
+                            </div>
+                            <span class="trace-status-pill">Postgraduate</span>
+                        </div>
+
+                        <dl class="trace-kpis">
+                            <div>
+                                <dt>2021–23</dt>
+                                <dd>2-Year Masters</dd>
+                            </div>
+                            <div>
+                                <dt>R² <span>0.787</span></dt>
+                                <dd>MCA ML Thesis</dd>
+                            </div>
+                            <div>
+                                <dt>35</dt>
+                                <dd>Pytest Suite</dd>
+                            </div>
+                        </dl>
+
+                        <ul class="trace-highlights">
+                            <li>
+                                <span class="trace-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></span>
+                                <span>Specialized in <strong>Advanced Database Management Systems</strong>, <strong>Machine Learning</strong>, <strong>Cloud Architectures</strong>, and <strong>Object-Oriented Software Design</strong>.</span>
+                            </li>
+                            <li>
+                                <span class="trace-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg></span>
+                                <span>Built the <strong>House Price Prediction (Bengaluru)</strong> ML thesis — cleaned 13,320 listings, trained a leakage-free Random Forest model (<strong>R² 0.787</strong>), and shipped FastAPI + Streamlit apps.</span>
+                            </li>
+                            <li>
+                                <span class="trace-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"></rect><rect x="3" y="14" width="18" height="6" rx="2"></rect></svg></span>
+                                <span>Applied relational database optimization, statistical modeling, and modular backend design directly into enterprise data work.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Milestone Pane 4: BCA -->
+                    <div class="trace-pane" id="trace-pane-bca" data-trace-pane="bca" hidden>
+                        <div class="trace-pane-head">
+                            <div>
+                                <h3>Bachelor of Computer Applications (BCA)</h3>
+                                <p class="bento-kicker">2018 — 2021 · THIAGARAJAR COLLEGE · MADURAI, INDIA</p>
+                            </div>
+                            <span class="trace-status-pill">Undergraduate</span>
+                        </div>
+
+                        <dl class="trace-kpis">
+                            <div>
+                                <dt>2018–21</dt>
+                                <dd>3-Year Degree</dd>
+                            </div>
+                            <div>
+                                <dt>RDBMS</dt>
+                                <dd>Schema Normalization</dd>
+                            </div>
+                            <div>
+                                <dt>DSA</dt>
+                                <dd>Core Computer Science</dd>
+                            </div>
+                        </dl>
+
+                        <ul class="trace-highlights">
+                            <li>
+                                <span class="trace-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+                                <span>Built core computer science fundamentals across <strong>Data Structures &amp; Algorithms</strong>, operating systems, and software engineering principles.</span>
+                            </li>
+                            <li>
+                                <span class="trace-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path></svg></span>
+                                <span>Mastered <strong>Relational Database Normalization (RDBMS)</strong>, SQL query design, and transactional schema modeling.</span>
+                            </li>
+                            <li>
+                                <span class="trace-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg></span>
+                                <span>Developed foundational <strong>Web Development</strong> applications that laid the groundwork for full-stack AI engineering.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Bottom Academic Quick-Switch Bar -->
+                    <div class="trace-edu-bar" role="group" aria-label="Quick switch to academic degrees">
+                        <button type="button" class="trace-edu-link" data-jump-trace="mca">
+                            <span class="trace-edu-deg">MCA</span>
+                            <span>The American College · 2021–2023</span>
+                        </button>
+                        <button type="button" class="trace-edu-link" data-jump-trace="bca">
+                            <span class="trace-edu-deg">BCA</span>
+                            <span>Thiagarajar College · 2018–2021</span>
+                        </button>
+                    </div>
+                </article>
             </div>
             <div class="section-end" aria-hidden="true"><span></span></div>
         </section>

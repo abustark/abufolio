@@ -634,35 +634,32 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // -------------------------------------------------------------
-    // Experience Timeline Wave Animation (Bottom-to-Top Once On Scroll)
+    // Career Trace Branch Energy Pulse (Bottom-to-Top Once On Scroll)
     // -------------------------------------------------------------
-    const timelineContainer = document.querySelector('.timeline-container');
-    const timelineSpine = document.querySelector('.timeline-spine');
+    const traceLayout = document.querySelector('.trace-layout');
+    const tracePulse = document.getElementById('trace-branch-pulse');
     let lastScrollPos = window.scrollY || document.documentElement.scrollTop;
-    let timelineWaveFired = false;
+    let tracePulseFired = false;
 
-    const checkTimelineWave = () => {
-        if (!timelineContainer || !timelineSpine) return;
+    const checkTracePulse = () => {
+        if (!traceLayout || !tracePulse) return;
         if (prefersReducedMotion()) return;
 
         const currentScrollPos = window.scrollY || document.documentElement.scrollTop;
         const scrollingUp = currentScrollPos < lastScrollPos;
-        const rect = timelineContainer.getBoundingClientRect();
+        const rect = traceLayout.getBoundingClientRect();
         const vh = window.innerHeight || document.documentElement.clientHeight;
 
-        // Timeline is in or entering the viewport
         const inViewport = rect.top < vh * 0.85 && rect.bottom > vh * 0.15;
 
-        if (scrollingUp && inViewport && !timelineWaveFired) {
-            timelineWaveFired = true;
-            timelineSpine.classList.remove('wave-active');
-            void timelineSpine.offsetWidth; // Force reflow
-            timelineSpine.classList.add('wave-active');
-        } else if (rect.bottom < 0) {
-            // User scrolled below the timeline (e.g. Contact section or footer)
-            // Reset so scrolling back UP from the bottom will fire the wave once again
-            timelineWaveFired = false;
-            timelineSpine.classList.remove('wave-active');
+        if ((scrollingUp || !tracePulseFired) && inViewport && !tracePulseFired) {
+            tracePulseFired = true;
+            tracePulse.classList.remove('is-pulsing');
+            void tracePulse.offsetWidth; // Force reflow
+            tracePulse.classList.add('is-pulsing');
+        } else if (rect.bottom < 0 || rect.top > vh) {
+            tracePulseFired = false;
+            tracePulse.classList.remove('is-pulsing');
         }
 
         lastScrollPos = currentScrollPos <= 0 ? 0 : currentScrollPos;
@@ -682,7 +679,7 @@ document.addEventListener('DOMContentLoaded', () => {
             window.requestAnimationFrame(() => {
                 updateScrollState();
                 updateScrollProgress();
-                checkTimelineWave();
+                checkTracePulse();
                 scrollTicking = false;
             });
             scrollTicking = true;
@@ -1535,6 +1532,69 @@ document.addEventListener('DOMContentLoaded', () => {
             const nextBtn = skillTabs[(idx + dir + skillTabs.length) % skillTabs.length];
             nextBtn?.focus();
             switchSkillTab(nextBtn?.dataset.skillTab);
+        });
+    });
+
+    // Career Trace & Commit Graph Milestone & Sub-Tab Inspector
+    const traceNodes = Array.from(document.querySelectorAll('[data-trace-node]'));
+    const tracePanes = Array.from(document.querySelectorAll('[data-trace-pane]'));
+    const traceEduJumps = Array.from(document.querySelectorAll('[data-jump-trace]'));
+    const traceSubTabs = Array.from(document.querySelectorAll('[data-trace-subtab]'));
+    const traceSubPanes = Array.from(document.querySelectorAll('[data-trace-subpane]'));
+    const traceInspector = document.getElementById('trace-inspector');
+
+    const selectTraceMilestone = (key) => {
+        if (!key) return;
+        traceNodes.forEach((node) => {
+            const active = node.dataset.traceNode === key;
+            node.classList.toggle('active', active);
+            node.setAttribute('aria-pressed', String(active));
+        });
+        tracePanes.forEach((pane) => {
+            const active = pane.dataset.tracePane === key;
+            pane.classList.toggle('active', active);
+            pane.hidden = !active;
+        });
+        traceEduJumps.forEach((btn) => {
+            btn.classList.toggle('active', btn.dataset.jumpTrace === key);
+        });
+        tapHaptic(8);
+    };
+
+    const selectTraceSubTab = (subKey) => {
+        if (!subKey) return;
+        traceSubTabs.forEach((btn) => {
+            const active = btn.dataset.traceSubtab === subKey;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-selected', String(active));
+        });
+        traceSubPanes.forEach((pane) => {
+            const active = pane.dataset.traceSubpane === subKey;
+            pane.classList.toggle('active', active);
+            pane.hidden = !active;
+        });
+    };
+
+    traceNodes.forEach((node) => {
+        node.addEventListener('click', () => selectTraceMilestone(node.dataset.traceNode));
+    });
+
+    traceEduJumps.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            selectTraceMilestone(btn.dataset.jumpTrace);
+            traceInspector?.scrollIntoView({ behavior: smoothScrollBehavior(), block: 'nearest' });
+        });
+    });
+
+    traceSubTabs.forEach((btn, idx) => {
+        btn.addEventListener('click', () => selectTraceSubTab(btn.dataset.traceSubtab));
+        btn.addEventListener('keydown', (event) => {
+            if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+            event.preventDefault();
+            const dir = event.key === 'ArrowRight' ? 1 : -1;
+            const nextBtn = traceSubTabs[(idx + dir + traceSubTabs.length) % traceSubTabs.length];
+            nextBtn?.focus();
+            selectTraceSubTab(nextBtn?.dataset.traceSubtab);
         });
     });
 
