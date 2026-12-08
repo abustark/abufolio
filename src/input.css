@@ -1510,7 +1510,7 @@ pre {
 ------------------------------------------------------------- */
 .spotlight-card,
 .about-card,
-.skills-card,
+.bento-card,
 .contact-card,
 .project-card,
 .terminal-card,
@@ -1525,7 +1525,7 @@ pre {
 
 .light-mode .spotlight-card,
 .light-mode .about-card,
-.light-mode .skills-card,
+.light-mode .bento-card,
 .light-mode .contact-card,
 .light-mode .project-card,
 .light-mode .terminal-card,
@@ -1535,7 +1535,7 @@ pre {
 }
 
 .light-mode .tag-row span,
-.light-mode .tool-group span {
+.light-mode .bento-chip {
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.5) 100%),
                 color-mix(in srgb, var(--surface) 80%, transparent);
     border: 1px solid rgba(0, 0, 0, 0.08);
@@ -1547,7 +1547,7 @@ pre {
 
 .spotlight-card:hover,
 .project-card:hover,
-.skills-card:hover,
+.bento-card:hover,
 .terminal-card:hover {
     border-color: var(--line-strong);
     box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 1px var(--accent-glow), 0 16px 40px -12px var(--accent-glow), var(--shadow);
@@ -2322,173 +2322,437 @@ a.about-email:hover {
 }
 
 /* -------------------------------------------------------------
-   Skills & Capabilities - Creative 2x2 Matrix
+   Skills & Telemetry - Asymmetric Bento Matrix
 ------------------------------------------------------------- */
-.skills-grid {
+.skills-bento {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.25rem;
     align-items: stretch;
 }
 
-.skills-card {
+.bento-card {
+    position: relative;
     display: flex;
     flex-direction: column;
-    padding: 2rem 2.15rem 2.15rem;
-    border: 1px solid var(--line);
+    padding: 1.5rem 1.6rem;
     border-radius: var(--radius-xl);
-    background: color-mix(in srgb, var(--surface) 82%, transparent);
-    box-shadow: var(--shadow-sm);
+    background: color-mix(in srgb, var(--surface) 84%, transparent);
     backdrop-filter: blur(20px);
-    transition: transform 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
-    position: relative;
+    -webkit-backdrop-filter: blur(20px);
     overflow: hidden;
+    min-width: 0;
 }
 
-.skills-card::before {
+.bento-card::before {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: radial-gradient(ellipse at 30% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 60%);
+    background: radial-gradient(ellipse at 25% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 62%);
     opacity: 0;
-    transition: opacity 300ms ease;
+    transition: opacity 280ms ease;
     pointer-events: none;
 }
 
-.skills-card:hover {
-    border-color: var(--line-strong);
-    box-shadow: 0 12px 40px color-mix(in srgb, var(--accent) 12%, transparent);
-    transform: translateY(-4px);
-}
-
-.skills-card:hover::before {
+.bento-card:hover::before {
     opacity: 1;
 }
 
-.skills-card-header {
-    display: flex;
-    align-items: center;
+.bento-card h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--text);
+    line-height: 1.25;
+}
+
+.bento-kicker {
+    margin: 0.25rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+/* Bento Cell Placements (Desktop 12-Col Asymmetric Grid) */
+.bento-matrix {
+    grid-column: 1 / span 7;
+    grid-row: 1 / span 2;
+    justify-content: space-between;
+}
+
+.bento-telemetry {
+    grid-column: 8 / span 5;
+    grid-row: 1;
+    justify-content: space-between;
+    background:
+        radial-gradient(ellipse at 85% 20%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 65%),
+        color-mix(in srgb, var(--surface) 84%, transparent);
+}
+
+.bento-eval {
+    grid-column: 8 / span 5;
+    grid-row: 2;
+    justify-content: space-between;
     gap: 1rem;
-    margin-bottom: 1rem;
 }
 
-.skills-icon-wrap {
-    display: flex;
+.bento-cloud {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    flex-direction: row;
     align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
-    min-height: 42px;
-    max-width: 42px;
-    max-height: 42px;
-    border-radius: var(--radius-md);
-    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 18%, transparent), color-mix(in srgb, var(--accent-cool) 10%, transparent));
-    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
-    color: var(--accent);
-    flex-shrink: 0;
-    overflow: hidden;
-    box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 10%, transparent);
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.05rem 1.6rem;
 }
 
-.skills-icon-wrap svg {
-    width: 20px !important;
-    height: 20px !important;
-    min-width: 20px !important;
-    min-height: 20px !important;
-    max-width: 20px !important;
-    max-height: 20px !important;
-    stroke: var(--accent);
+/* Core Stack Matrix Header & Domain Filter Tabs */
+.bento-matrix-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.15rem;
+}
+
+.bento-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface-strong) 75%, transparent);
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.bento-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.bento-tab {
     flex-shrink: 0;
+    padding: 0.32rem 0.68rem;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+    white-space: nowrap;
+}
+
+.bento-tab:hover {
+    color: var(--text);
+}
+
+.bento-tab.active {
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 34%, transparent);
+}
+
+.bento-matrix-pane {
+    display: none;
+}
+
+.bento-matrix-pane.active {
     display: block;
 }
 
-.skills-card h3 {
-    margin: 0;
-    font-size: 1.28rem;
-    line-height: 1.2;
+.bento-matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
 }
 
-.skills-card .mono-label {
-    margin: 0 0 0.2rem;
-    font-size: 0.74rem;
+.bento-tile {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    width: 100%;
+    padding: 0.85rem 0.9rem;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface-strong) 72%, rgba(255, 255, 255, 0.02));
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    cursor: pointer;
+    min-width: 0;
 }
 
-.skills-metric-pill {
+.bento-tile-icon {
     display: inline-flex;
     align-items: center;
-    gap: 0.55rem;
-    padding: 0.35rem 0.8rem;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--accent) 8%, transparent);
-    border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    border: 1px solid color-mix(in srgb, var(--line-strong) 75%, transparent);
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    color: color-mix(in srgb, var(--text) 85%, var(--muted));
+    flex-shrink: 0;
+    transition: color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.bento-tile-icon svg {
+    width: 17px;
+    height: 17px;
+    display: block;
+}
+
+.bento-tile.is-featured .bento-tile-icon {
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.bento-tile-label {
+    font-size: 0.84rem;
+    font-weight: 600;
     color: var(--text);
-    font-size: 0.78rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    align-self: flex-start;
-    max-width: 100%;
-}
-
-.skills-metric-pill > span:last-child {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     min-width: 0;
-    overflow-wrap: anywhere;
 }
 
-.skills-metric-pill .status-dot {
-    width: 0.5rem;
-    height: 0.5rem;
+.bento-tile:hover,
+.bento-tile.is-pinned {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+    background: color-mix(in srgb, var(--accent) 7%, var(--surface-strong));
+    box-shadow: 0 6px 20px -6px var(--accent-glow);
 }
 
-.skills-card p {
+.bento-tile:hover .bento-tile-icon,
+.bento-tile.is-pinned .bento-tile-icon {
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.bento-matrix-hint {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 1rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
     color: var(--muted);
-    font-size: 0.94rem;
-    line-height: 1.65;
-    margin-bottom: 1.35rem;
 }
 
-.skills-card .tool-group {
-    margin-top: auto;
-    padding-top: 1.15rem;
+.bento-matrix-hint .status-dot {
+    width: 0.42rem;
+    height: 0.42rem;
+}
+
+/* Telemetry Card (Bars + Curve + 3 Stats) */
+.bento-telemetry-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.bento-telemetry-head .bento-kicker {
+    margin: 0;
+}
+
+.bento-live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.bento-live-pill .status-dot {
+    width: 0.4rem;
+    height: 0.4rem;
+}
+
+.telemetry-visual {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    align-items: end;
+    padding: 0.45rem 0 0.85rem;
+}
+
+.telemetry-bars,
+.telemetry-curve {
+    width: 100%;
+    height: 68px;
+    display: block;
+}
+
+.telemetry-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding-top: 0.85rem;
     border-top: 1px solid var(--line);
 }
 
-.tool-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.55rem;
+.telemetry-stats > div {
+    min-width: 0;
 }
 
-/* Apple Liquid Glass Beveled Competency Badges */
-.tool-group span {
+.telemetry-stats dt {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text);
+    letter-spacing: -0.02em;
+}
+
+.telemetry-stats dt span {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.telemetry-stats dd {
+    margin: 0.25rem 0 0;
+    font-size: 0.76rem;
+    color: var(--muted);
+}
+
+/* LLM & Model Evaluation Badge Card */
+.bento-eval-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+}
+
+.bento-chip {
     display: inline-flex;
     align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
     border-radius: 999px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%),
-                color-mix(in srgb, var(--surface) 65%, transparent);
-    border: 1px solid color-mix(in srgb, var(--line-strong) 75%, rgba(255, 255, 255, 0.12));
-    box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.2),
-                inset 0 -1px 1px 0 rgba(0, 0, 0, 0.35),
-                0 2px 5px -1px rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(12px) saturate(160%);
-    -webkit-backdrop-filter: blur(12px) saturate(160%);
-    color: color-mix(in srgb, var(--text) 88%, var(--muted));
-    font-family: var(--font-sans);
-    font-size: 0.82rem;
+    border: 1px solid color-mix(in srgb, var(--line-strong) 75%, rgba(255, 255, 255, 0.1));
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.01) 100%),
+                color-mix(in srgb, var(--surface-strong) 75%, transparent);
+    color: var(--text);
+    font-size: 0.78rem;
     font-weight: 600;
-    letter-spacing: 0.01em;
-    padding: 0.4rem 0.85rem;
     white-space: nowrap;
-    transition: border-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    cursor: pointer;
+    transition: border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
 }
 
-.tool-group span:hover {
-    border-color: color-mix(in srgb, var(--accent) 45%, rgba(255, 255, 255, 0.25));
-    color: #ffffff;
-    box-shadow: inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.35),
-                inset 0 -1px 1px 0 rgba(0, 0, 0, 0.35),
-                0 4px 12px -2px var(--accent-glow);
+.bento-chip .status-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    flex-shrink: 0;
+}
+
+.bento-chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: 0 4px 12px -2px var(--accent-glow);
+}
+
+/* Cloud & Shipping Bottom Strip */
+.bento-cloud h3 {
+    flex-shrink: 0;
+}
+
+.bento-cloud-items {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.35rem;
+}
+
+.bento-cloud-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    color: color-mix(in srgb, var(--text) 88%, var(--muted));
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.bento-cloud-item svg {
+    width: 16px;
+    height: 16px;
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.bento-cloud-item:hover {
+    color: var(--text);
+    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+/* Light-Mode Polish for Bento Matrix */
+.light-mode .bento-card {
+    background: color-mix(in srgb, var(--surface) 92%, #ffffff);
+}
+
+.light-mode .bento-telemetry {
+    background:
+        radial-gradient(ellipse at 85% 20%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 65%),
+        color-mix(in srgb, var(--surface) 92%, #ffffff);
+}
+
+.light-mode .bento-tabs {
+    background: rgba(15, 23, 42, 0.04);
+    border-color: rgba(15, 23, 42, 0.1);
+}
+
+.light-mode .bento-tile {
+    background: rgba(255, 255, 255, 0.82);
+    border-color: rgba(15, 23, 42, 0.09);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.light-mode .bento-tile-icon {
+    background: rgba(248, 250, 252, 0.95);
+    border-color: rgba(15, 23, 42, 0.1);
+}
+
+.light-mode .bento-tile:hover,
+.light-mode .bento-tile.is-pinned {
+    background: color-mix(in srgb, var(--accent) 8%, #ffffff);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 /* -------------------------------------------------------------
@@ -2634,7 +2898,7 @@ a.about-email:hover {
 ------------------------------------------------------------- */
 .spotlight-card,
 .about-card,
-.skills-card,
+.bento-card,
 .project-card,
 .profile-visual,
 .terminal-card {
@@ -3478,9 +3742,31 @@ details.estimator[open] .estimator-summary::after {
 
     .hero-grid,
     .contact-card,
-    .about-grid,
-    .skills-grid {
+    .about-grid {
         grid-template-columns: 1fr;
+    }
+
+    .skills-bento {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .bento-matrix,
+    .bento-cloud {
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+
+    .bento-telemetry,
+    .bento-eval {
+        grid-column: span 1;
+        grid-row: auto;
+    }
+
+    .bento-cloud {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.85rem;
     }
 
     .section.hero {
@@ -4072,20 +4358,69 @@ details.estimator[open] .estimator-summary::after {
         transform: rotate(180deg);
     }
 
-    .skills-card {
-        padding: 1.5rem 1.25rem;
+    .bento-card {
+        padding: 1.25rem 1.15rem;
     }
 
-    .skills-metric-pill {
-        max-width: 100%;
-        white-space: normal;
-        line-height: 1.3;
-        font-size: 0.74rem;
+    .skills-bento {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+    }
+
+    .bento-matrix,
+    .bento-telemetry,
+    .bento-eval,
+    .bento-cloud {
+        grid-column: 1 / -1;
+    }
+
+    .bento-matrix-head {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .bento-tabs {
+        width: 100%;
+    }
+
+    .bento-matrix-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.55rem;
+    }
+
+    .bento-tile {
+        padding: 0.7rem 0.75rem;
+        gap: 0.55rem;
+    }
+
+    .bento-tile-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .bento-tile-label {
+        font-size: 0.78rem;
+    }
+
+    .bento-eval-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bento-cloud-items {
+        gap: 0.55rem;
+    }
+
+    .bento-cloud-item {
+        padding: 0.3rem 0.55rem;
+        font-size: 0.78rem;
+    }
+
+    .telemetry-stats dt {
+        font-size: 1.2rem;
     }
 
     .timeline-item,
-    .dialog-grid,
-    .skills-grid {
+    .dialog-grid {
         grid-template-columns: 1fr;
         gap: 0.75rem;
     }
@@ -4355,9 +4690,21 @@ details.estimator[open] .estimator-summary::after {
     }
 
     .about-card,
-    .skills-card,
+    .bento-card,
     .contact-card {
-        padding: 1.25rem 1rem;
+        padding: 1.1rem 0.95rem;
+    }
+
+    .telemetry-stats {
+        gap: 0.45rem;
+    }
+
+    .telemetry-stats dt {
+        font-size: 1.05rem;
+    }
+
+    .telemetry-stats dt span {
+        font-size: 0.75rem;
     }
 
     .project-actions > * {
@@ -5370,13 +5717,11 @@ body::after {
     box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.15), 0 0 0 1px var(--accent), 0 12px 32px -8px var(--accent-glow) !important;
 }
 
-.skills-card .tool-group span,
 .project-card .tag-row span {
     cursor: pointer;
     transition: border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
 
-.skills-card .tool-group span:hover,
 .project-card .tag-row span:hover {
     border-color: var(--accent);
     color: var(--accent);

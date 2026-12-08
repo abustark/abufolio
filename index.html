@@ -788,133 +788,318 @@
             <div class="section-end" aria-hidden="true"><span></span></div>
         </section>
 
-        <!-- Section 03: Technical Capabilities -->
+        <!-- Section 03: Technical Stack & Telemetry (Bento Matrix) -->
         <section class="section skills-section" id="skills" aria-labelledby="skills-title">
             <div class="section-sticky">
                 <p class="section-index">03 / skills</p>
             </div>
-            <h2 id="skills-title">Technical Capabilities</h2>
+            <h2 id="skills-title">Technical Stack &amp; Telemetry</h2>
             <div class="section-head">
                 <p class="section-lead">
-                    Core technical skills across data analysis, programming, predictive machine learning, LLM evaluation, databases, AI backends, and cloud tooling.
+                    Core engineering stack, verified enterprise accuracy benchmarks, AI model evaluation workflows, and cloud deployment tooling.
                 </p>
             </div>
 
-            <div class="skills-grid">
-                <!-- Card 1: Data Analysis, Querying & Reporting -->
-                <article class="skills-card spotlight-card reveal" data-skill-type="analytics">
-                    <div class="skills-card-header">
-                        <div class="skills-icon-wrap">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            <div class="skills-bento">
+                <!-- Cell 1 (7 cols, 2 rows): Core Stack Matrix with Category Tabs -->
+                <article class="bento-card bento-matrix spotlight-card reveal" aria-label="Core Stack Matrix">
+                    <div class="bento-matrix-head">
+                        <div>
+                            <h3>Core Stack Matrix</h3>
+                            <p class="bento-kicker">PRODUCTION LANGUAGES, ML &amp; DATA INFRASTRUCTURE</p>
+                        </div>
+                        <div class="bento-tabs" role="tablist" aria-label="Skill category filter">
+                            <button class="bento-tab active" type="button" role="tab" id="skill-tab-core" aria-selected="true" data-skill-tab="core">Core</button>
+                            <button class="bento-tab" type="button" role="tab" id="skill-tab-analytics" aria-selected="false" data-skill-tab="analytics">Data &amp; BI</button>
+                            <button class="bento-tab" type="button" role="tab" id="skill-tab-ml" aria-selected="false" data-skill-tab="ml">ML &amp; AI</button>
+                            <button class="bento-tab" type="button" role="tab" id="skill-tab-backend" aria-selected="false" data-skill-tab="backend">DB &amp; APIs</button>
+                        </div>
+                    </div>
+
+                    <!-- Tab Pane: Core (9 Signature Matrix Tiles) -->
+                    <div class="bento-matrix-pane active" data-skill-pane="core" role="tabpanel" aria-labelledby="skill-tab-core">
+                        <div class="bento-matrix-grid">
+                            <button type="button" class="bento-tile" data-skill="SQL">
+                                <span class="bento-tile-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M20 12c0 1.66-3.58 3-8 3s-8-1.34-8-3"></path><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path></svg>
+                                </span>
+                                <span class="bento-tile-label">SQL</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="Python">
+                                <span class="bento-tile-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+                                </span>
+                                <span class="bento-tile-label">Python</span>
+                            </button>
+                            <button type="button" class="bento-tile is-featured" data-skill="JavaScript">
+                                <span class="bento-tile-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                                </span>
+                                <span class="bento-tile-label">JavaScript</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="Scikit-learn">
+                                <span class="bento-tile-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="6" r="2.5"></circle><circle cx="6" cy="18" r="2.5"></circle><circle cx="18" cy="18" r="2.5"></circle><line x1="8" y1="7.5" x2="16" y2="16.5"></line><line x1="16" y1="7.5" x2="8" y2="16.5"></line></svg>
+                                </span>
+                                <span class="bento-tile-label">Scikit-learn</span>
+                            </button>
+                            <button type="button" class="bento-tile is-featured" data-skill="FastAPI">
+                                <span class="bento-tile-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                                </span>
+                                <span class="bento-tile-label">FastAPI</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="PostgreSQL">
+                                <span class="bento-tile-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"></rect><rect x="3" y="14" width="18" height="6" rx="2"></rect><line x1="7" y1="7" x2="7.01" y2="7"></line><line x1="7" y1="17" x2="7.01" y2="17"></line></svg>
+                                </span>
+                                <span class="bento-tile-label">PostgreSQL</span>
+                            </button>
+                            <button type="button" class="bento-tile is-featured" data-skill="MongoDB Atlas">
+                                <span class="bento-tile-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C9 6.5 7 10.5 7 14a5 5 0 0 0 10 0c0-3.5-2-7.5-5-12z"></path><line x1="12" y1="14" x2="12" y2="22"></line></svg>
+                                </span>
+                                <span class="bento-tile-label">MongoDB</span>
+                            </button>
+                            <button type="button" class="bento-tile is-featured" data-skill="Docker">
+                                <span class="bento-tile-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                                </span>
+                                <span class="bento-tile-label">Docker</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="Power BI">
+                                <span class="bento-tile-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                                </span>
+                                <span class="bento-tile-label">Power BI</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tab Pane: Data Analysis & Querying -->
+                    <div class="bento-matrix-pane" data-skill-pane="analytics" role="tabpanel" aria-labelledby="skill-tab-analytics" hidden>
+                        <div class="bento-matrix-grid">
+                            <button type="button" class="bento-tile" data-skill="SQL">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path></svg></span>
+                                <span class="bento-tile-label">SQL</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="Python">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg></span>
+                                <span class="bento-tile-label">Python</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="JavaScript">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+                                <span class="bento-tile-label">JavaScript</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="Data Analysis">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg></span>
+                                <span class="bento-tile-label">Data Analysis</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="Data Quality Validation">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg></span>
+                                <span class="bento-tile-label">Data Validation</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="Data Cleaning">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg></span>
+                                <span class="bento-tile-label">Data Cleaning</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="Feature Engineering">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1"></path></svg></span>
+                                <span class="bento-tile-label">Feature Eng.</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="Power BI">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></span>
+                                <span class="bento-tile-label">Power BI</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="MS Excel">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg></span>
+                                <span class="bento-tile-label">MS Excel</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tab Pane: Machine Learning & AI -->
+                    <div class="bento-matrix-pane" data-skill-pane="ml" role="tabpanel" aria-labelledby="skill-tab-ml" hidden>
+                        <div class="bento-matrix-grid">
+                            <button type="button" class="bento-tile" data-skill="Scikit-learn">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="6" r="2.5"></circle><circle cx="6" cy="18" r="2.5"></circle><circle cx="18" cy="18" r="2.5"></circle><line x1="8" y1="7.5" x2="16" y2="16.5"></line><line x1="16" y1="7.5" x2="8" y2="16.5"></line></svg></span>
+                                <span class="bento-tile-label">Scikit-learn</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="Pandas">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><line x1="4" y1="10" x2="20" y2="10"></line><line x1="10" y1="4" x2="10" y2="20"></line></svg></span>
+                                <span class="bento-tile-label">Pandas</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="NumPy">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg></span>
+                                <span class="bento-tile-label">NumPy</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="Predictive Modeling">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg></span>
+                                <span class="bento-tile-label">Predictive ML</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="Regression Analysis">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="20" x2="21" y2="20"></line><line x1="4" y1="17" x2="20" y2="5"></line><circle cx="7" cy="14" r="1.5"></circle><circle cx="13" cy="10" r="1.5"></circle><circle cx="17" cy="8" r="1.5"></circle></svg></span>
+                                <span class="bento-tile-label">Regression</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="Model &amp; Data Evaluation">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span>
+                                <span class="bento-tile-label">Model Eval</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="Prompt &amp; LLM Evaluation">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>
+                                <span class="bento-tile-label">LLM / CoT Eval</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="Streamlit">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h20L19 7l-4 5-3-7-3 7-4-5-3 11z"></path></svg></span>
+                                <span class="bento-tile-label">Streamlit</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="Jupyter Notebook">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></span>
+                                <span class="bento-tile-label">Jupyter</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tab Pane: Databases & AI Application Backends -->
+                    <div class="bento-matrix-pane" data-skill-pane="backend" role="tabpanel" aria-labelledby="skill-tab-backend" hidden>
+                        <div class="bento-matrix-grid">
+                            <button type="button" class="bento-tile" data-skill="PostgreSQL">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"></rect><rect x="3" y="14" width="18" height="6" rx="2"></rect></svg></span>
+                                <span class="bento-tile-label">PostgreSQL</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="MySQL">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path></svg></span>
+                                <span class="bento-tile-label">MySQL</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="MongoDB Atlas">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C9 6.5 7 10.5 7 14a5 5 0 0 0 10 0c0-3.5-2-7.5-5-12z"></path></svg></span>
+                                <span class="bento-tile-label">MongoDB Atlas</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="Firebase Firestore">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l4 8 4-3-2 12-6 3-6-3-2-12 4 3 4-8z"></path></svg></span>
+                                <span class="bento-tile-label">Firestore</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="Multi-Provider AI">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><circle cx="4" cy="6" r="2"></circle><circle cx="20" cy="6" r="2"></circle><circle cx="4" cy="18" r="2"></circle><circle cx="20" cy="18" r="2"></circle><line x1="6" y1="7" x2="10" y2="10"></line><line x1="18" y1="7" x2="14" y2="10"></line><line x1="6" y1="17" x2="10" y2="14"></line><line x1="18" y1="17" x2="14" y2="14"></line></svg></span>
+                                <span class="bento-tile-label">Multi-AI Routing</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="Node.js">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon></svg></span>
+                                <span class="bento-tile-label">Node &amp; Express</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="FastAPI">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span>
+                                <span class="bento-tile-label">FastAPI</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="REST APIs">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span>
+                                <span class="bento-tile-label">REST APIs &amp; JSON</span>
+                            </button>
+                            <button type="button" class="bento-tile" data-skill="Authentication">
+                                <span class="bento-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span>
+                                <span class="bento-tile-label">Auth / OAuth</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <p class="bento-matrix-hint">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span>Hover any tile to highlight matching projects above</span>
+                    </p>
+                </article>
+
+                <!-- Cell 2 (Top-Right, 5 cols): Signal Telemetry Chart -->
+                <article class="bento-card bento-telemetry spotlight-card reveal" aria-label="Verified Performance Telemetry">
+                    <div class="bento-telemetry-head">
+                        <span class="bento-kicker">VERIFIED TELEMETRY</span>
+                        <span class="bento-live-pill"><span class="status-dot" aria-hidden="true"></span>Amazon &amp; ML</span>
+                    </div>
+
+                    <div class="telemetry-visual" aria-hidden="true">
+                        <svg class="telemetry-bars" viewBox="0 0 140 68" fill="none">
+                            <defs>
+                                <linearGradient id="tel-bar-grad" x1="0" y1="1" x2="0" y2="0">
+                                    <stop offset="0%" stop-color="var(--accent-cool)" stop-opacity="0.35"/>
+                                    <stop offset="100%" stop-color="var(--accent)" stop-opacity="1"/>
+                                </linearGradient>
+                            </defs>
+                            <line x1="0" y1="20" x2="140" y2="20" stroke="var(--line)" stroke-dasharray="2 3"/>
+                            <line x1="0" y1="44" x2="140" y2="44" stroke="var(--line)" stroke-dasharray="2 3"/>
+                            <rect x="6"  y="46" width="10" height="18" rx="3" fill="var(--accent)" opacity="0.22"/>
+                            <rect x="24" y="34" width="10" height="30" rx="3" fill="var(--accent)" opacity="0.45"/>
+                            <rect x="42" y="42" width="10" height="22" rx="3" fill="var(--accent)" opacity="0.28"/>
+                            <rect x="78" y="22" width="12" height="42" rx="3.5" fill="url(#tel-bar-grad)" opacity="0.72"/>
+                            <rect x="98" y="8"  width="12" height="56" rx="3.5" fill="url(#tel-bar-grad)"/>
+                            <rect x="118" y="16" width="12" height="48" rx="3.5" fill="var(--accent-cool)" opacity="0.88"/>
+                        </svg>
+                        <svg class="telemetry-curve" viewBox="0 0 140 68" fill="none">
+                            <defs>
+                                <linearGradient id="tel-area-grad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="var(--accent-cool)" stop-opacity="0.28"/>
+                                    <stop offset="100%" stop-color="var(--accent-cool)" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                            <line x1="0" y1="20" x2="140" y2="20" stroke="var(--line)" stroke-dasharray="2 3"/>
+                            <line x1="0" y1="44" x2="140" y2="44" stroke="var(--line)" stroke-dasharray="2 3"/>
+                            <path d="M4 52 C 24 38, 34 26, 54 34 C 74 42, 86 46, 108 26 C 122 14, 130 12, 136 11 L 136 66 L 4 66 Z" fill="url(#tel-area-grad)"/>
+                            <path class="telemetry-path" d="M4 52 C 24 38, 34 26, 54 34 C 74 42, 86 46, 108 26 C 122 14, 130 12, 136 11" stroke="var(--accent-cool)" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="136" cy="11" r="3.5" fill="var(--accent)"/>
+                        </svg>
+                    </div>
+
+                    <dl class="telemetry-stats">
+                        <div>
+                            <dt>98%+</dt>
+                            <dd>Accuracy</dd>
                         </div>
                         <div>
-                            <p class="mono-label">01 / Analysis &amp; Querying</p>
-                            <h3>Data Analysis, SQL &amp; Reporting</h3>
+                            <dt>240%</dt>
+                            <dd>Target</dd>
                         </div>
-                    </div>
-                    <div class="skills-metric-pill">
-                        <span class="status-dot"></span>
-                        <span>Validation, Cleaning &amp; Business Intelligence</span>
-                    </div>
-                    <p>Querying structured JSON and relational data with SQL, validating and cleaning large-scale datasets, engineering ML features, scripting in Python and JavaScript, and delivering recurring reports in Power BI and MS Excel.</p>
-                    <div class="tool-group">
-                        <span>SQL</span>
-                        <span>Python</span>
-                        <span>JavaScript</span>
-                        <span>Data Analysis</span>
-                        <span>Data Quality Validation</span>
-                        <span>Data Cleaning</span>
-                        <span>Feature Engineering</span>
-                        <span>Power BI</span>
-                        <span>MS Excel</span>
+                        <div>
+                            <dt>R² <span>0.787</span></dt>
+                            <dd>Random Forest</dd>
+                        </div>
+                    </dl>
+                </article>
+
+                <!-- Cell 3 (Bottom-Right, 5 cols): LLM & Model Evaluation -->
+                <article class="bento-card bento-eval spotlight-card reveal" aria-label="LLM and Model Evaluation">
+                    <h3>LLM &amp; Model Evaluation</h3>
+                    <div class="bento-eval-grid">
+                        <span class="bento-chip" data-skill="Prompt"><span class="status-dot" aria-hidden="true"></span>Prompt Engineering</span>
+                        <span class="bento-chip" data-skill="CoT"><span class="status-dot" aria-hidden="true"></span>CoT Review</span>
+                        <span class="bento-chip" data-skill="SQL"><span class="status-dot" aria-hidden="true"></span>SQL on JSON</span>
+                        <span class="bento-chip" data-skill="Data Quality"><span class="status-dot" aria-hidden="true"></span>Data Quality Audits</span>
+                        <span class="bento-chip" data-skill="SOP"><span class="status-dot" aria-hidden="true"></span>SOP (100+ Users)</span>
+                        <span class="bento-chip" data-skill="AHT"><span class="status-dot" aria-hidden="true"></span>AHT Optimization</span>
                     </div>
                 </article>
 
-                <!-- Card 2: Machine Learning & AI Evaluation -->
-                <article class="skills-card spotlight-card reveal" data-skill-type="ml">
-                    <div class="skills-card-header">
-                        <div class="skills-icon-wrap">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-                        </div>
-                        <div>
-                            <p class="mono-label">02 / ML &amp; AI</p>
-                            <h3>Machine Learning &amp; AI Evaluation</h3>
-                        </div>
-                    </div>
-                    <div class="skills-metric-pill">
-                        <span class="status-dot"></span>
-                        <span>Predictive Modeling &amp; LLM Output Quality</span>
-                    </div>
-                    <p>Training leak-free regression and Random Forest pipelines in Scikit-learn, Pandas, and NumPy, alongside evaluating AI model outputs, authoring prompts and chain-of-thought responses, and serving apps via Streamlit and Jupyter Notebook.</p>
-                    <div class="tool-group">
-                        <span>Scikit-learn</span>
-                        <span>Pandas</span>
-                        <span>NumPy</span>
-                        <span>Predictive Modeling</span>
-                        <span>Regression Analysis</span>
-                        <span>Model &amp; Data Evaluation</span>
-                        <span>Prompt &amp; LLM Evaluation</span>
-                        <span>Streamlit</span>
-                        <span>Jupyter Notebook</span>
-                    </div>
-                </article>
-
-                <!-- Card 3: Databases, Backend & AI Applications -->
-                <article class="skills-card spotlight-card reveal" data-skill-type="ai">
-                    <div class="skills-card-header">
-                        <div class="skills-icon-wrap">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>
-                        </div>
-                        <div>
-                            <p class="mono-label">03 / Databases &amp; APIs</p>
-                            <h3>Databases &amp; AI Backend Systems</h3>
-                        </div>
-                    </div>
-                    <div class="skills-metric-pill">
-                        <span class="status-dot"></span>
-                        <span>Relational / NoSQL &amp; Multi-Provider AI</span>
-                    </div>
-                    <p>Managing MySQL, PostgreSQL, MongoDB Atlas, and Firebase Firestore stores while building authenticated REST APIs, JSON pipelines, and multi-provider AI integrations across Node.js, Express.js, and FastAPI.</p>
-                    <div class="tool-group">
-                        <span>MySQL</span>
-                        <span>PostgreSQL</span>
-                        <span>MongoDB Atlas</span>
-                        <span>Firebase Firestore</span>
-                        <span>Multi-Provider AI</span>
-                        <span>Node.js</span>
-                        <span>Express.js</span>
-                        <span>FastAPI</span>
-                        <span>REST APIs</span>
-                        <span>JSON</span>
-                        <span>Authentication</span>
-                    </div>
-                </article>
-
-                <!-- Card 4: Cloud, DevOps & Enterprise Operations -->
-                <article class="skills-card spotlight-card reveal" data-skill-type="quality">
-                    <div class="skills-card-header">
-                        <div class="skills-icon-wrap">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
-                        </div>
-                        <div>
-                            <p class="mono-label">04 / Cloud &amp; Operations</p>
-                            <h3>Enterprise Rigor, Cloud &amp; Tools</h3>
-                        </div>
-                    </div>
-                    <div class="skills-metric-pill">
-                        <span class="status-dot"></span>
-                        <span>Amazon Enterprise Ops · 98%+ Accuracy</span>
-                    </div>
-                    <p>Validating multimodal ML datasets at Amazon, debugging tool-side errors with engineering, co-creating a global SOP for 100+ associates, and shipping cloud apps with Vercel, Firebase, Docker, Git, GitHub, and CI/CD.</p>
-                    <div class="tool-group">
-                        <span>Vercel</span>
-                        <span>Firebase</span>
-                        <span>Docker</span>
-                        <span>Git</span>
-                        <span>GitHub</span>
-                        <span>CI/CD</span>
-                        <span>98%+ Data Accuracy</span>
-                        <span>SOP Design (100+ Users)</span>
+                <!-- Cell 4 (Full-Width Bottom Dock, 12 cols): Cloud & Shipping -->
+                <article class="bento-card bento-cloud spotlight-card reveal" aria-label="Cloud and Deployment Tooling">
+                    <h3>Cloud &amp; Shipping</h3>
+                    <div class="bento-cloud-items">
+                        <span class="bento-cloud-item" data-skill="Vercel">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 4 21 20 3 20"></polygon></svg>
+                            <span>Vercel</span>
+                        </span>
+                        <span class="bento-cloud-item" data-skill="Firebase">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l4 8 4-3-2 12-6 3-6-3-2-12 4 3 4-8z"></path></svg>
+                            <span>Firebase</span>
+                        </span>
+                        <span class="bento-cloud-item" data-skill="GitHub">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                            <span>Git &amp; GitHub CI/CD</span>
+                        </span>
+                        <span class="bento-cloud-item" data-skill="Streamlit">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20L19 7l-4 5-3-7-3 7-4-5-3 11z"></path></svg>
+                            <span>Streamlit</span>
+                        </span>
+                        <span class="bento-cloud-item" data-skill="Docker">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                            <span>Docker</span>
+                        </span>
                     </div>
                 </article>
             </div>

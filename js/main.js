@@ -1451,21 +1451,91 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const highlightMatchingProjects = (rawSkill) => {
         const key = normalizeSkillKey(rawSkill);
-        if (!key) return;
+        if (!key) return 0;
+        let matchCount = 0;
         projectCards.forEach((card) => {
             const tags = Array.from(card.querySelectorAll('.tag-row span')).map((s) => normalizeSkillKey(s.textContent));
             const matches = tags.some((t) => t.includes(key) || key.includes(t));
+            if (matches) matchCount += 1;
             card.classList.toggle('skill-match-glow', matches);
         });
+        return matchCount;
     };
 
-    const clearProjectHighlights = () => {
+    let pinnedSkillTile = null;
+    const matrixHintText = document.querySelector('.bento-matrix-hint span:last-child');
+    const DEFAULT_MATRIX_HINT = matrixHintText ? matrixHintText.textContent : '';
+
+    const clearProjectHighlights = (force = false) => {
+        if (!force && pinnedSkillTile) {
+            highlightMatchingProjects(pinnedSkillTile.dataset.skill || pinnedSkillTile.textContent);
+            return;
+        }
+        if (pinnedSkillTile) {
+            pinnedSkillTile.classList.remove('is-pinned');
+            pinnedSkillTile = null;
+        }
+        if (matrixHintText) matrixHintText.textContent = DEFAULT_MATRIX_HINT;
         projectCards.forEach((card) => card.classList.remove('skill-match-glow'));
     };
 
-    document.querySelectorAll('.skills-card .tool-group span, .project-card .tag-row span').forEach((pill) => {
-        pill.addEventListener('pointerenter', () => highlightMatchingProjects(pill.textContent));
-        pill.addEventListener('pointerleave', clearProjectHighlights);
+    const skillPills = Array.from(document.querySelectorAll('.bento-tile[data-skill], .bento-chip[data-skill], .bento-cloud-item[data-skill], .project-card .tag-row span'));
+    skillPills.forEach((pill) => {
+        const skillLabel = pill.dataset.skill || pill.textContent;
+        pill.addEventListener('pointerenter', () => {
+            highlightMatchingProjects(skillLabel);
+        });
+        pill.addEventListener('pointerleave', () => {
+            clearProjectHighlights(false);
+        });
+
+        if (pill.classList.contains('bento-tile')) {
+            pill.addEventListener('click', () => {
+                if (pinnedSkillTile === pill) {
+                    clearProjectHighlights(true);
+                    return;
+                }
+                clearProjectHighlights(true);
+                pinnedSkillTile = pill;
+                pill.classList.add('is-pinned');
+                const count = highlightMatchingProjects(skillLabel);
+                if (matrixHintText) {
+                    matrixHintText.textContent = count > 0
+                        ? `${count} matching ${count === 1 ? 'project' : 'projects'} highlighted in Featured Projects`
+                        : `${skillLabel.trim()} — enterprise / core stack competency`;
+                }
+            });
+        }
+    });
+
+    // Bento Core Stack Matrix Category Tabs
+    const skillTabs = Array.from(document.querySelectorAll('[data-skill-tab]'));
+    const skillPanes = Array.from(document.querySelectorAll('[data-skill-pane]'));
+
+    const switchSkillTab = (tabKey) => {
+        clearProjectHighlights(true);
+        skillTabs.forEach((btn) => {
+            const active = btn.dataset.skillTab === tabKey;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-selected', String(active));
+        });
+        skillPanes.forEach((pane) => {
+            const active = pane.dataset.skillPane === tabKey;
+            pane.classList.toggle('active', active);
+            pane.hidden = !active;
+        });
+    };
+
+    skillTabs.forEach((btn, idx) => {
+        btn.addEventListener('click', () => switchSkillTab(btn.dataset.skillTab));
+        btn.addEventListener('keydown', (event) => {
+            if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+            event.preventDefault();
+            const dir = event.key === 'ArrowRight' ? 1 : -1;
+            const nextBtn = skillTabs[(idx + dir + skillTabs.length) % skillTabs.length];
+            nextBtn?.focus();
+            switchSkillTab(nextBtn?.dataset.skillTab);
+        });
     });
 
     // -------------------------------------------------------------
