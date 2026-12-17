@@ -80,7 +80,7 @@
     --line: rgba(241, 245, 249, 0.12);
     --ink: #090e14;
     --danger: #f87171;
-    --success: #10b981;
+    --success: #34d399;
     --shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.6);
     --shadow-sm: 0 6px 24px rgba(0, 0, 0, 0.35);
     --radius-xl: 20px;
@@ -91,43 +91,43 @@
     --font-body: "Geist Sans", "Aptos", system-ui, sans-serif;
     --font-mono: "Geist Mono", "JetBrains Mono", Consolas, monospace;
 
-    /* Palette 1: Cyber Emerald (Default) */
-    --accent: #10b981;
-    --accent-strong: #059669;
-    --accent-cool: #34d399;
-    --accent-glow: rgba(16, 185, 129, 0.25);
-    --line-strong: rgba(16, 185, 129, 0.32);
+    /* Palette 1: Cyber Emerald (Mint & Electric Cyan dual-tone) */
+    --accent: #34d399;
+    --accent-strong: #10b981;
+    --accent-cool: #22d3ee;
+    --accent-glow: rgba(52, 211, 153, 0.25);
+    --line-strong: rgba(52, 211, 153, 0.35);
 }
 
-/* Dual-Tone Palette 2: Electric Violet */
+/* Dual-Tone Palette 2: Electric Violet (Orchid & Electric Sky) */
 [data-palette="violet"] {
     --accent: #c084fc;
-    --accent-strong: #a855f7;
-    --accent-cool: #818cf8;
+    --accent-strong: #b56cf9;
+    --accent-cool: #38bdf8;
     --accent-glow: rgba(192, 132, 252, 0.25);
-    --line-strong: rgba(192, 132, 252, 0.32);
+    --line-strong: rgba(192, 132, 252, 0.35);
 }
 
-/* Dual-Tone Palette 3: Electric Blue (Distinct from emerald & mint) */
+/* Dual-Tone Palette 3: Electric Blue (Electric Sky & Cobalt Indigo) */
 [data-palette="blue"] {
     --accent: #38bdf8;
-    --accent-strong: #0284c7;
-    --accent-cool: #60a5fa;
+    --accent-strong: #0ea5e9;
+    --accent-cool: #818cf8;
     --accent-glow: rgba(56, 189, 248, 0.25);
-    --line-strong: rgba(56, 189, 248, 0.32);
+    --line-strong: rgba(56, 189, 248, 0.35);
 }
 
-/* Dual-Tone Palette 4: Sunset Amber */
+/* Dual-Tone Palette 4: Sunset Amber (Warm Gold & Rose Coral) */
 [data-palette="amber"] {
     --accent: #fbbf24;
     --accent-strong: #f59e0b;
     --accent-cool: #fb7185;
     --accent-glow: rgba(251, 191, 36, 0.25);
-    --line-strong: rgba(251, 191, 36, 0.32);
+    --line-strong: rgba(251, 191, 36, 0.35);
 }
 
 /* -------------------------------------------------------------
-   Light Mode Palettes
+   Light Mode Palettes (WCAG AA+ Verified across Surfaces & Pills)
 ------------------------------------------------------------- */
 .light-mode {
     color-scheme: light;
@@ -140,43 +140,43 @@
     --muted: #475569;
     --line: rgba(15, 23, 42, 0.12);
     --ink: #ffffff;
-    --danger: #dc2626;
-    --success: #059669;
+    --danger: #b91c1c;
+    --success: #065f46;
     --shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.14);
     --shadow-sm: 0 6px 20px rgba(15, 23, 42, 0.08);
 
-    --accent: #047857;
-    --accent-strong: #065f46;
-    --accent-cool: #0f766e;
-    --accent-glow: rgba(4, 120, 87, 0.2);
-    --line-strong: rgba(4, 120, 87, 0.3);
+    --accent: #065f46;
+    --accent-strong: #064e3b;
+    --accent-cool: #0e7490;
+    --accent-glow: rgba(6, 95, 70, 0.2);
+    --line-strong: rgba(6, 95, 70, 0.3);
 }
 
 .light-mode[data-palette="violet"],
 [data-palette="violet"].light-mode {
-    --accent: #7e22ce;
-    --accent-strong: #6b21a8;
-    --accent-cool: #4338ca;
-    --accent-glow: rgba(126, 34, 206, 0.18);
-    --line-strong: rgba(126, 34, 206, 0.28);
+    --accent: #6d28d9;
+    --accent-strong: #5b21b6;
+    --accent-cool: #0369a1;
+    --accent-glow: rgba(109, 40, 217, 0.18);
+    --line-strong: rgba(109, 40, 217, 0.28);
 }
 
 .light-mode[data-palette="blue"],
 [data-palette="blue"].light-mode {
-    --accent: #0369a1;
-    --accent-strong: #075985;
-    --accent-cool: #2563eb;
-    --accent-glow: rgba(3, 105, 161, 0.18);
-    --line-strong: rgba(3, 105, 161, 0.28);
+    --accent: #075985;
+    --accent-strong: #0c4a6e;
+    --accent-cool: #4338ca;
+    --accent-glow: rgba(7, 89, 133, 0.18);
+    --line-strong: rgba(7, 89, 133, 0.28);
 }
 
 .light-mode[data-palette="amber"],
 [data-palette="amber"].light-mode {
-    --accent: #b45309;
-    --accent-strong: #92400e;
+    --accent: #9a3412;
+    --accent-strong: #7c2d12;
     --accent-cool: #be123c;
-    --accent-glow: rgba(180, 83, 9, 0.18);
-    --line-strong: rgba(180, 83, 9, 0.28);
+    --accent-glow: rgba(154, 52, 18, 0.18);
+    --line-strong: rgba(154, 52, 18, 0.28);
 }
 
 /* -------------------------------------------------------------
@@ -429,6 +429,12 @@ button {
         inset 0 -2px 3px rgba(0, 0, 0, 0.35),
         0 6px 20px var(--accent-glow),
         0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.light-mode .brand-mark {
+    background: linear-gradient(140deg, var(--accent-cool), var(--accent) 55%, var(--accent-strong));
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
 .brand strong {
@@ -1931,8 +1937,8 @@ a.about-email:hover {
     gap: 0.35rem;
     border-bottom: 1px solid var(--line);
     background:
-        radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 65%),
-        linear-gradient(140deg, color-mix(in srgb, var(--accent-strong) 55%, var(--bg)), color-mix(in srgb, var(--accent) 30%, var(--surface-strong)));
+        radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 65%),
+        linear-gradient(140deg, color-mix(in srgb, var(--accent-strong) 18%, var(--bg)), color-mix(in srgb, var(--accent) 14%, var(--surface-strong)));
 }
 
 .covercraft-mono {
@@ -1941,8 +1947,7 @@ a.about-email:hover {
     font-size: clamp(3rem, 7vw, 4.5rem);
     line-height: 1;
     letter-spacing: -0.04em;
-    color: var(--ink);
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+    color: var(--text);
 }
 
 .covercraft-word {
@@ -1951,8 +1956,7 @@ a.about-email:hover {
     font-weight: 700;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--ink);
-    opacity: 0.85;
+    color: var(--muted);
 }
 
 .covercraft-lock {
@@ -2907,7 +2911,7 @@ a.about-email:hover {
     padding: 0.1rem 0.45rem;
     border-radius: 999px;
     border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
-    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    background: color-mix(in srgb, var(--accent) 12%, var(--surface-strong));
     color: var(--accent);
     font-size: 0.62rem;
     font-weight: 700;
@@ -3111,7 +3115,7 @@ a.about-email:hover {
 .trace-edu-deg {
     padding: 0.14rem 0.45rem;
     border-radius: 6px;
-    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    background: color-mix(in srgb, var(--accent) 12%, var(--surface-strong));
     color: var(--accent);
     font-family: var(--font-mono);
     font-size: 0.68rem;
@@ -3915,8 +3919,8 @@ details.estimator[open] .estimator-summary::after {
     align-items: center;
     justify-content: center;
     color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 24%, transparent);
-    border: none;
+    background: color-mix(in srgb, var(--accent) 12%, var(--surface-strong));
+    border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
     outline: none;
     text-decoration: none;
     font-size: 0.72rem;
@@ -5333,6 +5337,10 @@ details.estimator[open] .estimator-summary::after {
     color: #38bdf8;
 }
 
+.light-mode .sql-string {
+    color: #0369a1;
+}
+
 .sql-actions-bar {
     display: flex;
     align-items: center;
@@ -5351,7 +5359,7 @@ details.estimator[open] .estimator-summary::after {
     padding: 0.3rem 0.75rem;
     border-radius: 6px;
     background: linear-gradient(135deg, var(--accent-strong), var(--accent));
-    color: #041018;
+    color: var(--ink);
     border: none;
     font-family: var(--font-body);
     font-size: 0.75rem;
@@ -5465,9 +5473,17 @@ details.estimator[open] .estimator-summary::after {
     font-weight: 700;
 }
 
+.light-mode .sql-badge-velocity {
+    color: #0369a1;
+}
+
 .sql-badge-impact {
     color: #fbbf24;
     font-weight: 700;
+}
+
+.light-mode .sql-badge-impact {
+    color: #9a3412;
 }
 
 /* -------------------------------------------------------------

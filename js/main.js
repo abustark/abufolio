@@ -18,9 +18,9 @@ const projectDetails = {
     'price-trail': {
         label: 'Full-Stack Next.js 15 App · May 2026 – Present',
         title: 'PriceTracked — Ecommerce Price Tracker',
-        description: 'A full-stack ecommerce price tracking platform built with Next.js 15 App Router, React 19, TypeScript, and raw MongoDB driver. Monitors product prices across Amazon India, Flipkart, Myntra, and AJIO with daily scheduled rescans and history analytics.',
-        focus: 'Engineered multi-store price-scraping pipelines with JSON-LD/OG/regex parsing, SSRF-safe redirects, and proxy fallbacks. Built a hand-rolled SVG history chart with 220-point downsampling, BUY/FAIR/WAIT deal scoring, in-app target alerts, and Auth.js Google sign-in with guest-to-account watchlist migration.',
-        tags: ['Next.js 15', 'React 19', 'TypeScript', 'MongoDB Atlas', 'Auth.js (Google OAuth)', 'Vercel Cron', 'SVG Charts'],
+        description: 'A full-stack ecommerce price tracking platform built with Next.js 15 App Router, React 19, TypeScript, and raw MongoDB driver. Monitors prices across Amazon India, Flipkart, Myntra, and AJIO with daily scheduled rescans, genuine observed price history, and coverage-qualified buy advice.',
+        focus: 'Engineered multi-store scraping pipelines with identity-bound JSON-LD/OG/regex parsing, SSRF/DNS guards, retry/backoff, and proxy fallbacks. Built an atomic claim-scan-release scheduler with stale-lock recovery, hand-rolled timestamp-scaled SVG charts with 220-point downsampling, minimum-evidence BUY/FAIR/WAIT scoring, in-app target alerts, explicit idempotent guest-to-account watchlist claims, per-IP write rate limiting, and Vitest + Playwright CI gates.',
+        tags: ['Next.js 15', 'React 19', 'TypeScript', 'MongoDB Atlas', 'Auth.js (Google OAuth)', 'Vercel Cron', 'SVG Charts', 'Vitest', 'Playwright'],
         link: 'https://pricetracked.vercel.app/'
     },
     'house-price': {
@@ -51,9 +51,9 @@ const projectDetails = {
 const EMAIL_ADDRESS = 'bas.abu0802@gmail.com';
 
 const PALETTES = [
-    { id: 'emerald', name: 'Cyber Emerald', desc: 'Mint & Emerald dual-tone', isDefault: true },
-    { id: 'violet', name: 'Electric Violet', desc: 'Neon Purple & Indigo dual-tone' },
-    { id: 'blue', name: 'Electric Blue', desc: 'Cobalt & Sapphire dual-tone' },
+    { id: 'emerald', name: 'Cyber Emerald', desc: 'Mint & Electric Cyan dual-tone', isDefault: true },
+    { id: 'violet', name: 'Electric Violet', desc: 'Orchid Violet & Electric Sky dual-tone' },
+    { id: 'blue', name: 'Electric Blue', desc: 'Electric Sky & Cobalt Indigo dual-tone' },
     { id: 'amber', name: 'Sunset Amber', desc: 'Amber Gold & Rose Coral dual-tone' }
 ];
 
@@ -66,9 +66,9 @@ const COMMAND_ACTIONS = [
     { type: 'nav', title: 'Contact', subtitle: 'Open to Remote & Hybrid (Madurai, Coimbatore, Chennai)', target: '#contact', badge: 'Section' },
     
     // Palettes
-    { type: 'palette', title: 'Theme: Cyber Emerald [Default]', subtitle: 'Mint & Emerald dual-tone', palette: 'emerald', badge: 'Default' },
-    { type: 'palette', title: 'Theme: Electric Violet', subtitle: 'Neon Purple & Indigo dual-tone', palette: 'violet', badge: 'Color' },
-    { type: 'palette', title: 'Theme: Electric Blue', subtitle: 'Cobalt & Sapphire dual-tone', palette: 'blue', badge: 'Color' },
+    { type: 'palette', title: 'Theme: Cyber Emerald [Default]', subtitle: 'Mint & Electric Cyan dual-tone', palette: 'emerald', badge: 'Default' },
+    { type: 'palette', title: 'Theme: Electric Violet', subtitle: 'Orchid Violet & Electric Sky dual-tone', palette: 'violet', badge: 'Color' },
+    { type: 'palette', title: 'Theme: Electric Blue', subtitle: 'Electric Sky & Cobalt Indigo dual-tone', palette: 'blue', badge: 'Color' },
     { type: 'palette', title: 'Theme: Sunset Amber', subtitle: 'Amber Gold & Rose Coral dual-tone', palette: 'amber', badge: 'Color' },
 
     // Actions
@@ -1100,7 +1100,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         commandResults.innerHTML = items.map((item, index) => `
-            <div class="command-item ${index === 0 ? 'is-selected' : ''}" data-command-index="${index}" role="option">
+            <div class="command-item ${index === 0 ? 'is-selected' : ''}" data-command-index="${index}" role="option" aria-selected="${index === 0 ? 'true' : 'false'}">
                 <div class="command-item-left">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                     <div>
@@ -1126,8 +1126,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const items = commandResults?.querySelectorAll('.command-item');
         if (!items) return;
         items.forEach((item, index) => {
-            item.classList.toggle('is-selected', index === selectedCommandIndex);
-            if (index === selectedCommandIndex) {
+            const selected = index === selectedCommandIndex;
+            item.classList.toggle('is-selected', selected);
+            item.setAttribute('aria-selected', String(selected));
+            if (selected) {
                 item.scrollIntoView({ block: 'nearest' });
             }
         });
