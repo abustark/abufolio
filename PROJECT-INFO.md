@@ -13,7 +13,7 @@
 **Portfolio owner:** Basith AbuSyed / ABu (`abustark` on GitHub) — Data &
 Analytics Engineer, ML Data Associate II at Amazon.
 **Portfolio site:** https://abufolio.vercel.app/
-**Last audited:** 2026-11-06
+**Last audited:** 2026-12-17
 
 ---
 
@@ -22,18 +22,19 @@ Analytics Engineer, ML Data Associate II at Amazon.
 | # | Project | Type | Live | Source | License |
 |---|---|---|---|---|---|
 | 1 | **ABot — AI Chat Hub** | Multi-model AI chat client + serverless proxy | https://abot-ai.vercel.app/ | private `abustark/abot` | Private, all rights reserved |
-| 2 | **PriceTracked — Ecommerce Price Tracker** | Full-stack price-tracking web app | https://pricetracked.vercel.app/ | https://github.com/abustark/price-trail | None declared (private) |
+| 2 | **PriceTracked — Ecommerce Price Tracker** | Full-stack price-tracking web app | https://pricetracked.vercel.app/ | https://github.com/abustark/pricetracked | MIT |
 | 3 | **Linkly — Link Management & Analytics** | Full-stack app + public REST API | https://linkly-link.vercel.app/ | https://github.com/abustark/linkly | MIT |
 | 4 | **House Price Prediction (Bengaluru)** | ML regression + FastAPI + Streamlit | https://house-price-prediction-using-machine-learning-algorithms-9qccn.streamlit.app/ | https://github.com/abustark/HOUSE-PRICE-PREDICTION-USING-MACHINE-LEARNING-ALGORITHMS | No code license; dataset CC0 |
 | 5 | **N-GELO — Digital Marketplace for Developers** | Dual-stack Vue 3 + Next.js 16 marketplace | https://ecom-seven-sand.vercel.app/ | https://github.com/abustark/project_bmw | MIT |
 | 6 | **CoverCraft — AI Cover Letter Builder** | Applied-AI React SPA + serverless proxy | https://coverltr.vercel.app/ | https://github.com/abustark/cover_letter_gen | None declared (private) |
 
-**Live-link note (audit, 2026-11-06):** the historical PriceTrail aliases
+**Live-link note (audit, 2026-12-17):** the historical PriceTrail aliases
 `https://price-trail-ruddy.vercel.app/` and `https://pricetrailed.vercel.app/`
 return 404. The working production URL is `https://pricetracked.vercel.app/`,
 an alias for the same Vercel deployment as
 `https://price-trail-abustarks-projects.vercel.app/`; both serve the current
-"PriceTrail — buy at the right time" build (34,215 bytes, verified 200).
+PriceTracked build. The GitHub repo is `abustark/pricetracked` (renamed from
+`price-trail`, old URLs redirect).
 
 ---
 
@@ -144,20 +145,22 @@ live demo, not the repo.
 
 ## 2. PriceTracked — Ecommerce Price Tracker
 
-> The portfolio card uses the label **PriceTracked**; the project's repo is
-> `price-trail` and the live app tab title reads "PriceTrail — buy at the right time".
+> The portfolio card uses the label **PriceTracked**; the repo is now
+> `abustark/pricetracked` (internal portfolio slug stays `price-trail`) and the
+> app title reads "PriceTracked - buy at the right time".
 
 ### Identity
 
 | Field | Value |
 |---|---|
-| Name | **PriceTracked — Ecommerce Price Tracker** (repo `price-trail`, app title "PriceTrail") |
+| Name | **PriceTracked — Ecommerce Price Tracker** (repo `pricetracked`) |
 | Type | Full-stack web application (consumer price-tracking utility) |
 | Author | ABu (`abustark` on GitHub) |
 | Live site | https://pricetracked.vercel.app/ |
-| Source | https://github.com/abustark/price-trail |
-| License | None declared (private) |
-| Status | Production-deployed on Vercel, actively maintained (2026, 60 commits) |
+| Source | https://github.com/abustark/pricetracked |
+| License | MIT |
+| Status | Production-deployed on Vercel, actively maintained (2026, 81 commits) |
+| Version | `2.2.1` |
 
 **One-liner (25 words):** PriceTracked is a Next.js + MongoDB price tracker for
 Amazon India, Flipkart, Myntra and AJIO with Google sign-in, guest watchlists,
@@ -168,77 +171,152 @@ daily cron scans and SVG history charts.
 - **Framework:** Next.js 15.3 App Router, React 19, TypeScript 5.8 (strict,
   `tsc --noEmit` gate).
 - **Database:** MongoDB Atlas through the raw `mongodb` 6.16 driver (no ORM);
-  `products` + `price_samples`, 5 indexes.
+  `products` + `price_samples` + `alert_events`, 7 indexes.
 - **Auth:** Auth.js / NextAuth 5.0 beta with Google OAuth and JWT sessions, plus
   `google-auth-library` for the popup code-exchange flow.
 - **Validation:** zod 3.24 for the `POST /api/products` schema.
-- **Hosting:** Vercel Functions for API routes and a daily Vercel Cron job
-  (`0 0 * * *` → `GET /api/cron/scan`).
-- **Styling:** custom CSS (`app/globals.css`, 707 lines), no CSS framework;
-  Geist / Geist Mono / Fraunces / Playfair via Next fonts.
-- **Charts:** hand-rolled SVG `PriceChart.tsx` (414 lines, no chart library).
+- **Hosting:** Vercel Functions for 12 API route files and a daily Vercel Cron
+  job (`0 0 * * *` → `GET /api/cron/scan`; Hobby-safe daily cadence only).
+- **Styling:** custom CSS design system (`app/globals.css`, no framework) with
+  light/dark themes; Geist / Geist Mono / Fraunces / Playfair via Next fonts.
+- **Charts:** hand-rolled SVG `PriceChart.tsx` (no chart library),
+  timestamp-scaled x-axis, 220-point downsampling.
 - **Quality:** ESLint 9.25 (`next/core-web-vitals`), `tsc --noEmit`,
-  `next build`. No unit or E2E framework.
+  `next build`; 21 Vitest suites / 194 unit tests; 6 Playwright Chromium smoke
+  tests; zero-dependency `scripts/smoke.mjs` live HTTP check; GitHub Actions CI.
 
 ### Architecture highlights
 
-- Server components read MongoDB directly; client components call 7 API paths.
-- Two auth paths set the same session cookie: the standard NextAuth handler and
-  a fast Google popup that exchanges and verifies the code server-side.
-- Guest-first watchlists use an httpOnly UUID cookie; on sign-in
-  `claimGuestProducts` merges guest rows into the Google account by
-  `normalizedUrl` and re-points samples.
-- Scanner is isolated in `lib/scanner.ts`: direct fetch (Chrome/125 UA, 18 s
-  timeout, 3 attempts), optional render-proxy fallback, parse order JSON-LD →
-  Open Graph price → store regex → generic `data-price`/commerce JSON; MRP,
-  currency, stock and SSRF/redirect guards.
-- Daily cron scans up to 20 due products per run and records `nextScanAt` and
-  `lastError`.
-- The first scan queues a 6-point synthetic baseline so charts render before
-  real history accumulates.
+- **App Router + Auth.js + raw Mongo driver:** server components read MongoDB
+  directly (`lib/db.ts`, global client caching); client components call the API
+  routes. 29 components (incl. Direction A research-console primitives: `Badge`,
+  `Notice`, `EmptyState`, `StatusPill`, `SiteHeader`, `AddProductBar`,
+  `SummaryCounts`, `WatchlistTable`, `AlertsList`, `ProductChart`,
+  `ChartRangeTabs`, `SettingsPanel`), 18 lib modules, 8 app pages.
+- **Two auth paths, one session cookie:** standard NextAuth handler plus a fast
+  popup flow — signed server-bound state (HMAC, 10-min window, single-use nonce)
+  with S256 PKCE, verified before exchanging the code and setting the same
+  `authjs.session-token` JWT cookie. Works when Google credentials are absent
+  (disabled `Sign-in setup` state).
+- **Guest-first with explicit claim:** signed-out visitors get an httpOnly UUID
+  cookie and track products into a browser-scoped watchlist. `getViewer()` is
+  read-only; the guest→account move is an explicit, idempotent
+  `POST /api/claim` (`claimGuestProducts`) triggered once by the `claim-pending`
+  cookie on sign-in — atomic per-product guest-scoped claims, duplicate-URL
+  merge with sample re-pointing, honest inline saved/failed status with retry.
+- **Scanner isolated (`lib/scanner.ts`):** direct fetch (Chrome/125 UA, 18 s
+  timeout, 3 attempts with 1s/2s backoff) then optional `SCRAPER_PROXY_*` render
+  fallback; manual redirect handling (≤5 hops, re-validated per hop, DNS-aware
+  SSRF guard in `lib/url-guard.ts`); 2 MB streaming body cap; non-HTML rejection;
+  parse order JSON-LD → Open Graph price → store regex → generic
+  `data-price`/commerce JSON. Identity-bound parsing matches JSON-LD candidates
+  against the requested product identity (ASIN/SKU/GTIN/id) and fails closed on
+  ambiguity; offer-scoped availability (`in_stock`/`out_of_stock`/`unknown`);
+  MRP and currency normalisation (`₹→INR`); blocked-page detection.
+- **Single scan policy:** every trigger (track, manual rescan, cron) flows
+  through one atomic claim → scan → release path with a 5-minute stale-lock TTL
+  so cron and manual runs cannot double-scan. Failures keep the last valid
+  price and record `lastError`/`lastAttemptAt`/`failureCount`.
+- **Scheduler + quotas:** `lib/schedule.ts` is the single source of truth —
+  daily cron, effective cadence `max(scanEveryHours, 24)`, dispatcher due-slot
+  policy; cron scans ≤`CRON_SCAN_LIMIT` (default 10, max 50) due products inside
+  a wall-clock budget (`CRON_TIME_BUDGET_MS`, default 45 s). Per-viewer quota
+  `MAX_PRODUCTS_PER_USER` (default 20, max 100) and manual-rescan cooldown
+  `SCAN_COOLDOWN_MS` (default 10 min) are durable MongoDB-enforced limits.
+- **Genuine history only:** statistics, charts and buy advice use only real
+  observations (`direct`/`proxy` — `OBSERVED_SOURCES` in `lib/analytics.ts`).
+  Synthetic baseline history was removed in 2.0.2; new products start with one
+  real scan and an honest "Gathering baseline" state. `lib/history.ts` serves the
+  latest 1,000 samples plus full-range aggregates; `lib/chart-scale.ts` scales
+  the x-axis by timestamp so equal distance means equal elapsed time.
+- **In-app target alerts (`lib/alerts.ts`):** events are created only on a
+  genuine above→at-or-below crossing (`shouldCreateAlertEvent`), guarded by the
+  product's reached transition state and a unique `{productId,target,observedAt}`
+  index; the crossing event is persisted before the state advances. Events can
+  be read/dismissed and cascade-delete with the product. No email or push channel.
+- **Rate limiting + observability:** `lib/rate-limit.ts` is a zero-dependency
+  in-memory fixed-window limiter per caller IP (default 20 req / 60 s, env
+  tunable) on `POST /api/products`, `POST /api/claim` and
+  `POST /api/products/[id]/scan`, returning `429` + `Retry-After` and
+  `X-RateLimit-*` headers — honest scope: best-effort per serverless instance,
+  not a distributed quota. `lib/log.ts` emits structured one-line JSON events
+  (`scan_ok`, `scan_failed`, `cron_scan_summary`) without URLs or user data;
+  `GET /api/health` pings MongoDB (3 s timeout) → 200/503, no secrets.
 
 ### Feature highlights
 
-- Paste-to-track with short-link resolution and URL normalisation.
-- 4 dedicated store adapters + 1 generic structured-data adapter.
-- Highest/lowest/most-common price, change count and average change frequency.
-- `BUY NOW / FAIR PRICE / WAIT` verdict with a /100 deal score and SVG gauge.
-- Interactive 720×300 SVG chart with 220-point downsampling, MRP overlay,
-  crosshair and keyboard inspection.
-- In-app target-price alerts with presets and a progress bar (no email or push
-  worker).
-- Manual rescan and history reset.
-- Guest-to-account watchlist migration.
-- Recent-drops tape, dark/light theme, `/how-it-works`, `/privacy`, `/terms`,
-  SEO/OG images and branded 404.
+- Paste-to-track with short-link resolution, URL normalisation, quota checks,
+  guest cookie and signed-in watchlist.
+- 4 dedicated store adapters (Amazon India, Flipkart, Myntra, AJIO) + 1 generic
+  structured-data/OG adapter for the wider web.
+- Highest/lowest/most-common price, change count, average change frequency,
+  mixed-currency-safe stats (latest observed currency wins).
+- `BUY NOW / FAIR PRICE / WAIT` verdict with /100 deal score, SVG gauge,
+  range-position (not percentile) context, and a minimum-evidence gate
+  (≥10 observations across ≥14 days) that shows "Building history" instead of
+  confident claims.
+- Interactive 720×300 SVG chart with timestamp-scaled x-axis, 220-point
+  downsampling (preserves first/last/min/max), MRP dashed overlay, live vs proxy
+  dots, crosshair + keyboard inspection, 7D/30D/ALL range tabs, ARIA summary.
+- In-app target-price alerts (presets, progress bar, pause/resume, alert-event
+  history with read/dismiss), no email or push worker.
+- Manual rescan with cooldown/lock handling (429/409) and history reset.
+- Explicit idempotent guest→account watchlist claim with visible status/retry.
+- Queryable watchlist workspace (search, store/status filters, sorting,
+  pagination) with summary counts; recent-drops tape (live-scanned, never
+  hardcoded); dark/light theme; `/alerts`, `/settings`, `/how-it-works`,
+  `/privacy`, `/terms`; SEO/OG images and branded 404.
+- Real HTTP 404s for invalid/unknown product ids (metadata + page share one
+  request-cached loader so bad ids resolve before streaming).
+- Structured JSON logs, MongoDB readiness health check, per-IP write rate
+  limiting, SSRF/DNS guards, per-user isolation with fail-closed cross-user 404s.
 
 ### Metrics
 
-- 77 git-tracked files; ~5,353 lines across TS/TSX/CSS.
-- 7 API paths / 8 route files / 10 method handlers.
-- 15 components, 9 lib modules, 7 pages.
-- 2 collections, 5 indexes.
-- 4 dedicated stores + 1 generic adapter.
-- 6 synthetic price samples per new product; up to 1,000 samples loaded per
-  detail page, last 12 shown.
-- 60 commits on `main`.
+- ~118 git-tracked files; ~12,500 lines across TS/TSX/CSS (largest
+  `lib/scanner.ts` 1,123+ lines, `app/globals.css` 1,326+, `WatchlistTable.tsx` 421).
+- 12 API route files / 17 method handlers (GET×7, POST×5, PATCH×2, DELETE×3).
+- 29 components, 18 lib modules, 8 app pages (+ layout, not-found, loading,
+  opengraph-image).
+- 3 collections, 7 indexes.
+- 4 dedicated stores + 1 generic adapter; 14-URL recent-drops pool; 3 demo chips.
+- Up to 1,000 observed samples loaded per detail page, last 12 shown; chart
+  downsampled to 220 points.
+- Cron bounds: 10 products per run default (50 max) within a 45 s budget;
+  5-minute stale-lock TTL; 20 tracked products per user default (100 max);
+  10-minute rescan cooldown; write rate limit 20 req / 60 s per IP per instance.
+- 21 Vitest suites / 194 unit tests (network, DNS, MongoDB mocked) + 6
+  Playwright Chromium smoke tests + live HTTP smoke script.
+- 81 commits on `main`; MIT license; version `2.2.1`.
 
 ### Resume bullets
 
 - Built an ecommerce price tracker (Next.js 15 App Router, React 19,
   TypeScript, MongoDB driver) for Amazon India, Flipkart, Myntra and AJIO plus a
-  generic JSON-LD/OG fallback, with short-link resolution and SSRF-safe
-  normalisation.
+  generic JSON-LD/OG fallback, with short-link resolution, DNS-aware SSRF guards
+  and identity-bound parsing that fails closed on ambiguous product matches.
 - Designed a scraper→upsert pipeline (Chrome UA, 18 s × 3 attempts, proxy
-  fallback, store-specific + generic parsing, MRP/currency/stock extraction)
-  with per-user `{userId,normalizedUrl}` uniqueness and daily Vercel Cron
-  rescans (≤20 due per run).
-- Implemented Google OAuth via Auth.js (standard handler + fast popup
-  code-exchange flow) with guest UUID watchlists that merge into accounts on
-  sign-in, plus in-app target-price alerts and manual rescan/history-reset.
-- Created a hand-rolled SVG price chart (220-point downsampling, MRP overlay,
-  crosshair + keyboard inspection) with highest/lowest/mode/change-frequency
-  stats and a BUY/FAIR/WAIT verdict with deal score.
+  fallback, store-specific + generic parsing, MRP/currency/offer-scoped
+  availability extraction) with per-user `{userId,normalizedUrl}` uniqueness,
+  per-viewer quotas, rescan cooldowns, and daily Vercel Cron rescans bounded to
+  10 products per run (max 50) within a 45 s budget on a dispatcher due-slot
+  schedule.
+- Added atomic scan claiming with a 5-minute stale-lock TTL, retry/backoff,
+  failure counters and last-valid-price preservation so cron and manual rescans
+  cannot double-scan, plus an explicit idempotent guest→account watchlist claim
+  with visible status and retry.
+- Implemented Google OAuth via Auth.js (standard handler + fast popup exchange
+  flow) with server-bound single-use state and S256 PKCE, plus persistent in-app
+  target-price alerts on genuine price crossings.
+- Created a hand-rolled SVG price chart (timestamp-scaled x-axis, 220-point
+  downsampling, MRP overlay, crosshair + keyboard inspection) with
+  coverage-qualified BUY/FAIR/WAIT verdicts, minimum-evidence gate and deal
+  score.
+- Shipped a themed responsive app (custom CSS design system, dark/light, 8
+  pages, SEO/OG images) on Vercel; gated by ESLint, `tsc --noEmit`, 21 Vitest
+  suites (194 tests), Playwright Chromium smoke tests and GitHub Actions, with
+  per-IP write rate limiting, structured scan/cron logs and a MongoDB readiness
+  endpoint.
 
 ### Portfolio blurb (~30 words)
 
@@ -249,9 +327,13 @@ history fresh. Guest mode included.
 
 ### Do not claim
 
-No email alerts, no PWA installability and no unit/E2E test suite — none exist.
-No Cheerio, Nodemailer or Tailwind CSS. It is Next.js 15, not Next.js 14. Git
-history starts 2026-05-17, so the portfolio label says **May 2026 – Present**.
+No email alerts and no PWA installability — none exist. No real-user, traffic
+or revenue metrics. No synthetic price history (removed in 2.0.2; charts use
+observed `direct`/`proxy` samples only). The rate limiter is best-effort
+per-instance, not a distributed quota. No Cheerio, Nodemailer or Tailwind CSS.
+It is Next.js 15, not Next.js 14. Git history starts 2026-05-17, so the
+portfolio label says **May 2026 – Present**. Browser coverage is 6 signed-out
+Playwright smoke tests plus a live HTTP smoke script, not a full E2E suite.
 
 ---
 
@@ -720,7 +802,20 @@ runner, Playwright, ESLint, `tsc --noEmit`, Git/GitHub.
 - **No unverified claims added.** ABot facts come from its private-repo
   `docs/PROJECT-INFO.md` and the live app; the other five come from their
   `PROJECT-INFO.md` files.
-- **Source-of-truth caveats:** PriceTracked has no email alerts, PWA or unit test
-  suite; CoverCraft has no test suite, database or server-side auth; N-GELO has
-  no real payments, backend DB or server auth; House Price has no XGBoost and no
-  code license.
+- **Source-of-truth caveats:** PriceTracked has no email alerts or PWA, but now
+  ships MIT license, 21 Vitest suites (194 tests), 6 Playwright smoke tests and
+  a live HTTP smoke script (re-audited 2026-12-17 against pricetracked 2.2.1);
+  CoverCraft has no test suite, database or server-side auth; N-GELO has no real
+  payments, backend DB or server auth; House Price has no XGBoost and no code
+  license.
+
+## Audit notes (2026-12-17)
+
+- Re-audited PriceTracked against `abustark/pricetracked` v2.2.1: repo renamed
+  from `price-trail` (old GitHub link redirected; card link updated to
+  `https://github.com/abustark/pricetracked`), MIT LICENSE added, and case notes
+  refreshed to the Direction A research-console redesign (workspace table,
+  `/alerts`, `/settings`, explicit idempotent guest claim, identity-bound
+  parsing, rate-limited write endpoints, Vitest + Playwright CI). Removed the
+  stale synthetic-baseline claim. Internal portfolio slug/asset name stays
+  `price-trail` so the scheduled preview workflow keeps working.
