@@ -1655,6 +1655,622 @@ pre {
     text-transform: uppercase;
 }
 
+/* -------------------------------------------------------------
+   Section 01: Role Fit & Pipeline (Hybrid Inverted Monolith + Wired Schematic)
+------------------------------------------------------------- */
+.role-hybrid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(280px, 32%) minmax(0, 1fr);
+    border: 1px solid color-mix(in srgb, var(--line-strong) 75%, var(--line));
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--bg);
+    box-shadow: var(--shadow);
+    isolation: isolate;
+}
+
+.monolith-screw {
+    position: absolute;
+    z-index: 4;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.35), rgba(9, 14, 20, 0.65) 70%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    opacity: 0.72;
+}
+
+.monolith-screw.is-tl { top: 10px; left: 10px; }
+.monolith-screw.is-tr { top: 10px; right: 10px; }
+.monolith-screw.is-bl { bottom: 10px; left: 10px; }
+.monolith-screw.is-br { bottom: 10px; right: 10px; }
+
+/* Left Wing: High-Contrast Inverted Industrial Monolith */
+.monolith-wing {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.35rem;
+    padding: 2rem 1.85rem 1.75rem;
+    background: linear-gradient(155deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 52%, var(--accent-cool)) 55%, var(--accent-cool) 100%);
+    color: var(--ink);
+    border-right: 1px solid rgba(9, 14, 20, 0.28);
+}
+
+.monolith-top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+}
+
+.monolith-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.monolith-status .status-dot {
+    width: 0.44rem;
+    height: 0.44rem;
+    margin: 0;
+    background-color: var(--accent);
+}
+
+.monolith-status .status-dot::before {
+    background-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.monolith-name {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.2vw, 2.55rem);
+    font-weight: 800;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+}
+
+.monolith-tagline {
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 700;
+    opacity: 0.88;
+}
+
+.monolith-mobile-meta {
+    display: none;
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.monolith-specs {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid rgba(9, 14, 20, 0.22);
+}
+
+.monolith-specs > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.72rem 0;
+    border-bottom: 1px solid rgba(9, 14, 20, 0.22);
+}
+
+.monolith-specs dt {
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.86;
+    flex-shrink: 0;
+}
+
+.monolith-specs dd {
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-align: right;
+    min-width: 0;
+}
+
+.monolith-email-btn {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.15rem 0;
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: right;
+    transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.monolith-email-btn:hover {
+    opacity: 0.75;
+}
+
+.monolith-email-btn.is-copied {
+    text-decoration: underline;
+}
+
+.monolith-email-btn:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.monolith-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.monolith-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    width: 100%;
+    min-height: 2.85rem;
+    padding: 0.68rem 1rem;
+    border-radius: 8px;
+    background: var(--ink);
+    color: #f8fafc;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.monolith-cta:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+}
+
+.monolith-cta:focus-visible,
+.monolith-cta-secondary:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+}
+
+.monolith-cta-secondary {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 2.85rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: 8px;
+    border: 1.5px solid rgba(9, 14, 20, 0.55);
+    background: rgba(9, 14, 20, 0.08);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* Right Wing: Dot-Grid 2-Stage Wired Role Pipeline */
+.pipeline-canvas {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem 1.85rem 1.8rem;
+    background:
+        radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 62%),
+        radial-gradient(color-mix(in srgb, var(--text) 14%, transparent) 1px, transparent 1px),
+        var(--bg-soft);
+    background-size: 100% 100%, 18px 18px, 100% 100%;
+    min-width: 0;
+}
+
+.pipeline-kicker {
+    display: none;
+    margin: 0 0 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.pipeline-ports {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.7rem;
+    position: relative;
+    z-index: 2;
+}
+
+.pipeline-port {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.35rem;
+    padding: 0.65rem 0.6rem;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface-strong) 92%, transparent);
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 160ms ease;
+}
+
+.pipeline-port::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -5px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-soft);
+    border: 1.5px solid color-mix(in srgb, var(--muted) 55%, transparent);
+    transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.pipeline-port:hover {
+    border-color: var(--line-strong);
+    color: var(--text);
+    transform: translateY(-1px);
+}
+
+.pipeline-port.active {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 11%, var(--surface-strong));
+    color: var(--text);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent), 0 8px 24px -10px var(--accent-glow);
+}
+
+.pipeline-port.active::after {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent), 0 0 10px var(--accent-glow);
+}
+
+.pipeline-wires {
+    position: relative;
+    width: 100%;
+    pointer-events: none;
+}
+
+.pipeline-wires-top {
+    height: 46px;
+}
+
+.pipeline-wires-bottom {
+    height: 34px;
+}
+
+.pipeline-wires-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.pipeline-wire {
+    fill: none;
+    stroke: color-mix(in srgb, var(--muted) 32%, transparent);
+    stroke-width: 1.35;
+    vector-effect: non-scaling-stroke;
+    transition: stroke 220ms ease, stroke-width 220ms ease, filter 220ms ease;
+}
+
+.pipeline-wire.is-active {
+    stroke: url(#pipeline-wire-grad);
+    stroke-width: 2.3;
+    filter: drop-shadow(0 0 5px var(--accent-glow));
+}
+
+.pipeline-wire.is-active.is-pulsing {
+    stroke-dasharray: 10 6;
+    animation: pipelineWirePulse 680ms ease-out 1;
+}
+
+@keyframes pipelineWirePulse {
+    from { stroke-dashoffset: 32; }
+    to { stroke-dashoffset: 0; }
+}
+
+.pipeline-wire.is-foundation {
+    stroke: color-mix(in srgb, var(--muted) 34%, transparent);
+}
+
+.pipeline-mobile-conduit {
+    display: none;
+}
+
+/* Central Active Role Lens Hub */
+.pipeline-hub {
+    position: relative;
+    z-index: 2;
+    max-width: 34rem;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.25rem 1.35rem 1.1rem;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--line));
+    background: color-mix(in srgb, var(--surface-strong) 94%, transparent);
+    box-shadow: inset 0 2px 0 0 var(--accent), 0 14px 36px -14px rgba(0, 0, 0, 0.55);
+}
+
+.pipeline-hub-pin {
+    position: absolute;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.pipeline-hub-pin.is-top {
+    top: -6px;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent), 0 0 10px var(--accent-glow);
+}
+
+.pipeline-hub-pin.is-bottom {
+    bottom: -5px;
+    width: 8px;
+    height: 8px;
+    background: var(--bg-soft);
+    border: 1.5px solid color-mix(in srgb, var(--muted) 55%, transparent);
+}
+
+.pipeline-hub-label {
+    margin: 0 0 0.72rem;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.pipeline-pane {
+    display: none;
+}
+
+.pipeline-pane.active {
+    display: block;
+    animation: pipelineFadeIn 200ms ease;
+}
+
+@keyframes pipelineFadeIn {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.pipeline-bullets {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.52rem;
+}
+
+.pipeline-bullets li {
+    position: relative;
+    padding-left: 1rem;
+    font-size: 0.88rem;
+    line-height: 1.48;
+    color: var(--text);
+}
+
+.pipeline-bullets li::before {
+    content: "›";
+    position: absolute;
+    left: 0;
+    top: -0.02em;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.pipeline-hub-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.65rem 0.9rem;
+    margin-top: 1rem;
+    padding-top: 0.82rem;
+    border-top: 1px solid var(--line);
+}
+
+.pipeline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.pipeline-tags span {
+    padding: 0.18rem 0.52rem;
+    border-radius: 5px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 55%, transparent);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+}
+
+.pipeline-jump {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.pipeline-jump:hover {
+    transform: translateY(1px);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Bottom 3 Foundation Nodes */
+.pipeline-foundations {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem;
+    max-width: 34rem;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.pipeline-foundation-node {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.52rem 0.6rem;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface-strong) 82%, transparent);
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-align: center;
+    transition: border-color 180ms ease, color 180ms ease;
+}
+
+.pipeline-foundation-node:hover {
+    border-color: var(--line-strong);
+    color: var(--accent);
+}
+
+/* Light-Mode Contrast & Surface Tuning for Hybrid Section 01 */
+.light-mode .monolith-wing {
+    background: linear-gradient(155deg, var(--accent-strong) 0%, var(--accent) 55%, var(--accent-cool) 100%);
+    color: #ffffff;
+    border-right-color: rgba(255, 255, 255, 0.24);
+}
+
+.light-mode .monolith-status {
+    background: #0f172a;
+    color: #ffffff;
+}
+
+.light-mode .monolith-status .status-dot {
+    background-color: #34d399;
+}
+
+.light-mode .monolith-name,
+.light-mode .monolith-tagline,
+.light-mode .monolith-mobile-meta,
+.light-mode .monolith-specs dt,
+.light-mode .monolith-specs dd,
+.light-mode .monolith-email-btn {
+    color: #ffffff;
+}
+
+.light-mode .monolith-specs,
+.light-mode .monolith-specs > div {
+    border-color: rgba(255, 255, 255, 0.24);
+}
+
+.light-mode .monolith-email-btn:focus-visible,
+.light-mode .monolith-cta:focus-visible,
+.light-mode .monolith-cta-secondary:focus-visible {
+    outline-color: #ffffff;
+}
+
+.light-mode .monolith-cta {
+    background: #ffffff;
+    color: var(--accent-strong);
+}
+
+.light-mode .monolith-cta-secondary {
+    border-color: rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+
+.light-mode .pipeline-canvas {
+    background:
+        radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 62%),
+        radial-gradient(rgba(15, 23, 42, 0.14) 1px, transparent 1px),
+        #f8fafc;
+    background-size: 100% 100%, 18px 18px, 100% 100%;
+}
+
+.light-mode .pipeline-port {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.12);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.light-mode .pipeline-port.active {
+    background: color-mix(in srgb, var(--accent) 8%, #ffffff);
+    border-color: var(--accent);
+}
+
+.light-mode .pipeline-hub {
+    background: #ffffff;
+    border-color: color-mix(in srgb, var(--accent) 36%, rgba(15, 23, 42, 0.12));
+    box-shadow: inset 0 2px 0 0 var(--accent), 0 12px 30px -14px rgba(15, 23, 42, 0.16);
+}
+
+.light-mode .pipeline-tags span {
+    background: #f1f5f9;
+    border-color: rgba(15, 23, 42, 0.1);
+}
+
+.light-mode .pipeline-foundation-node {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.12);
+}
+
+.light-mode .pipeline-hub-pin.is-bottom,
+.light-mode .pipeline-port::after {
+    background: #f8fafc;
+}
+
 .about-grid {
     display: grid;
     grid-template-columns: 1.4fr 1fr;
@@ -4007,6 +4623,117 @@ details.estimator[open] .estimator-summary::after {
         padding: 0.45rem 0.75rem;
     }
 
+    .role-hybrid {
+        grid-template-columns: 1fr;
+    }
+
+    .monolith-wing {
+        border-right: none;
+        border-bottom: 1px solid rgba(9, 14, 20, 0.24);
+        padding: 1.5rem 1.35rem;
+        gap: 1rem;
+    }
+
+    .light-mode .monolith-wing {
+        border-bottom-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .monolith-name-br {
+        display: none;
+    }
+
+    .monolith-name {
+        font-size: clamp(1.65rem, 5.2vw, 2.1rem);
+    }
+
+    .monolith-tagline,
+    .monolith-specs {
+        display: none;
+    }
+
+    .monolith-mobile-meta {
+        display: block;
+    }
+
+    .monolith-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: 0.6rem;
+    }
+
+    .monolith-cta-secondary {
+        display: inline-flex;
+    }
+
+    .pipeline-canvas {
+        padding: 1.35rem 1.15rem 1.25rem;
+    }
+
+    .pipeline-kicker {
+        display: block;
+    }
+
+    .pipeline-ports {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.6rem;
+    }
+
+    .pipeline-port {
+        min-height: 3.1rem;
+        font-size: 0.78rem;
+    }
+
+    .pipeline-port::after,
+    .pipeline-wires-svg,
+    .pipeline-wires-bottom,
+    .pipeline-hub-pin.is-bottom {
+        display: none;
+    }
+
+    .pipeline-wires-top {
+        height: 28px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .pipeline-mobile-conduit {
+        display: block;
+        width: 2px;
+        height: 100%;
+        background: linear-gradient(180deg, var(--accent), var(--accent-cool));
+        box-shadow: 0 0 8px var(--accent-glow);
+    }
+
+    .pipeline-hub {
+        max-width: none;
+        padding: 1.15rem 1.1rem 1rem;
+    }
+
+    .pipeline-hub-foot {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .pipeline-jump {
+        width: 100%;
+        justify-content: center;
+        padding-top: 0.65rem;
+        border-top: 1px solid var(--line);
+    }
+
+    .pipeline-foundations {
+        max-width: none;
+        margin-top: 0.85rem;
+        padding-top: 0.85rem;
+        border-top: 1px solid var(--line);
+        gap: 0.45rem;
+    }
+
+    .pipeline-foundation-node {
+        font-size: 0.68rem;
+        padding: 0.46rem 0.35rem;
+    }
+
     .hero-grid,
     .contact-card,
     .about-grid {
@@ -5246,6 +5973,14 @@ details.estimator[open] .estimator-summary::after {
 }
 
 @media (max-width: 360px) {
+    .monolith-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .pipeline-foundations {
+        grid-template-columns: 1fr;
+    }
+
     .trace-rail {
         grid-template-columns: 1fr;
     }

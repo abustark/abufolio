@@ -59,7 +59,7 @@ const PALETTES = [
 
 const COMMAND_ACTIONS = [
     { type: 'nav', title: 'Home / Hero', subtitle: 'Data & Analytics Engineer Portfolio', target: '#home', badge: 'Section' },
-    { type: 'nav', title: 'About / Role Fit', subtitle: 'Target roles: Data & Analytics, Data Analyst, AI Data, SQL', target: '#about', badge: 'Section' },
+    { type: 'nav', title: 'Role Fit & Pipeline', subtitle: 'Target roles: Data & Analytics, Data Analyst, AI Data, SQL', target: '#about', badge: 'Section' },
     { type: 'nav', title: 'Projects & Work', subtitle: 'ABot, Linkly, PriceTracked, House Price ML, N-GELO, CoverCraft', target: '#work', badge: 'Section' },
     { type: 'nav', title: 'Technical Skills', subtitle: 'SQL, Python, JavaScript, Scikit-learn, FastAPI, Power BI, Docker', target: '#skills', badge: 'Section' },
     { type: 'nav', title: 'Experience (Amazon)', subtitle: 'Amazon ML Data Associate II (Promoted Feb 2026)', target: '#experience', badge: 'Section' },
@@ -696,6 +696,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     closeMobileMenu();
                 }
                 updateNavIndicator();
+                drawPipelineWires();
                 resizeTicking = false;
             });
             resizeTicking = true;
@@ -1536,6 +1537,108 @@ document.addEventListener('DOMContentLoaded', () => {
             switchSkillTab(nextBtn?.dataset.skillTab);
         });
     });
+
+    // Section 01: Hybrid Role Fit & Pipeline (Interactive SVG Wire Routing)
+    const roleTabs = Array.from(document.querySelectorAll('[data-role-tab]'));
+    const rolePanes = Array.from(document.querySelectorAll('[data-role-pane]'));
+    const pipelineTopWrap = document.querySelector('.pipeline-wires-top');
+    const pipelineTopSvg = document.getElementById('pipeline-wires-top-svg');
+    const pipelineBotWrap = document.querySelector('.pipeline-wires-bottom');
+    const pipelineBotSvg = document.getElementById('pipeline-wires-bottom-svg');
+    const pipelineFoundations = Array.from(document.querySelectorAll('.pipeline-foundation-node'));
+    let activeRoleKey = roleTabs.find((btn) => btn.classList.contains('active'))?.dataset.roleTab || 'engineer';
+
+    const drawPipelineWires = () => {
+        if (window.innerWidth <= 960) return;
+
+        if (pipelineTopWrap && pipelineTopSvg && roleTabs.length) {
+            const wr = pipelineTopWrap.getBoundingClientRect();
+            const w = wr.width;
+            const h = wr.height;
+            if (w > 0 && h > 0) {
+                pipelineTopSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+                const centerX = w / 2;
+                roleTabs.forEach((btn) => {
+                    const key = btn.dataset.roleTab;
+                    const path = pipelineTopSvg.querySelector(`[data-wire-role="${key}"]`);
+                    if (!path) return;
+                    const br = btn.getBoundingClientRect();
+                    const x = br.left + br.width / 2 - wr.left;
+                    path.setAttribute('d', `M ${x.toFixed(1)} 0 C ${x.toFixed(1)} ${(h * 0.62).toFixed(1)}, ${centerX.toFixed(1)} ${(h * 0.36).toFixed(1)}, ${centerX.toFixed(1)} ${h.toFixed(1)}`);
+                    path.classList.toggle('is-active', key === activeRoleKey);
+                });
+            }
+        }
+
+        if (pipelineBotWrap && pipelineBotSvg && pipelineFoundations.length) {
+            const wr = pipelineBotWrap.getBoundingClientRect();
+            const w = wr.width;
+            const h = wr.height;
+            if (w > 0 && h > 0) {
+                pipelineBotSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+                const centerX = w / 2;
+                pipelineFoundations.forEach((node, idx) => {
+                    const path = pipelineBotSvg.querySelector(`[data-wire-found="${idx}"]`);
+                    if (!path) return;
+                    const nr = node.getBoundingClientRect();
+                    const x = nr.left + nr.width / 2 - wr.left;
+                    path.setAttribute('d', `M ${centerX.toFixed(1)} 0 C ${centerX.toFixed(1)} ${(h * 0.56).toFixed(1)}, ${x.toFixed(1)} ${(h * 0.36).toFixed(1)}, ${x.toFixed(1)} ${h.toFixed(1)}`);
+                });
+            }
+        }
+    };
+
+    const selectRoleTab = (roleKey) => {
+        if (!roleKey) return;
+        activeRoleKey = roleKey;
+        roleTabs.forEach((btn) => {
+            const active = btn.dataset.roleTab === roleKey;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-selected', String(active));
+        });
+        rolePanes.forEach((pane) => {
+            const active = pane.dataset.rolePane === roleKey;
+            pane.classList.toggle('active', active);
+            pane.hidden = !active;
+        });
+        if (pipelineTopSvg) {
+            pipelineTopSvg.querySelectorAll('[data-wire-role]').forEach((path) => {
+                const isMatch = path.dataset.wireRole === roleKey;
+                path.classList.toggle('is-active', isMatch);
+                if (isMatch && !prefersReducedMotion()) {
+                    path.classList.remove('is-pulsing');
+                    void path.getBoundingClientRect();
+                    path.classList.add('is-pulsing');
+                } else {
+                    path.classList.remove('is-pulsing');
+                }
+            });
+        }
+        tapHaptic(8);
+    };
+
+    roleTabs.forEach((btn, idx) => {
+        btn.addEventListener('click', () => selectRoleTab(btn.dataset.roleTab));
+        btn.addEventListener('keydown', (event) => {
+            if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+            event.preventDefault();
+            const dir = event.key === 'ArrowRight' ? 1 : -1;
+            const nextBtn = roleTabs[(idx + dir + roleTabs.length) % roleTabs.length];
+            nextBtn?.focus();
+            selectRoleTab(nextBtn?.dataset.roleTab);
+        });
+    });
+
+    document.querySelectorAll('[data-jump-work]').forEach((link) => {
+        link.addEventListener('click', () => {
+            const filter = link.dataset.jumpWork || 'all';
+            if (typeof applyProjectFilter === 'function') applyProjectFilter(filter);
+        });
+    });
+
+    drawPipelineWires();
+    window.addEventListener('load', drawPipelineWires, { once: true });
+    document.fonts?.ready?.then(drawPipelineWires).catch(() => {});
 
     // Career Trace & Commit Graph Milestone & Sub-Tab Inspector
     const traceNodes = Array.from(document.querySelectorAll('[data-trace-node]'));
